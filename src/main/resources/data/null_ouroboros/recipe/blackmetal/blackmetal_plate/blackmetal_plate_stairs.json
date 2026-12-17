@@ -1,18 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "stone_slab",
+  "group": "stone_stairs",
   "key": {
     "#": {
       "item": "null_ouroboros:blackmetal_plate"
     }
   },
   "pattern": [
+    "#  ",
+    "## ",
     "###"
   ],
   "result": {
-    "count": 6,
-    "item": "null_ouroboros:blackmetal_plate_slab"
+    "count": 4,
+    "id": "null_ouroboros:blackmetal_plate_stairs"
   },
   "show_notification": true
 }

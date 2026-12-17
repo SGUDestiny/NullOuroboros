@@ -19,6 +19,9 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        url = "https://maven.blamejared.com/"
+    }
 }
 
 base {
@@ -72,10 +75,19 @@ neoForge {
 }
 
 configurations {
+    localRuntime {
+        canBeConsumed = false
+        canBeResolved = false
+    }
     runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
+    // Compile against the JEI API without adding it as a runtime dependency.
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+
+    // Load the full JEI mod for development testing on NeoForge.
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

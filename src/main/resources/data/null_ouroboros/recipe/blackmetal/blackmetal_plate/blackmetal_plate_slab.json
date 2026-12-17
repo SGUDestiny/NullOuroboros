@@ -1,17 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "redstone",
-  "group": "stone_pressure_plate",
+  "category": "building",
+  "group": "stone_slab",
   "key": {
     "#": {
       "item": "null_ouroboros:blackmetal_plate"
     }
   },
   "pattern": [
-    "##"
+    "###"
   ],
   "result": {
-    "item": "null_ouroboros:blackmetal_plate_pressure_plate"
+    "count": 6,
+    "id": "null_ouroboros:blackmetal_plate_slab"
   },
   "show_notification": true
 }
