@@ -1,6 +1,7 @@
 package destiny.null_ouroboros.server.registry;
 
 import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.server.block.BlackmetalTrussBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -19,11 +20,17 @@ public class BlockRegistry {
 
     public static final BlockBehaviour.Properties BLACKMETAL_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
             .sound(SoundType.LANTERN).requiresCorrectToolForDrops();
+    public static final BlockBehaviour.Properties BLACKMETAL_SUPPORT_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+            .mapColor(MapColor.COLOR_GRAY).sound(SoundType.LANTERN).requiresCorrectToolForDrops().noOcclusion();
 
     public static final BlockSetType BLACKMETAL_BLOCKSET = new BlockSetType("blackmetal", false, false,
             true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.LANTERN, SoundEvents.IRON_DOOR_CLOSE,
             SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF,
             SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+
+    //Blackmetal misc
+    public static final DeferredHolder<Block, BlackmetalTrussBlock> BLACKMETAL_TRUSS = registerBlock("blackmetal_truss",
+            () -> new BlackmetalTrussBlock(BLACKMETAL_PROPERTIES));
 
     //Blackmetal plate
     public static final DeferredHolder<Block, Block> BLACKMETAL_PLATE = registerBlock("blackmetal_plate", () -> new Block(BLACKMETAL_PROPERTIES));
@@ -39,6 +46,33 @@ public class BlockRegistry {
     public static final DeferredHolder<Block, PressurePlateBlock> BLACKMETAL_PLATE_PRESSURE_PLATE = registerBlock("blackmetal_plate_pressure_plate",
             () -> new PressurePlateBlock(BLACKMETAL_BLOCKSET, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
                     .requiresCorrectToolForDrops().noCollission()));
+
+    //Blackmetal tiles
+    public static final DeferredHolder<Block, Block> BLACKMETAL_TILES = registerBlock("blackmetal_tiles", () -> new Block(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, StairBlock> BLACKMETAL_TILE_STAIRS = registerBlock("blackmetal_tile_stairs",
+            () -> new StairBlock(BlockRegistry.BLACKMETAL_PLATE.get().defaultBlockState(), BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, SlabBlock> BLACKMETAL_TILE_SLAB = registerBlock("blackmetal_tile_slab",
+            () -> new SlabBlock(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, WallBlock> BLACKMETAL_TILE_WALL = registerBlock("blackmetal_tile_wall",
+            () -> new WallBlock(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, ButtonBlock> BLACKMETAL_TILE_BUTTON = registerBlock("blackmetal_tile_button",
+            () -> new ButtonBlock(BLACKMETAL_BLOCKSET, 30, BLACKMETAL_PROPERTIES.noCollission()));
+    public static final DeferredHolder<Block, PressurePlateBlock> BLACKMETAL_TILE_PRESSURE_PLATE = registerBlock("blackmetal_tile_pressure_plate",
+            () -> new PressurePlateBlock(BLACKMETAL_BLOCKSET, BLACKMETAL_PROPERTIES.noCollission()));
+
+    //Blackmetal support
+    public static final DeferredHolder<Block, Block> BLACKMETAL_SUPPORT = registerBlock("blackmetal_support",
+            () -> new Block(BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, StairBlock> BLACKMETAL_SUPPORT_STAIRS = registerBlock("blackmetal_support_stairs",
+            () -> new StairBlock(BlockRegistry.BLACKMETAL_PLATE.get().defaultBlockState(), BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, SlabBlock> BLACKMETAL_SUPPORT_SLAB = registerBlock("blackmetal_support_slab",
+            () -> new SlabBlock(BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, WallBlock> BLACKMETAL_SUPPORT_WALL = registerBlock("blackmetal_support_wall",
+            () -> new WallBlock(BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, ButtonBlock> BLACKMETAL_SUPPORT_BUTTON = registerBlock("blackmetal_support_button",
+            () -> new ButtonBlock(BLACKMETAL_BLOCKSET, 30, BLACKMETAL_SUPPORT_PROPERTIES.noCollission()));
+    public static final DeferredHolder<Block, PressurePlateBlock> BLACKMETAL_SUPPORT_PRESSURE_PLATE = registerBlock("blackmetal_support_pressure_plate",
+            () -> new PressurePlateBlock(BLACKMETAL_BLOCKSET, BLACKMETAL_SUPPORT_PROPERTIES.noCollission()));
 
 
 

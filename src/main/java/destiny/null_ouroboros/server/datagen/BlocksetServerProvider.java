@@ -144,11 +144,11 @@ public class BlocksetServerProvider {
         if (!stoneSet.fullBlockMaterialItem().isEmpty()) {
             BlocksetJsonIO.writeIfAbsent(root, recipesFolder + baseName + stoneSet.addAtEndOfSingular() + ".json", parseRecipeFullBlock(material, name + stoneSet.addAtEndOfSingular(), 4));
         }
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.stairs() + ".json", parseRecipeStairs(name, MODID + ":" + stoneSet.stairs()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.slab() + ".json", parseRecipeSlab(name, MODID + ":" + stoneSet.slab()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.wall() + ".json", parseRecipeWall(name, MODID + ":" + stoneSet.wall()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.button() + ".json", parseRecipeStoneButton(name, MODID + ":" + stoneSet.button()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.pressurePlate() + ".json", parseRecipeStonePressurePlate(name, MODID + ":" + stoneSet.pressurePlate()));
+        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.stairs() + ".json", parseRecipeStairs(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.stairs()));
+        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.slab() + ".json", parseRecipeSlab(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.slab()));
+        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.wall() + ".json", parseRecipeWall(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.wall()));
+        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.button() + ".json", parseRecipeStoneButton(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.button()));
+        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.pressurePlate() + ".json", parseRecipeStonePressurePlate(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.pressurePlate()));
 
         String lootBase = lootTableBlockFolder();
         BlocksetJsonIO.writeIfAbsent(root, lootBase + baseName + stoneSet.addAtEndOfSingular() + ".json", parseLootSimpleBlock(MODID + ":" + baseName + stoneSet.addAtEndOfSingular()));

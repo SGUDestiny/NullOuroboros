@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "facing=north,connection=lower_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_lower_corner"
+    },
+    "facing=north,connection=side": {
+      "model": "null_ouroboros:block/blackmetal_truss_side"
+    },
+    "facing=north,connection=upper_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_upper_corner"
+    },
+    "facing=north,connection=ceiling": {
+      "model": "null_ouroboros:block/blackmetal_truss_ceiling"
+    },
+
+    "facing=south,connection=lower_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_lower_corner",
+      "y": 180
+    },
+    "facing=south,connection=side": {
+      "model": "null_ouroboros:block/blackmetal_truss_side",
+      "y": 180
+    },
+    "facing=south,connection=upper_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_upper_corner",
+      "y": 180
+    },
+    "facing=south,connection=ceiling": {
+      "model": "null_ouroboros:block/blackmetal_truss_ceiling",
+      "y": 180
+    },
+
+    "facing=west,connection=lower_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_lower_corner",
+      "y": 270
+    },
+    "facing=west,connection=side": {
+      "model": "null_ouroboros:block/blackmetal_truss_side",
+      "y": 270
+    },
+    "facing=west,connection=upper_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_upper_corner",
+      "y": 270
+    },
+    "facing=west,connection=ceiling": {
+      "model": "null_ouroboros:block/blackmetal_truss_ceiling",
+      "y": 270
+    },
+
+    "facing=east,connection=lower_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_lower_corner",
+      "y": 90
+    },
+    "facing=east,connection=side": {
+      "model": "null_ouroboros:block/blackmetal_truss_side",
+      "y": 90
+    },
+    "facing=east,connection=upper_corner": {
+      "model": "null_ouroboros:block/blackmetal_truss_upper_corner",
+      "y": 90
+    },
+    "facing=east,connection=ceiling": {
+      "model": "null_ouroboros:block/blackmetal_truss_ceiling",
+      "y": 90
+    }
+  }
+}

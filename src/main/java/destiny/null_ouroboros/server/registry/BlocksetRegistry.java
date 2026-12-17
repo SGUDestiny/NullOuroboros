@@ -11,7 +11,29 @@ public class BlocksetRegistry {
             new StoneBlockset(
                     "blackmetal_plate",
                     "blackmetal_plate",
-                    "blackmetal/blackmetal_plate",
+                    "blackmetal/plate",
+                    "blackmetal_panel",
+                    2,
+                    false,
+                    false,
+                    false,
+                    ""
+            ),
+            new StoneBlockset(
+                    "blackmetal_tile",
+                    "blackmetal_tiles",
+                    "blackmetal/tiles",
+                    "blackmetal_panel",
+                    2,
+                    false,
+                    false,
+                    false,
+                    "s"
+            ),
+            new StoneBlockset(
+                    "blackmetal_support",
+                    "blackmetal_support",
+                    "blackmetal/support",
                     "blackmetal_panel",
                     2,
                     false,

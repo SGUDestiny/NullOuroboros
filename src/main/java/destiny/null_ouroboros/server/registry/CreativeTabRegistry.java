@@ -25,6 +25,25 @@ public class CreativeTabRegistry {
                 output.accept(BlockRegistry.BLACKMETAL_PLATE_WALL.get());
                 output.accept(BlockRegistry.BLACKMETAL_PLATE_BUTTON.get());
                 output.accept(BlockRegistry.BLACKMETAL_PLATE_PRESSURE_PLATE.get());
+
+                //Blackmetal tiles
+                output.accept(BlockRegistry.BLACKMETAL_TILES.get());
+                output.accept(BlockRegistry.BLACKMETAL_TILE_STAIRS.get());
+                output.accept(BlockRegistry.BLACKMETAL_TILE_SLAB.get());
+                output.accept(BlockRegistry.BLACKMETAL_TILE_WALL.get());
+                output.accept(BlockRegistry.BLACKMETAL_TILE_BUTTON.get());
+                output.accept(BlockRegistry.BLACKMETAL_TILE_PRESSURE_PLATE.get());
+
+                //Blackmetal support
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT.get());
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT_STAIRS.get());
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT_SLAB.get());
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT_WALL.get());
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT_BUTTON.get());
+                output.accept(BlockRegistry.BLACKMETAL_SUPPORT_PRESSURE_PLATE.get());
+
+                //Blackmetal misc
+                output.accept(BlockRegistry.BLACKMETAL_TRUSS.get());
             })
             .build()
     );
