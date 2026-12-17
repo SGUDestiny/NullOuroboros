@@ -1,0 +1,145 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "up",
+        "lying": "false",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "lying": "false",
+        "lit": "false" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "lying": "true",
+        "lit": "true" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_lying"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "lying": "true",
+        "lit": "false" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_lying_off"
+      }
+    },
+
+    {
+      "when": {
+        "facing": "down",
+        "lit": "true" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "lit": "false" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off",
+        "x": 180
+      }
+    },
+
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off",
+        "x": 90
+      }
+    },
+
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off",
+        "x": 90,
+        "y": 180
+      }
+    },
+
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true" },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off",
+        "x": 90,
+        "y": 270
+      }
+    },
+
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "null_ouroboros:block/broken_droplight_off",
+        "x": 90,
+        "y": 90
+      }
+    }
+  ]
+}

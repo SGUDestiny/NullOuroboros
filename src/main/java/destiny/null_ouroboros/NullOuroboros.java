@@ -1,8 +1,11 @@
 package destiny.null_ouroboros;
 
-import destiny.null_ouroboros.server.registry.BlockRegistry;
-import destiny.null_ouroboros.server.registry.CreativeTabRegistry;
-import destiny.null_ouroboros.server.registry.ItemRegistry;
+import destiny.null_ouroboros.server.registry.*;
+import net.minecraft.client.renderer.entity.FallingBlockRenderer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -20,5 +23,15 @@ public class NullOuroboros {
         ItemRegistry.ITEMS.register(modEventBus);
         BlockRegistry.BLOCKS.register(modEventBus);
         CreativeTabRegistry.TABS.register(modEventBus);
+        SoundRegistry.SOUNDS.register(modEventBus);
+        EntityRegistry.ENTITIES.register(modEventBus);
+    }
+
+    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    public static class ClientModEvents {
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerEntityRenderer(EntityRegistry.FALLING_DROPLIGHT.get(), FallingBlockRenderer::new);
+        }
     }
 }

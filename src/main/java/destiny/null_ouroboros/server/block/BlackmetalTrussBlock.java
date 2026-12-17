@@ -214,10 +214,11 @@ public class BlackmetalTrussBlock extends HorizontalDirectionalBlock {
             if (neighborState.is(this)) {
                 Direction neighborFacing = neighborState.getValue(FACING);
 
-                //If new block has a supporting block above, and in front extrapolated from neighbor, and the front block isn't a truss,
+                //If new block has a supporting block above, and support or droplight in front extrapolated from neighbor, and the front block isn't a truss,
                 //the new block should be mirrored because it is a corner, otherwise no mirroring
                 if (canSupportCenter(level, clickedPos.above(), Direction.DOWN)
-                        && canSupportCenter(level, clickedPos.relative(neighborFacing), neighborFacing.getOpposite())
+                        && (canSupportCenter(level, clickedPos.relative(neighborFacing), neighborFacing.getOpposite())
+                        || DroplightBlock.isDroplight(level, clickedPos.relative(neighborFacing)))
                         && !level.getBlockState(clickedPos.relative(neighborFacing)).is(this)) {
                     clickedFacing = neighborFacing.getOpposite();
                 } else {
@@ -254,7 +255,7 @@ public class BlackmetalTrussBlock extends HorizontalDirectionalBlock {
         //If truss below, no truss above, AND above block can support or front can support or front is a truss or front is a droplight,
         //the block is an upper corner
         if (below.is(this) && !above.is(this) && (Block.canSupportCenter(level, pos.above(), Direction.DOWN)
-                || Block.canSupportCenter(level, pos.relative(facing), facing.getOpposite()) || front.is(this) /*|| front.is(BlockRegistry.DROPLIGHT.get())*/)) {
+                || Block.canSupportCenter(level, pos.relative(facing), facing.getOpposite()) || front.is(this) || DroplightBlock.isDroplight(front))) {
             connection = Connection.UPPER_CORNER;
             //If no truss below and below can support, the block is a lower corner
         } else if (!below.is(this) && Block.canSupportCenter(level, pos.below(), Direction.UP)) {

@@ -22,7 +22,18 @@
   "block.null_ouroboros.blackmetal_support_button": "Blackmetal Support Button",
   "block.null_ouroboros.blackmetal_support_pressure_plate": "Blackmetal Support Pressure Plate",
   "block.null_ouroboros.blackmetal_truss": "Blackmetal Truss",
+  "block.null_ouroboros.droplight": "Droplight",
+  "block.null_ouroboros.broken_droplight": "Broken Droplight",
+
+  "_entities": "ENTITIES",
+  "entity.null_ouroboros.falling_droplight": "Falling Droplight",
 
   "_tabs": "CREATIVE TABS",
-  "tab.null_ouroboros.main": "NULL OUROBOROS"
+  "tab.null_ouroboros.main": "NULL OUROBOROS",
+
+  "_sounds": "SOUND SUBTITLES",
+  "sound.null_ouroboros.droplight_on": "Droplight turns on",
+  "sound.null_ouroboros.droplight_off": "Droplight shuts off",
+  "sound.null_ouroboros.droplight_drop": "Droplight shatters",
+  "sound.null_ouroboros.droplight_flicker": "Droplight flickers"
 }

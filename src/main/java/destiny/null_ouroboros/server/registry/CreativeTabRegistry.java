@@ -17,6 +17,8 @@ public class CreativeTabRegistry {
             .displayItems((parameters, output) -> {
                 //Resources
                 output.accept(ItemRegistry.BLACKMETAL_PANEL.get());
+                output.accept(BlockRegistry.DROPLIGHT.get());
+                output.accept(BlockRegistry.BROKEN_DROPLIGHT.get());
 
                 //Blackmetal plate
                 output.accept(BlockRegistry.BLACKMETAL_PLATE.get());

@@ -2,6 +2,8 @@ package destiny.null_ouroboros.server.registry;
 
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.block.BlackmetalTrussBlock;
+import destiny.null_ouroboros.server.block.BrokenDroplightBlock;
+import destiny.null_ouroboros.server.block.DroplightBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -14,6 +16,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
+
+import static destiny.null_ouroboros.server.block.DroplightBlock.LIT;
 
 public class BlockRegistry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, NullOuroboros.MODID);
@@ -31,6 +35,12 @@ public class BlockRegistry {
     //Blackmetal misc
     public static final DeferredHolder<Block, BlackmetalTrussBlock> BLACKMETAL_TRUSS = registerBlock("blackmetal_truss",
             () -> new BlackmetalTrussBlock(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, DroplightBlock> DROPLIGHT = registerBlock("droplight",
+            () -> new DroplightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
+                    .sound(SoundType.LANTERN).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(LIT) ? 15  : 0)));
+    public static final DeferredHolder<Block, BrokenDroplightBlock> BROKEN_DROPLIGHT = registerBlock("broken_droplight",
+            () -> new BrokenDroplightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
+                    .sound(SoundType.LANTERN).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(LIT) ? 10  : 0)));
 
     //Blackmetal plate
     public static final DeferredHolder<Block, Block> BLACKMETAL_PLATE = registerBlock("blackmetal_plate", () -> new Block(BLACKMETAL_PROPERTIES));
