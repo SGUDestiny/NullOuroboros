@@ -95,88 +95,88 @@ public class BlocksetWoodModels {
 
 
     //Emissive models
-    public static final String PLANKS_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_cube_all_emissive\"," +
+    public static final String PLANKS_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_cube_all_emissive\"," +
             "\"textures\":{\"all\":\"minecraft:block/cherry_planks\"}}";
 
-    public static final String STAIRS_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_stairs_emissive\"," +
+    public static final String STAIRS_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_stairs_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
             "\"side\":\"minecraft:block/cherry_planks\"," +
             "\"top\":\"minecraft:block/cherry_planks\"}}";
-    public static final String STAIRS_INNER_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_inner_stairs_emissive\"," +
+    public static final String STAIRS_INNER_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_inner_stairs_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
             "\"side\":\"minecraft:block/cherry_planks\"," +
             "\"top\":\"minecraft:block/cherry_planks\"}}";
-    public static final String STAIRS_OUTER_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_outer_stairs_emissive\"," +
-            "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
-            "\"side\":\"minecraft:block/cherry_planks\"," +
-            "\"top\":\"minecraft:block/cherry_planks\"}}";
-
-    public static final String SLAB_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_slab_emissive\"," +
-            "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
-            "\"side\":\"minecraft:block/cherry_planks\"," +
-            "\"top\":\"minecraft:block/cherry_planks\"}}";
-    public static final String SLAB_TOP_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_slab_top_emissive\"," +
+    public static final String STAIRS_OUTER_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_outer_stairs_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
             "\"side\":\"minecraft:block/cherry_planks\"," +
             "\"top\":\"minecraft:block/cherry_planks\"}}";
 
-    public static final String FENCE_POST_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_post_emissive\"," +
+    public static final String SLAB_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_slab_emissive\"," +
+            "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
+            "\"side\":\"minecraft:block/cherry_planks\"," +
+            "\"top\":\"minecraft:block/cherry_planks\"}}";
+    public static final String SLAB_TOP_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_slab_top_emissive\"," +
+            "\"textures\":{\"bottom\":\"minecraft:block/cherry_planks\"," +
+            "\"side\":\"minecraft:block/cherry_planks\"," +
+            "\"top\":\"minecraft:block/cherry_planks\"}}";
+
+    public static final String FENCE_POST_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_post_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String FENCE_SIDE_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_side_emissive\"," +
+    public static final String FENCE_SIDE_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_side_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String FENCE_INVENTORY_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_inventory_emissive\"," +
+    public static final String FENCE_INVENTORY_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_inventory_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
 
-    public static final String FENCE_GATE_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_gate_emissive\"," +
+    public static final String FENCE_GATE_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_gate_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String FENCE_GATE_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_gate_open_emissive\"," +
+    public static final String FENCE_GATE_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_gate_open_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String FENCE_GATE_WALL_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_gate_wall_emissive\"," +
+    public static final String FENCE_GATE_WALL_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_gate_wall_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String FENCE_GATE_WALL_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_fence_gate_wall_open_emissive\"," +
+    public static final String FENCE_GATE_WALL_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_fence_gate_wall_open_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
 
-    public static final String TRAPDOOR_BOTTOM_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_orientable_trapdoor_bottom_emissive\"," +
+    public static final String TRAPDOOR_BOTTOM_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_orientable_trapdoor_bottom_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_trapdoor\"}}";
-    public static final String TRAPDOOR_TOP_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_orientable_trapdoor_top_emissive\"," +
+    public static final String TRAPDOOR_TOP_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_orientable_trapdoor_top_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_trapdoor\"}}";
-    public static final String TRAPDOOR_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_orientable_trapdoor_open_emissive\"," +
+    public static final String TRAPDOOR_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_orientable_trapdoor_open_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_trapdoor\"}}";
 
-    public static final String BUTTON_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_button_emissive\"," +
+    public static final String BUTTON_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_button_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String BUTTON_PRESSED_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_button_pressed_emissive\"," +
+    public static final String BUTTON_PRESSED_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_button_pressed_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String BUTTON_INVENTORY_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_button_inventory_emissive\"," +
-            "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-
-    public static final String PRESSURE_PLATE_UP_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_pressure_plate_up_emissive\"," +
-            "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
-    public static final String PRESSURE_PLATE_DOWN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_pressure_plate_down_emissive\"," +
+    public static final String BUTTON_INVENTORY_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_button_inventory_emissive\"," +
             "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
 
-    public static final String DOOR_BOTTOM_LEFT_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_bottom_left_emissive\"," +
+    public static final String PRESSURE_PLATE_UP_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_pressure_plate_up_emissive\"," +
+            "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
+    public static final String PRESSURE_PLATE_DOWN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_pressure_plate_down_emissive\"," +
+            "\"textures\":{\"texture\":\"minecraft:block/cherry_planks\"}}";
+
+    public static final String DOOR_BOTTOM_LEFT_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_bottom_left_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_BOTTOM_LEFT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_bottom_left_open_emissive\"," +
+    public static final String DOOR_BOTTOM_LEFT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_bottom_left_open_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_BOTTOM_RIGHT_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_bottom_right_emissive\"," +
+    public static final String DOOR_BOTTOM_RIGHT_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_bottom_right_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_BOTTOM_RIGHT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_bottom_right_open_emissive\"," +
+    public static final String DOOR_BOTTOM_RIGHT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_bottom_right_open_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_TOP_LEFT_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_top_left_emissive\"," +
+    public static final String DOOR_TOP_LEFT_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_top_left_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_TOP_LEFT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_top_left_open_emissive\"," +
+    public static final String DOOR_TOP_LEFT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_top_left_open_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_TOP_RIGHT_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_top_right_emissive\"," +
+    public static final String DOOR_TOP_RIGHT_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_top_right_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
-    public static final String DOOR_TOP_RIGHT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"penumbra_phantasm:block/template_door_top_right_open_emissive\"," +
+    public static final String DOOR_TOP_RIGHT_OPEN_EMISSIVE_MODEL = "{\"parent\":\"null_ouroboros:block/template_door_top_right_open_emissive\"," +
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
 

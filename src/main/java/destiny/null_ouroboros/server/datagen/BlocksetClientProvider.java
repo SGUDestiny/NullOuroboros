@@ -12,12 +12,15 @@ import destiny.null_ouroboros.server.datagen.blockstates.BlocksetWoodBlockstates
 import destiny.null_ouroboros.server.datagen.models.BlocksetStoneModels;
 import destiny.null_ouroboros.server.datagen.models.BlocksetWoodModels;
 import destiny.null_ouroboros.server.registry.BlocksetRegistry;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import java.io.IOException;
 import java.nio.file.Path;
 
 import static destiny.null_ouroboros.NullOuroboros.MODID;
 
+@OnlyIn(Dist.CLIENT)
 public class BlocksetClientProvider {
     public BlocksetClientProvider() {
     }

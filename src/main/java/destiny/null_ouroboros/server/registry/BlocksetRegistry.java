@@ -7,7 +7,19 @@ import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
 import java.util.List;
 
 public class BlocksetRegistry {
-    public static final List<StoneBlockset> STONE_BLOCKSETS = List.of();
+    public static final List<StoneBlockset> STONE_BLOCKSETS = List.of(
+            new StoneBlockset(
+                    "blackmetal_plate",
+                    "blackmetal_plate",
+                    "blackmetal/blackmetal_plate",
+                    "blackmetal_panel",
+                    2,
+                    false,
+                    false,
+                    false,
+                    ""
+            )
+    );
 
     public static final List<BricksBlockset> BRICKS_BLOCKSETS = List.of();
 

@@ -1,0 +1,28 @@
+package destiny.null_ouroboros.server.registry;
+
+import destiny.null_ouroboros.NullOuroboros;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class CreativeTabRegistry {
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NullOuroboros.MODID);
+
+    public static final Supplier<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
+            .icon(() -> BlockRegistry.BLACKMETAL_PLATE.get().asItem().getDefaultInstance())
+            .title(Component.translatable("tab.null_ouroboros.main"))
+            .displayItems((parameters, output) -> {
+                //Blackmetal plate
+                output.accept(BlockRegistry.BLACKMETAL_PLATE.get());
+                output.accept(BlockRegistry.BLACKMETAL_PLATE_STAIRS.get());
+                output.accept(BlockRegistry.BLACKMETAL_PLATE_SLAB.get());
+                output.accept(BlockRegistry.BLACKMETAL_PLATE_WALL.get());
+                output.accept(BlockRegistry.BLACKMETAL_PLATE_BUTTON.get());
+                output.accept(BlockRegistry.BLACKMETAL_PLATE_PRESSURE_PLATE.get());
+            })
+            .build()
+    );
+}

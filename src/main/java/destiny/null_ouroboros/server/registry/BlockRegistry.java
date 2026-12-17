@@ -1,4 +1,55 @@
 package destiny.null_ouroboros.server.registry;
 
+import destiny.null_ouroboros.NullOuroboros;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
 public class BlockRegistry {
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, NullOuroboros.MODID);
+
+    public static final BlockBehaviour.Properties BLACKMETAL_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
+            .sound(SoundType.LANTERN).requiresCorrectToolForDrops();
+
+    public static final BlockSetType BLACKMETAL_BLOCKSET = new BlockSetType("blackmetal", false, false,
+            true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.LANTERN, SoundEvents.IRON_DOOR_CLOSE,
+            SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF,
+            SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+
+    //Blackmetal plate
+    public static final DeferredHolder<Block, Block> BLACKMETAL_PLATE = registerBlock("blackmetal_plate", () -> new Block(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, StairBlock> BLACKMETAL_PLATE_STAIRS = registerBlock("blackmetal_plate_stairs",
+            () -> new StairBlock(BlockRegistry.BLACKMETAL_PLATE.get().defaultBlockState(), BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, SlabBlock> BLACKMETAL_PLATE_SLAB = registerBlock("blackmetal_plate_slab",
+            () -> new SlabBlock(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, WallBlock> BLACKMETAL_PLATE_WALL = registerBlock("blackmetal_plate_wall",
+            () -> new WallBlock(BLACKMETAL_PROPERTIES));
+    public static final DeferredHolder<Block, ButtonBlock> BLACKMETAL_PLATE_BUTTON = registerBlock("blackmetal_plate_button",
+            () -> new ButtonBlock(BLACKMETAL_BLOCKSET, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().noCollission()));
+    public static final DeferredHolder<Block, PressurePlateBlock> BLACKMETAL_PLATE_PRESSURE_PLATE = registerBlock("blackmetal_plate_pressure_plate",
+            () -> new PressurePlateBlock(BLACKMETAL_BLOCKSET, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
+                    .requiresCorrectToolForDrops().noCollission()));
+
+
+
+    private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {
+        DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);
+        registerBlockItem(name, toReturn);
+
+        return toReturn;
+    }
+
+    private static <T extends Block> DeferredHolder<Item, BlockItem> registerBlockItem(String name, Supplier<T> block) {
+        return ItemRegistry.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
 }
