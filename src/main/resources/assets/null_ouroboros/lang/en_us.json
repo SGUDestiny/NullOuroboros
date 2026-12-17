@@ -1,0 +1,15 @@
+{
+  "_items": "ITEMS",
+  "item.null_ouroboros.blackmetal_panel": "Blackmetal Panel",
+
+  "_blocks": "BLOCKS",
+  "block.null_ouroboros.blackmetal_plate": "Blackmetal Plate",
+  "block.null_ouroboros.blackmetal_plate_stairs": "Blackmetal Plate Stairs",
+  "block.null_ouroboros.blackmetal_plate_slab": "Blackmetal Plate Slab",
+  "block.null_ouroboros.blackmetal_plate_wall": "Blackmetal Plate Wall",
+  "block.null_ouroboros.blackmetal_plate_button": "Blackmetal Plate Button",
+  "block.null_ouroboros.blackmetal_plate_pressure_plate": "Blackmetal Plate Pressure Plate",
+
+  "_tabs": "CREATIVE TABS",
+  "tab.null_ouroboros.main": "NULL OUROBOROS"
+}

@@ -12,9 +12,12 @@ public class CreativeTabRegistry {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NullOuroboros.MODID);
 
     public static final Supplier<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
-            .icon(() -> BlockRegistry.BLACKMETAL_PLATE.get().asItem().getDefaultInstance())
+            .icon(() -> ItemRegistry.BLACKMETAL_PANEL.get().getDefaultInstance())
             .title(Component.translatable("tab.null_ouroboros.main"))
             .displayItems((parameters, output) -> {
+                //Resources
+                output.accept(ItemRegistry.BLACKMETAL_PANEL.get());
+
                 //Blackmetal plate
                 output.accept(BlockRegistry.BLACKMETAL_PLATE.get());
                 output.accept(BlockRegistry.BLACKMETAL_PLATE_STAIRS.get());
