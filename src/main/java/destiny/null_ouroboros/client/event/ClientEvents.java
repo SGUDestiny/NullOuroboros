@@ -2,6 +2,8 @@ package destiny.null_ouroboros.client.event;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.client.config.ClientConfig;
+import destiny.null_ouroboros.client.config.DebugConfig;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Minecraft;
@@ -62,6 +64,8 @@ public class ClientEvents {
         ClientLevel level = Minecraft.getInstance().level;
 
         if (level == null) return;
+
+        if (!DebugConfig.renderDebugRiftPreview.get()) return;
 
         GuiGraphics graphics = event.getGuiGraphics();
         Random seededRandom = new Random(532621);

@@ -1,11 +1,15 @@
 package destiny.null_ouroboros;
 
+import destiny.null_ouroboros.client.config.ClientConfig;
 import destiny.null_ouroboros.server.registry.*;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -13,6 +17,8 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
+
+import static net.neoforged.fml.loading.FMLEnvironment.dist;
 
 @Mod(NullOuroboros.MODID)
 public class NullOuroboros {
@@ -26,6 +32,12 @@ public class NullOuroboros {
         SoundRegistry.SOUNDS.register(modEventBus);
         EntityRegistry.ENTITIES.register(modEventBus);
         AdvancementTriggerRegistry.TRIGGERS.register(modEventBus);
+
+        ClientConfig.buildConfig();
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG, MODID + "-client.toml");
+        if(dist.isClient()) {
+            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        }
     }
 
     @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)

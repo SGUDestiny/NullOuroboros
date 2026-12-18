@@ -35,6 +35,10 @@
   "_tabs": "CREATIVE TABS",
   "tab.null_ouroboros.main": "NULL OUROBOROS",
 
+  "_config": "CONFIG",
+  "null_ouroboros.configuration.debug": "Debug",
+  "config.client.renderDebugRiftPreview": "Render debug Causality Rift preview on screen",
+
   "_sounds": "SOUND SUBTITLES",
   "sound.null_ouroboros.droplight_on": "Droplight turns on",
   "sound.null_ouroboros.droplight_off": "Droplight shuts off",
