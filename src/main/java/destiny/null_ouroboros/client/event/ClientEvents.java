@@ -22,11 +22,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static destiny.null_ouroboros.NullOuroboros.LOGGER;
+
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
 public class ClientEvents {
     public static NativeImage nativeImage;
     public static DynamicTexture dynamicTexture;
     public static ResourceLocation textureLocation;
+    public static int lastFractureSeed;
+    public static int fractureSeed = 0;
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
@@ -65,10 +69,14 @@ public class ClientEvents {
 
         if (level == null) return;
 
-        if (!DebugConfig.renderDebugRiftPreview.get()) return;
+        if (!DebugConfig.renderDebugFracturePreview.get()) return;
 
         GuiGraphics graphics = event.getGuiGraphics();
-        Random seededRandom = new Random(532621);
+
+        lastFractureSeed = fractureSeed;
+        fractureSeed = DebugConfig.causalityFractureSeed.get();
+
+        Random seededRandom = new Random(fractureSeed);
 
         int canvasSize = 16 * 5;
         int canvasHalfSize = canvasSize / 2;
@@ -223,7 +231,11 @@ public class ClientEvents {
 
         if (nativeImage == null) {
             nativeImage = new NativeImage(NativeImage.Format.RGBA, canvasSize, canvasSize, true);
-            System.out.println("Generated new image");
+            LOGGER.info("Initialized fracture nativeImage with seed {}", fractureSeed);
+        } else if (lastFractureSeed != fractureSeed) {
+            nativeImage.close();
+            nativeImage = new NativeImage(NativeImage.Format.RGBA, canvasSize, canvasSize, true);
+            LOGGER.info("Updated fracture nativeImage with new seed {}", fractureSeed);
         }
 
         int whiteColor = FastColor.ARGB32.color(255, 255, 255, 255);
@@ -338,14 +350,21 @@ public class ClientEvents {
 
         if (dynamicTexture == null) {
             dynamicTexture = new DynamicTexture(nativeImage);
-            System.out.println("Generated new texture");
-        }
+            dynamicTexture.upload();
+            LOGGER.info("Initialized fracture dynamicTexture");
 
-        dynamicTexture.upload();
+            if (textureLocation == null) {
+                textureLocation = Minecraft.getInstance().getTextureManager().register("fracture_mask_test", dynamicTexture);
+                LOGGER.info("Initialized fracture textureLocation");
+            }
+        } else if (lastFractureSeed != fractureSeed) {
+            dynamicTexture.close();
+            dynamicTexture = new DynamicTexture(nativeImage);
+            dynamicTexture.upload();
+            LOGGER.info("Updated fracture dynamicTexture");
 
-        if (textureLocation == null) {
             textureLocation = Minecraft.getInstance().getTextureManager().register("fracture_mask_test", dynamicTexture);
-            System.out.println("Generated new RL");
+            LOGGER.info("Updated fracture textureLocation");
         }
 
         graphics.blit(textureLocation, 0, 0, 0, 0, canvasSize * 2, canvasSize * 2, canvasSize * 2, canvasSize * 2);
