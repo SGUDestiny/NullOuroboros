@@ -47,6 +47,8 @@ public class GenericFloatingBlock extends BaseEntityBlock {
                 genericFloatingBlock.trailOffTicker = GenericFloatingBlockEntity.TRAILOFF_TICKER_START;
                 genericFloatingBlock.markUpdated();
 
+                stack.shrink(1);
+
                 level.playSound(null, pos, block.getSoundType(block.defaultBlockState(), level, pos, null).getPlaceSound(),
                         SoundSource.BLOCKS, 1f, 1f);
                 level.playSound(null, pos, SoundRegistry.GENERIC_FLOATING_BLOCK_CAMOUFLAGE.get(), SoundSource.BLOCKS, 1f, 1f);
@@ -93,6 +95,26 @@ public class GenericFloatingBlock extends BaseEntityBlock {
         }
 
         return super.getSoundType(state, level, pos, entity);
+    }
+
+    @Override
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, Player player) {
+        if (!level.isClientSide() && !player.isCreative()) {
+            if (level.getBlockEntity(pos) instanceof GenericFloatingBlockEntity genericFloatingBlock && genericFloatingBlock.originalBlock != null) {
+                popResource(level, pos, genericFloatingBlock.originalBlock.getBlock().asItem().getDefaultInstance());
+            }
+        }
+
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        if (level.getBlockEntity(pos) instanceof GenericFloatingBlockEntity genericFloatingBlock && genericFloatingBlock.originalBlock != null) {
+            super.spawnDestroyParticles(level, player, pos, genericFloatingBlock.originalBlock);
+        }
+
+        super.spawnDestroyParticles(level, player, pos, state);
     }
 
     @Override
