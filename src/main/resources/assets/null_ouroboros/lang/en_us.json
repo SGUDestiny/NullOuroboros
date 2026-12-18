@@ -24,6 +24,7 @@
   "block.null_ouroboros.blackmetal_truss": "Blackmetal Truss",
   "block.null_ouroboros.droplight": "Droplight",
   "block.null_ouroboros.broken_droplight": "Broken Droplight",
+  "block.null_ouroboros.generic_floating_block": "Generic Floating Block",
 
   "_entities": "ENTITIES",
   "entity.null_ouroboros.falling_droplight": "Falling Droplight",
@@ -51,5 +52,6 @@
   "sound.null_ouroboros.droplight_on": "Droplight turns on",
   "sound.null_ouroboros.droplight_off": "Droplight shuts off",
   "sound.null_ouroboros.droplight_drop": "Droplight shatters",
-  "sound.null_ouroboros.droplight_flicker": "Droplight flickers"
+  "sound.null_ouroboros.droplight_flicker": "Droplight flickers",
+  "sound.null_ouroboros.generic_floating_block_camouflage": "Generic Floating Block accepts new camouflage"
 }

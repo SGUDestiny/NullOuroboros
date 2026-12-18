@@ -24,5 +24,11 @@
       "null_ouroboros:droplight_flicker_2",
       "null_ouroboros:droplight_flicker_3"
     ]
+  },
+  "generic_floating_block_camouflage": {
+    "subtitle": "sound.null_ouroboros.generic_floating_block_camouflage",
+    "sounds": [
+      "null_ouroboros:generic_floating_block_camouflage"
+    ]
   }
 }

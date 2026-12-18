@@ -1,0 +1,17 @@
+package destiny.null_ouroboros.server.registry;
+
+import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.server.block.block_entity.GenericFloatingBlockEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class BlockEntityRegistry {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, NullOuroboros.MODID);
+
+    public static final Supplier<BlockEntityType<GenericFloatingBlockEntity>> GENERIC_FLOATING_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("generic_floating_block_entity", () -> BlockEntityType.Builder.of(GenericFloatingBlockEntity::new,
+                                    BlockRegistry.GENERIC_FLOATING_BLOCK.get()).build(null));
+}

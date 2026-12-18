@@ -1,7 +1,6 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
-import destiny.null_ouroboros.server.registry.BlockRegistry;
 import destiny.null_ouroboros.server.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -133,7 +132,7 @@ public class BlackmetalTrussBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter getter, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         Connection connection = state.getValue(CONNECTION);
         Direction facing = state.getValue(FACING);
 
@@ -233,7 +232,8 @@ public class BlackmetalTrussBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+    public void neighborChanged(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Block neighborBlock, @NotNull BlockPos neighborPos,
+                                boolean movedByPiston) {
         if (!level.isClientSide) {
             BlockState newState = getConnectionState(state.getValue(FACING), state, level, pos);
 
@@ -275,7 +275,7 @@ public class BlackmetalTrussBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+    protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return null;
     }
 }

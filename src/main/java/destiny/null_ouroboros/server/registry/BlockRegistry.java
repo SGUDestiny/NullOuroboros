@@ -4,6 +4,7 @@ import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.block.BlackmetalTrussBlock;
 import destiny.null_ouroboros.server.block.BrokenDroplightBlock;
 import destiny.null_ouroboros.server.block.DroplightBlock;
+import destiny.null_ouroboros.server.block.GenericFloatingBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -84,6 +85,9 @@ public class BlockRegistry {
     public static final DeferredHolder<Block, PressurePlateBlock> BLACKMETAL_SUPPORT_PRESSURE_PLATE = registerBlock("blackmetal_support_pressure_plate",
             () -> new PressurePlateBlock(BLACKMETAL_BLOCKSET, BLACKMETAL_SUPPORT_PROPERTIES.noCollission()));
 
+    //Misc
+    public static final DeferredHolder<Block, GenericFloatingBlock> GENERIC_FLOATING_BLOCK = registerBlock("generic_floating_block",
+            () -> new GenericFloatingBlock(BLACKMETAL_SUPPORT_PROPERTIES));
 
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {

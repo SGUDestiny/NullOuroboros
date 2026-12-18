@@ -1,6 +1,7 @@
 package destiny.null_ouroboros;
 
 import destiny.null_ouroboros.client.config.ClientConfig;
+import destiny.null_ouroboros.client.render.block_entity.GenericFloatingBlockEntityRenderer;
 import destiny.null_ouroboros.server.registry.*;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -32,6 +33,7 @@ public class NullOuroboros {
         SoundRegistry.SOUNDS.register(modEventBus);
         EntityRegistry.ENTITIES.register(modEventBus);
         AdvancementTriggerRegistry.TRIGGERS.register(modEventBus);
+        BlockEntityRegistry.BLOCK_ENTITIES.register(modEventBus);
 
         ClientConfig.buildConfig();
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG, MODID + "-client.toml");
@@ -45,6 +47,9 @@ public class NullOuroboros {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(EntityRegistry.FALLING_DROPLIGHT.get(), FallingBlockRenderer::new);
+
+            event.registerBlockEntityRenderer(BlockEntityRegistry.GENERIC_FLOATING_BLOCK_ENTITY.get(),
+                    context -> new GenericFloatingBlockEntityRenderer());
         }
     }
 }

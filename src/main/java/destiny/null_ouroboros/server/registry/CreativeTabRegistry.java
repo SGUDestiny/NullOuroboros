@@ -46,6 +46,9 @@ public class CreativeTabRegistry {
 
                 //Blackmetal misc
                 output.accept(BlockRegistry.BLACKMETAL_TRUSS.get());
+
+                //Misc
+                output.accept(BlockRegistry.GENERIC_FLOATING_BLOCK.get());
             })
             .build()
     );
