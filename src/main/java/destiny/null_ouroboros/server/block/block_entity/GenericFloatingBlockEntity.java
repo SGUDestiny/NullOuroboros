@@ -89,17 +89,14 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
 
         floater.oldXRot = floater.xRot;
         floater.oldYRot = floater.yRot;
-        if (floater.xRot <= 0 && floater.oldXRot == 360) {
-            floater.oldXRot = -1;
+
+        if (floater.xRot >= 3600 || floater.yRot <= -3600) {
+            floater.xRot = 0;
+            floater.oldXRot = 0;
         }
-        if (floater.xRot == 360 && floater.oldXRot == 0) {
-            floater.oldXRot = 1;
-        }
-        if (floater.yRot == 0 && floater.oldYRot == 360) {
-            floater.oldYRot = -1;
-        }
-        if (floater.yRot == 360 && floater.oldYRot == 0) {
-            floater.oldYRot = 1;
+        if (floater.yRot >= 3600 || floater.yRot <= -3600) {
+            floater.yRot = 0;
+            floater.oldYRot = 0;
         }
 
         if (floater.snapbackTicker < SNAPBACK_TICKER_START) {
