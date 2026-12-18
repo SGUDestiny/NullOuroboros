@@ -47,7 +47,9 @@ public class GenericFloatingBlock extends BaseEntityBlock {
                 genericFloatingBlock.trailOffTicker = GenericFloatingBlockEntity.TRAILOFF_TICKER_START;
                 genericFloatingBlock.markUpdated();
 
-                stack.shrink(1);
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
 
                 level.playSound(null, pos, block.getSoundType(block.defaultBlockState(), level, pos, null).getPlaceSound(),
                         SoundSource.BLOCKS, 1f, 1f);

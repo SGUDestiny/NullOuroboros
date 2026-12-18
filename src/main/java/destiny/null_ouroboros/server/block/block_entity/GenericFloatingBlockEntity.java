@@ -48,6 +48,8 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
     public int snapbackTicker = -1;
     public float snapbackXRot = 0;
     public float snapbackYRot = 0;
+    public float snapbackDesiredXRot = 0;
+    public float snapbackDesiredYRot = 0;
     public boolean isSteppedOn = false;
     public float yBounce = 0;
     public float oldYBounce = 0;
@@ -73,6 +75,8 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
                 floater.snapbackTicker = SNAPBACK_TICKER_START;
                 floater.snapbackXRot = floater.xRot;
                 floater.snapbackYRot = floater.yRot;
+                floater.snapbackDesiredXRot = floater.xRot - Mth.wrapDegrees(floater.xRot);
+                floater.snapbackDesiredYRot = floater.yRot - Mth.wrapDegrees(floater.yRot);
             }
         } else {
             if (floater.trailOffTicker < TRAILOFF_TICKER_START) {
@@ -85,6 +89,18 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
 
         floater.oldXRot = floater.xRot;
         floater.oldYRot = floater.yRot;
+        if (floater.xRot <= 0 && floater.oldXRot == 360) {
+            floater.oldXRot = -1;
+        }
+        if (floater.xRot == 360 && floater.oldXRot == 0) {
+            floater.oldXRot = 1;
+        }
+        if (floater.yRot == 0 && floater.oldYRot == 360) {
+            floater.oldYRot = -1;
+        }
+        if (floater.yRot == 360 && floater.oldYRot == 0) {
+            floater.oldYRot = 1;
+        }
 
         if (floater.snapbackTicker < SNAPBACK_TICKER_START) {
             float delta = (float) floater.trailOffTicker / TRAILOFF_TICKER_END;
@@ -96,8 +112,8 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
             float delta = (float) floater.snapbackTicker / SNAPBACK_TICKER_END;
             float easeDelta = floater.easeInOutSine(delta);
 
-            floater.xRot = Mth.lerp(easeDelta, floater.snapbackXRot, 0);
-            floater.yRot = Mth.lerp(easeDelta, floater.snapbackYRot, 0);
+            floater.xRot = Mth.lerp(easeDelta, floater.snapbackXRot, floater.snapbackDesiredXRot);
+            floater.yRot = Mth.lerp(easeDelta, floater.snapbackYRot, floater.snapbackDesiredYRot);
         }
 
         floater.oldYBounce = floater.yBounce;
