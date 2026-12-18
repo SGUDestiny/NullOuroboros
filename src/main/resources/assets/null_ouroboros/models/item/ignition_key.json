@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "null_ouroboros:item/handheld_key",
   "textures": {
     "layer0": "null_ouroboros:item/ignition_key"
   }
