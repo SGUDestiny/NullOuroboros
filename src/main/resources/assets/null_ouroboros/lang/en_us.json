@@ -2,6 +2,7 @@
   "_items": "ITEMS",
   "item.null_ouroboros.blackmetal_panel": "Blackmetal Panel",
   "item.null_ouroboros.metallic_hydrogen_canister": "Metallic Hydrogen Canister",
+  "item.null_ouroboros.ignition_key": "Ignition Key",
 
   "_blocks": "BLOCKS",
   "block.null_ouroboros.blackmetal_plate": "Blackmetal Plate",

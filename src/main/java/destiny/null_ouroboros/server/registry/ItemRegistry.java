@@ -13,4 +13,8 @@ public class ItemRegistry {
     public static final DeferredHolder<Item, Item> BLACKMETAL_PANEL = ITEMS.register("blackmetal_panel", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> METALLIC_HYDROGEN_CANISTER = ITEMS.register("metallic_hydrogen_canister",
             () -> new Item(new Item.Properties().stacksTo(1)));
+
+    //Other
+    public static final DeferredHolder<Item, Item> IGNITION_KEY = ITEMS.register("ignition_key",
+            () -> new Item(new Item.Properties().stacksTo(1)));
 }

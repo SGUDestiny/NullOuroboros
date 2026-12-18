@@ -15,6 +15,9 @@ public class CreativeTabRegistry {
             .icon(() -> ItemRegistry.BLACKMETAL_PANEL.get().getDefaultInstance())
             .title(Component.translatable("tab.null_ouroboros.main"))
             .displayItems((parameters, output) -> {
+                //Other
+                output.accept(ItemRegistry.IGNITION_KEY.get());
+
                 //Resources
                 output.accept(ItemRegistry.BLACKMETAL_PANEL.get());
                 output.accept(ItemRegistry.METALLIC_HYDROGEN_CANISTER.get());
