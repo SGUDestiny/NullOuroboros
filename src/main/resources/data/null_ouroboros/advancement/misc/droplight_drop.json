@@ -1,0 +1,30 @@
+{
+  "display": {
+    "background": "null_ouroboros:textures/block/blackmetal_plate.png",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:broken_droplight"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.misc.droplight_drop.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.misc.droplight_drop.description"
+    },
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "null_ouroboros:generic_trigger"
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

@@ -29,6 +29,8 @@
   "entity.null_ouroboros.falling_droplight": "Falling Droplight",
 
   "_advancements": "ADVANCEMENTS",
+  "advancement.null_ouroboros.misc.droplight_drop.title": "Name Checks Out",
+  "advancement.null_ouroboros.misc.droplight_drop.description": "Witness a Droplight break near you.",
 
   "_tabs": "CREATIVE TABS",
   "tab.null_ouroboros.main": "NULL OUROBOROS",

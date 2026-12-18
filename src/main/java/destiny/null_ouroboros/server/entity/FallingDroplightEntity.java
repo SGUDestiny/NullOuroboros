@@ -1,8 +1,10 @@
 package destiny.null_ouroboros.server.entity;
 
+import destiny.null_ouroboros.server.registry.AdvancementTriggerRegistry;
 import destiny.null_ouroboros.server.registry.BlockRegistry;
 import destiny.null_ouroboros.server.registry.SoundRegistry;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -10,6 +12,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import static destiny.null_ouroboros.server.block.BrokenDroplightBlock.ACTIVE;
@@ -65,6 +68,12 @@ public class FallingDroplightEntity extends FallingBlockEntity {
                 }
 
                 level.setBlock(this.blockPosition(), brokenState, 3);
+
+                AABB advancementBox = new AABB(blockPosition()).inflate(8);
+
+                for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, advancementBox)) {
+                    AdvancementTriggerRegistry.GENERIC_TRIGGER.get().trigger(player);
+                }
 
                 level.playSound(null, this.blockPosition(), SoundRegistry.DROPLIGHT_DROP.get(), SoundSource.BLOCKS, 1f, 1f);
 

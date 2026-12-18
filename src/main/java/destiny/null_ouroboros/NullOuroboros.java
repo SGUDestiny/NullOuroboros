@@ -25,6 +25,7 @@ public class NullOuroboros {
         CreativeTabRegistry.TABS.register(modEventBus);
         SoundRegistry.SOUNDS.register(modEventBus);
         EntityRegistry.ENTITIES.register(modEventBus);
+        AdvancementTriggerRegistry.TRIGGERS.register(modEventBus);
     }
 
     @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
