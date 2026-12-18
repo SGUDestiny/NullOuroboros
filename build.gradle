@@ -22,6 +22,21 @@ repositories {
     maven {
         url = "https://maven.blamejared.com/"
     }
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'GeckoLib'
+                url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+            }
+        }
+        filter { includeGroupAndSubgroups('com.geckolib') }
+    }
 }
 
 base {
@@ -83,6 +98,8 @@ configurations {
 }
 
 dependencies {
+    implementation "curse.maven:geckolib-388172:9939003"
+
     // Compile against the JEI API without adding it as a runtime dependency.
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
 

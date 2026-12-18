@@ -40,3 +40,10 @@ file="META-INF/accesstransformer.cfg"
     versionRange="[19.76.1.484, )"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.9.6, )"
+    ordering="NONE"
+    side="BOTH"
