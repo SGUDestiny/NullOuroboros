@@ -2,6 +2,7 @@ package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
 import destiny.null_ouroboros.server.block.block_entity.GenericFloatingBlockEntity;
+import destiny.null_ouroboros.server.registry.BlockEntityRegistry;
 import destiny.null_ouroboros.server.registry.SoundRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +19,8 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -41,6 +44,7 @@ public class GenericFloatingBlock extends BaseEntityBlock {
 
             if (!(block instanceof BaseEntityBlock)) {
                 genericFloatingBlock.originalBlock = block.defaultBlockState();
+                genericFloatingBlock.trailOffTicker = GenericFloatingBlockEntity.TRAILOFF_TICKER_START;
                 genericFloatingBlock.markUpdated();
 
                 level.playSound(null, pos, block.getSoundType(block.defaultBlockState(), level, pos, null).getPlaceSound(),
@@ -94,6 +98,11 @@ public class GenericFloatingBlock extends BaseEntityBlock {
     @Override
     protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return null;
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, BlockEntityRegistry.GENERIC_FLOATING_BLOCK_ENTITY.get(), GenericFloatingBlockEntity::tick);
     }
 
     @Override

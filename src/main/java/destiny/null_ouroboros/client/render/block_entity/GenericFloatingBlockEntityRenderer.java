@@ -2,6 +2,7 @@ package destiny.null_ouroboros.client.render.block_entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.block.block_entity.GenericFloatingBlockEntity;
 import net.minecraft.client.Minecraft;
@@ -9,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -48,9 +50,19 @@ public class GenericFloatingBlockEntityRenderer extends GeoBlockRenderer<Generic
 
         RenderType renderType1 = RenderType.translucent();
 
+        float lerpedXRot = Mth.lerp(partialTick, animatable.oldXRot, animatable.xRot);
+        float lerpedYRot = Mth.lerp(partialTick, animatable.oldYRot, animatable.yRot);
+
         poseStack.pushPose();
 
+        poseStack.translate(0, Mth.lerp(partialTick, animatable.oldYBounce, animatable.yBounce), 0f);
+
         poseStack.translate(-0.5f, 0f, -0.5f);
+
+        poseStack.translate(0.5f, 0.5f, 0.5f);
+        poseStack.mulPose(Axis.XP.rotationDegrees(lerpedXRot));
+        poseStack.mulPose(Axis.YP.rotationDegrees(lerpedYRot));
+        poseStack.translate(-0.5f, -0.5f, -0.5f);
 
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().tesselateWithAO(level, blockModel, originalBlock, animatable.getBlockPos(),
                 poseStack, bufferSource.getBuffer(renderType1), false, level.getRandom(), 123, packedOverlay, modelData, renderType1);
