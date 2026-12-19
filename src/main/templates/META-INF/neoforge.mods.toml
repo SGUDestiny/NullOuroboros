@@ -36,14 +36,14 @@ file="META-INF/accesstransformer.cfg"
 
 [[dependencies.${mod_id}]]
     modId="jei"
-    mandatory=false
+    type="optional"
     versionRange="[19.76.1.484, )"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="geckolib"
-    mandatory=true
+    type="required"
     versionRange="[4.9.6, )"
     ordering="NONE"
     side="BOTH"
