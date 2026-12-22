@@ -1,9 +1,10 @@
 package destiny.null_ouroboros.server.fracture;
 
-import destiny.null_ouroboros.server.util.CoolerVec2;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FractureSkeleton {
@@ -30,25 +31,28 @@ public class FractureSkeleton {
         skeleton.leftVertices.forEach(vertex -> leftVerticesTag.add(FractureVertex.serialize(vertex)));
         tag.put(LEFT_VERTICES, leftVerticesTag);
 
-        tag.put(PREVIOUS_OFFSET_CURSOR, CoolerVec2.serialize(previousOffsetCursor));
-        tag.put(OLD_OFFSET_CURSOR, CoolerVec2.serialize(oldOffsetCursor));
-        tag.put(OFFSET_CURSOR, CoolerVec2.serialize(offsetCursor));
-        tag.put(OFFSET_TARGET, CoolerVec2.serialize(offsetTarget));
-        tag.putInt(OFFSET_TICKER, offsetTicker);
-        tag.putInt(OFFSET_TICKER_TARGET, offsetTickerTarget);
+        ListTag rightVerticesTag = new ListTag();
+        skeleton.rightVertices.forEach(vertex -> rightVerticesTag.add(FractureVertex.serialize(vertex)));
+        tag.put(RIGHT_VERTICES, rightVerticesTag);
 
         return tag;
     }
 
-    public static FractureVertex deserialize(CompoundTag tag) {
-        CoolerVec2 originPos = CoolerVec2.deserialize(tag, ORIGIN_POS);
-        CoolerVec2 previousOffsetCursor = CoolerVec2.deserialize(tag, PREVIOUS_OFFSET_CURSOR);
-        CoolerVec2 oldOffsetCursor = CoolerVec2.deserialize(tag, OLD_OFFSET_CURSOR);
-        CoolerVec2 offsetCursor = CoolerVec2.deserialize(tag, OFFSET_CURSOR);
-        CoolerVec2 offsetTarget = CoolerVec2.deserialize(tag, OFFSET_TARGET);
-        int offsetTicker = tag.getInt(OFFSET_TICKER);
-        int offsetTickerTarget = tag.getInt(OFFSET_TICKER_TARGET);
+    public static FractureSkeleton deserialize(CompoundTag tag) {
+        FractureVertex originVertex = FractureVertex.deserialize(tag.getCompound(ORIGIN_VERTEX));
 
-        return new FractureVertex(originPos, previousOffsetCursor, oldOffsetCursor, offsetCursor, offsetTarget, offsetTicker, offsetTickerTarget);
+        List<FractureVertex> leftVertices = new ArrayList<>();
+        ListTag leftVerticesTag = tag.getList(LEFT_VERTICES, ListTag.TAG_COMPOUND);
+        for (Tag tag1 : leftVerticesTag) {
+            leftVertices.add(FractureVertex.deserialize((CompoundTag) tag1));
+        }
+
+        List<FractureVertex> rightVertices = new ArrayList<>();
+        ListTag rightVerticesTag = tag.getList(RIGHT_VERTICES, ListTag.TAG_COMPOUND);
+        for (Tag tag1 : rightVerticesTag) {
+            rightVertices.add(FractureVertex.deserialize((CompoundTag) tag1));
+        }
+
+        return new FractureSkeleton(originVertex, leftVertices, rightVertices);
     }
 }

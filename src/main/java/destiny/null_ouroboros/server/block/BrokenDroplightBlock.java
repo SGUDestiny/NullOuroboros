@@ -1,12 +1,16 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
+import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.registry.SoundRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -15,6 +19,7 @@ import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -45,6 +50,16 @@ public class BrokenDroplightBlock extends DroplightBlock {
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite()).setValue(POWERED, false).setValue(ACTIVE, false)
                 .setValue(LIT, false).setValue(LYING, false);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
+            CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            CausalityFractureAttachment.createFracture(level, fractureAttachment, pos.above());
+        }
+
+        return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
     public void checkAndFlip(BlockState state, ServerLevel level, BlockPos pos) {

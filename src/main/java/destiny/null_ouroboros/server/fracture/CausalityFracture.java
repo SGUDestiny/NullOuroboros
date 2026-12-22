@@ -1,13 +1,20 @@
 package destiny.null_ouroboros.server.fracture;
 
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import oshi.util.tuples.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 public class CausalityFracture {
@@ -19,6 +26,10 @@ public class CausalityFracture {
     public static final int MAX_VOLUME_HALF_WIDTH = 4;
     public static final int CENTER_VOLUME_HALF_WIDTH = 10;
 
+    public static final String ORIGIN_POS = "origin_pos";
+    public static final String FRACTURE_SKELETON = "fracture_skeleton";
+    public static final String FRACTURE_VOLUME = "fracture_volume";
+
     public BlockPos originPos;
     public FractureSkeleton fractureSkeleton;
     public List<FractureTriangle> fractureVolume;
@@ -27,11 +38,21 @@ public class CausalityFracture {
         this.originPos = originPos;
     }
 
-    public void tick(ServerLevel serverLevel) {
-        if (fractureSkeleton == null) {
-            bakeFracture(serverLevel);
-        } else {
-            tickFractureOffset();
+    public CausalityFracture(BlockPos originPos, FractureSkeleton fractureSkeleton, List<FractureTriangle> fractureVolume) {
+        this.originPos = originPos;
+        this.fractureSkeleton = fractureSkeleton;
+        this.fractureVolume = fractureVolume;
+    }
+
+    public void tick(Level level) {
+        if (!level.isClientSide()) {
+            if (fractureSkeleton == null) {
+                bakeFracture((ServerLevel) level);
+            } else {
+                tickFractureOffset();
+            }
+
+            level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
         }
     }
 
@@ -219,7 +240,13 @@ public class CausalityFracture {
                 //Otherwise reach further back in the list and get previous upper and lower vertices
                 previousVertex = sideVertices.get(vertex - 1);
 
-                FractureVertex previousPreviousVertex = sideVertices.get(vertex - 2);
+                FractureVertex previousPreviousVertex;
+                if (vertex == 1) {
+                    previousPreviousVertex = originVertex;
+                } else {
+                    previousPreviousVertex = sideVertices.get(vertex - 2);
+                }
+
                 Pair<FractureVertex, FractureVertex> previousVolumeVertices = getUpperLowerVolumePair(previousPreviousVertex, previousVertex, currentVertex,
                         volumeWidth);
 
@@ -274,9 +301,30 @@ public class CausalityFracture {
         return new Pair<>(volumeVertexUpper, volumeVertexLower);
     }
 
-    public record FractureSkeleton(FractureVertex originVertex, List<FractureVertex> leftVertices, List<FractureVertex> rightVertices) {
+    public static CompoundTag serialize(CausalityFracture fracture) {
+        CompoundTag tag = new CompoundTag();
+
+        tag.put(ORIGIN_POS, NbtUtils.writeBlockPos(fracture.originPos));
+        tag.put(FRACTURE_SKELETON, FractureSkeleton.serialize(fracture.fractureSkeleton));
+
+        ListTag fractureVolumeTag = new ListTag();
+        fracture.fractureVolume.forEach(vertex -> fractureVolumeTag.add(FractureTriangle.serialize(vertex)));
+        tag.put(FRACTURE_VOLUME, fractureVolumeTag);
+
+        return tag;
     }
 
-    public record FractureTriangle(FractureVertex vertex1, FractureVertex vertex2, FractureVertex vertex3) {
+    public static CausalityFracture deserialize(CompoundTag tag) {
+        BlockPos originPos = NbtUtils.readBlockPos(tag.getCompound(ORIGIN_POS), ORIGIN_POS).orElse(null);
+
+        FractureSkeleton fractureSkeleton = FractureSkeleton.deserialize(tag.getCompound(FRACTURE_SKELETON));
+
+        List<FractureTriangle> fractureVolume = new ArrayList<>();
+        ListTag fractureVolumeTag = tag.getList(FRACTURE_VOLUME, ListTag.TAG_COMPOUND);
+        for (Tag tag1 : fractureVolumeTag) {
+            fractureVolume.add(FractureTriangle.deserialize((CompoundTag) tag1));
+        }
+
+        return new CausalityFracture(originPos, fractureSkeleton, fractureVolume);
     }
 }

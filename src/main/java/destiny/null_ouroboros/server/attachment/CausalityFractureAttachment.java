@@ -1,13 +1,17 @@
 package destiny.null_ouroboros.server.attachment;
 
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -16,22 +20,40 @@ import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class CausalityFractureAttachment {
     public static final StreamCodec<RegistryFriendlyByteBuf, CausalityFractureAttachment> STREAM_CODEC = StreamCodec.of(
-            (buf, attach) -> buf.writeNbt(attach.serializeNBT(buf.registryAccess())),
+            (buf, attachment) -> buf.writeNbt(serializeNBT(attachment, buf.registryAccess())),
             (buf) -> {
-                CausalityFractureAttachment attachment = new CausalityFractureAttachment();
                 CompoundTag tag = buf.readNbt();
 
+                CausalityFractureAttachment attachment;
                 if(tag != null) {
-                    attachment.deserializeNBT(buf.registryAccess(), tag);
+                    attachment = CausalityFractureAttachment.deserializeNBT(buf.registryAccess(), tag);
+                } else {
+                    attachment = new CausalityFractureAttachment(new ConcurrentHashMap<>());
                 }
 
                 return attachment;
             }
     );
 
+    public static final String CAUSALITY_FRACTURES = "causality_fractures";
+
     public Map<BlockPos, CausalityFracture> causalityFractures = new ConcurrentHashMap<>();
 
+    public CausalityFractureAttachment(IAttachmentHolder iAttachmentHolder) {
+
+    }
+
+    public CausalityFractureAttachment(Map<BlockPos, CausalityFracture> causalityFractures) {
+        this.causalityFractures = causalityFractures;
+    }
+
     public void tick(Level level) {
+        for (Map.Entry<BlockPos, CausalityFracture> causalityFractureEntry : causalityFractures.entrySet()) {
+            CausalityFracture fracture = causalityFractureEntry.getValue();
+
+            fracture.tick(level);
+        }
+
         if (level.isClientSide()) {
             LOGGER.info("Ticking from CLIENT");
         } else {
@@ -39,14 +61,31 @@ public class CausalityFractureAttachment {
         }
     }
 
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos));
+        level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+    }
+
+    public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
+
+        ListTag causalityFracturesTag = new ListTag();
+        attachment.causalityFractures.forEach((blockPos, fracture) -> causalityFracturesTag.add(CausalityFracture.serialize(fracture)));
+        tag.put(CAUSALITY_FRACTURES, causalityFracturesTag);
 
         return tag;
     }
 
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
+    public static CausalityFractureAttachment deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
+        Map<BlockPos, CausalityFracture> causalityFractures = new ConcurrentHashMap<>();
+        ListTag causalityFracturesTag = tag.getList(CAUSALITY_FRACTURES, ListTag.TAG_COMPOUND);
 
+        for (Tag tag1 : causalityFracturesTag) {
+            CausalityFracture fracture = CausalityFracture.deserialize((CompoundTag) tag1);
+
+            causalityFractures.put(fracture.originPos, fracture);
+        }
+
+        return new CausalityFractureAttachment(causalityFractures);
     }
-
 }

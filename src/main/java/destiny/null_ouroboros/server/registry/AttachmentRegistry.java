@@ -10,7 +10,6 @@ import net.neoforged.neoforge.attachment.IAttachmentSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import org.jetbrains.annotations.Nullable;
 
 public class AttachmentRegistry {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, NullOuroboros.MODID);
@@ -21,15 +20,13 @@ public class AttachmentRegistry {
                             .serialize(new IAttachmentSerializer<CompoundTag, CausalityFractureAttachment>() {
                                 @Override
                                 public CausalityFractureAttachment read(IAttachmentHolder holder, CompoundTag tag, HolderLookup.Provider provider) {
-                                    CausalityFractureAttachment causalityFracture = new CausalityFractureAttachment();
-                                    causalityFracture.deserializeNBT(provider, tag);
 
-                                    return causalityFracture;
+                                    return CausalityFractureAttachment.deserializeNBT(provider, tag);
                                 }
 
                                 @Override
-                                public @Nullable CompoundTag write(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
-                                    return attachment.serializeNBT(provider);
+                                public CompoundTag write(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
+                                    return CausalityFractureAttachment.serializeNBT(attachment, provider);
                                 }
                             })
                             .sync(CausalityFractureAttachment.STREAM_CODEC)
