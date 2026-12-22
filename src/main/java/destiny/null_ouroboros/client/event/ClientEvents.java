@@ -64,7 +64,7 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderOverlay(RenderGuiLayerEvent.Post event) {
+    public static void onRenderOverlay1(RenderGuiLayerEvent.Post event) {
         ClientLevel level = Minecraft.getInstance().level;
 
         if (level == null) return;

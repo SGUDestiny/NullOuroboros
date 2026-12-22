@@ -1,12 +1,15 @@
 package destiny.null_ouroboros.server.util;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class CoolerVec2 extends Vec2 {
     public static final CoolerVec2 ZERO = new CoolerVec2(0.0F, 0.0F);
+
+    public static final String X = "x";
+    public static final String Y = "y";
 
     public CoolerVec2(float x, float y) {
         super(x, y);
@@ -73,5 +76,20 @@ public class CoolerVec2 extends Vec2 {
     public CoolerVec2 normalize() {
         float f = Mth.sqrt(this.x * this.x + this.y * this.y);
         return f < 1.0E-4F ? ZERO : new CoolerVec2(this.x / f, this.y / f);
+    }
+
+    public static CompoundTag serialize(CoolerVec2 vec2) {
+        CompoundTag tag = new CompoundTag();
+
+        tag.putFloat(X, vec2.x);
+        tag.putFloat(Y, vec2.y);
+
+        return tag;
+    }
+
+    public static CoolerVec2 deserialize(CompoundTag tag, String key) {
+        CompoundTag vectorTag = tag.getCompound(key);
+
+        return new CoolerVec2(vectorTag.getFloat(X), vectorTag.getFloat(Y));
     }
 }

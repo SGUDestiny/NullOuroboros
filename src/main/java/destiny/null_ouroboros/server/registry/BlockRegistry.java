@@ -1,10 +1,7 @@
 package destiny.null_ouroboros.server.registry;
 
 import destiny.null_ouroboros.NullOuroboros;
-import destiny.null_ouroboros.server.block.BlackmetalTrussBlock;
-import destiny.null_ouroboros.server.block.BrokenDroplightBlock;
-import destiny.null_ouroboros.server.block.DroplightBlock;
-import destiny.null_ouroboros.server.block.GenericFloatingBlock;
+import destiny.null_ouroboros.server.block.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -88,6 +85,9 @@ public class BlockRegistry {
     //Misc
     public static final DeferredHolder<Block, GenericFloatingBlock> GENERIC_FLOATING_BLOCK = registerBlock("generic_floating_block",
             () -> new GenericFloatingBlock(BLACKMETAL_SUPPORT_PROPERTIES));
+
+    public static final DeferredHolder<Block, EntropicCascadeFacilitatorBlock> ENTROPIC_CASCADE_FACILITATOR = registerBlock("entropic_cascade_facilitator",
+            () -> new EntropicCascadeFacilitatorBlock(BLACKMETAL_SUPPORT_PROPERTIES));
 
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {

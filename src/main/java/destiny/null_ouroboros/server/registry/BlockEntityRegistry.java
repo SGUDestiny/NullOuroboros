@@ -1,6 +1,7 @@
 package destiny.null_ouroboros.server.registry;
 
 import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.server.block.block_entity.EntropicCascadeFacilitatorBlockEntity;
 import destiny.null_ouroboros.server.block.block_entity.GenericFloatingBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -14,4 +15,7 @@ public class BlockEntityRegistry {
     public static final Supplier<BlockEntityType<GenericFloatingBlockEntity>> GENERIC_FLOATING_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("generic_floating_block_entity", () -> BlockEntityType.Builder.of(GenericFloatingBlockEntity::new,
                                     BlockRegistry.GENERIC_FLOATING_BLOCK.get()).build(null));
+    public static final Supplier<BlockEntityType<EntropicCascadeFacilitatorBlockEntity>> ENTROPIC_CASCADE_FACILITATOR_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("entropic_cascade_facilitator_block_entity", () -> BlockEntityType.Builder.of(EntropicCascadeFacilitatorBlockEntity::new,
+                    BlockRegistry.ENTROPIC_CASCADE_FACILITATOR.get()).build(null));
 }

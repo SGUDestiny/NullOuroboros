@@ -101,13 +101,13 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
 
         if (floater.snapbackTicker < SNAPBACK_TICKER_START) {
             float delta = (float) floater.trailOffTicker / TRAILOFF_TICKER_END;
-            float easeDelta = floater.easeInOutSine(delta);
+            float easeDelta = MathUtil.easeInOutSine(delta);
 
             floater.xRot = floater.xRot + Mth.lerp(easeDelta, 0, floater.xRotationRate);
             floater.yRot = floater.yRot + Mth.lerp(easeDelta, 0, floater.yRotationRate);
         } else {
             float delta = (float) floater.snapbackTicker / SNAPBACK_TICKER_END;
-            float easeDelta = floater.easeInOutSine(delta);
+            float easeDelta = MathUtil.easeInOutSine(delta);
 
             floater.xRot = Mth.lerp(easeDelta, floater.snapbackXRot, floater.snapbackDesiredXRot);
             floater.yRot = Mth.lerp(easeDelta, floater.snapbackYRot, floater.snapbackDesiredYRot);
@@ -120,12 +120,12 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
 
             if (floater.snapbackTicker > halfDuration) {
                 float delta = (float) (floater.snapbackTicker - halfDuration) / halfDuration;
-                float easeDelta = floater.easeInOutSine(delta);
+                float easeDelta = MathUtil.easeInOutSine(delta);
 
                 floater.yBounce = Mth.lerp(easeDelta, -0.2f, 0f);
             } else {
                 float delta = (float) floater.snapbackTicker / halfDuration;
-                float easeDelta = floater.easeInOutSine(delta);
+                float easeDelta = MathUtil.easeInOutSine(delta);
 
                 floater.yBounce = Mth.lerp(easeDelta, 0f, -0.2f);
             }
@@ -141,10 +141,6 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
         }
 
         floater.markUpdated();
-    }
-
-    public float easeInOutSine(float delta) {
-        return (float) (-(Math.cos(Math.PI * delta) - 1) / 2);
     }
 
     @Override

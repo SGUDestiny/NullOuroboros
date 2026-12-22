@@ -1,0 +1,34 @@
+package destiny.null_ouroboros.server.event;
+
+import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+@EventBusSubscriber(modid = NullOuroboros.MODID)
+public class CommonEvents {
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Pre event) {
+        Level level = event.getLevel();
+
+        CausalityFractureAttachment causalityFracture = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        causalityFracture.tick(level);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
+        Player player = event.getEntity();
+
+        if(player instanceof ServerPlayer) {
+            Level level = player.level();
+
+            level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        }
+    }
+}

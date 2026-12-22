@@ -3,6 +3,10 @@ package destiny.null_ouroboros.server.util;
 import net.minecraft.world.level.Level;
 
 public class MathUtil {
+    public static float easeInOutSine(float delta) {
+        return (float) (-(Math.cos(Math.PI * delta) - 1) / 2);
+    }
+
     public static float getBoundRandomFloatStatic(Level level, float origin, float limit) {
         return origin + (limit - origin) * level.getRandom().nextFloat();
     }

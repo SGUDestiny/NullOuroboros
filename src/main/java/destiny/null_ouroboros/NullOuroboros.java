@@ -1,6 +1,7 @@
 package destiny.null_ouroboros;
 
 import destiny.null_ouroboros.client.config.ClientConfig;
+import destiny.null_ouroboros.client.render.block_entity.EntropicCascadeFacilitatorBlockEntityRenderer;
 import destiny.null_ouroboros.client.render.block_entity.GenericFloatingBlockEntityRenderer;
 import destiny.null_ouroboros.server.registry.*;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
@@ -34,6 +35,7 @@ public class NullOuroboros {
         EntityRegistry.ENTITIES.register(modEventBus);
         AdvancementTriggerRegistry.TRIGGERS.register(modEventBus);
         BlockEntityRegistry.BLOCK_ENTITIES.register(modEventBus);
+        AttachmentRegistry.ATTACHMENT_TYPES.register(modEventBus);
 
         ClientConfig.buildConfig();
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG, MODID + "-client.toml");
@@ -50,6 +52,8 @@ public class NullOuroboros {
 
             event.registerBlockEntityRenderer(BlockEntityRegistry.GENERIC_FLOATING_BLOCK_ENTITY.get(),
                     context -> new GenericFloatingBlockEntityRenderer());
+            event.registerBlockEntityRenderer(BlockEntityRegistry.ENTROPIC_CASCADE_FACILITATOR_BLOCK_ENTITY.get(),
+                    context -> new EntropicCascadeFacilitatorBlockEntityRenderer());
         }
     }
 }
