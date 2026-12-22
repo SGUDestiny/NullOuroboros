@@ -1,15 +1,22 @@
 package destiny.null_ouroboros.client.event;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.client.config.ClientConfig;
 import destiny.null_ouroboros.client.config.DebugConfig;
+import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
+import destiny.null_ouroboros.server.fracture.CausalityFracture;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.neoforged.api.distmarker.Dist;
@@ -20,6 +27,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 import static destiny.null_ouroboros.NullOuroboros.LOGGER;
@@ -35,8 +43,30 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         ClientLevel level = Minecraft.getInstance().level;
+        RenderLevelStageEvent.Stage stage = event.getStage();
 
-        if (level == null) {
+        if (level == null)
+            return;
+        if(stage.equals(RenderLevelStageEvent.Stage.AFTER_ENTITIES))
+        {
+            Camera camera = event.getCamera();
+            float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+            PoseStack pose = event.getPoseStack();
+
+            CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            for(Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet())
+            {
+                BlockPos pos = entry.getKey();
+                CausalityFracture fracture = entry.getValue();
+
+                pose.pushPose();
+                pose.translate(-camera.getPosition().x+pos.getX(),
+                        -camera.getPosition().y+pos.getY(),
+                        -camera.getPosition().z+pos.getZ());
+
+                //TODO - ADD RENDER CODE HERE, I DO NOT UNDERSTAND THIS BULLSHIT
+                pose.popPose();
+            }
         }
 
 /*        RenderLevelStageEvent.Stage stage = event.getStage();

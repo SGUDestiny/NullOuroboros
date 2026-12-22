@@ -53,17 +53,10 @@ public class CausalityFractureAttachment {
 
             fracture.tick(level);
         }
-
-        if (level.isClientSide()) {
-            LOGGER.info("Ticking from CLIENT");
-        } else {
-            LOGGER.info("Ticking from SERVER");
-        }
     }
 
     public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
         fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos));
-        level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
     }
 
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {

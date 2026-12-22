@@ -52,7 +52,7 @@ public class CausalityFracture {
                 tickFractureOffset();
             }
 
-            level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+//            level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
         }
     }
 
@@ -89,6 +89,8 @@ public class CausalityFracture {
 
         fractureSkeleton = bakeSkeleton(seededRandom);
         fractureVolume = bakeVolume();
+
+        serverLevel.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
     }
 
     private FractureSkeleton bakeSkeleton(Random seededRandom) {
@@ -304,7 +306,7 @@ public class CausalityFracture {
     public static CompoundTag serialize(CausalityFracture fracture) {
         CompoundTag tag = new CompoundTag();
 
-        tag.put(ORIGIN_POS, NbtUtils.writeBlockPos(fracture.originPos));
+        tag.putLong(ORIGIN_POS, fracture.originPos.asLong());
         tag.put(FRACTURE_SKELETON, FractureSkeleton.serialize(fracture.fractureSkeleton));
 
         ListTag fractureVolumeTag = new ListTag();
@@ -315,7 +317,7 @@ public class CausalityFracture {
     }
 
     public static CausalityFracture deserialize(CompoundTag tag) {
-        BlockPos originPos = NbtUtils.readBlockPos(tag.getCompound(ORIGIN_POS), ORIGIN_POS).orElse(null);
+        BlockPos originPos = BlockPos.of(tag.getLong(ORIGIN_POS));
 
         FractureSkeleton fractureSkeleton = FractureSkeleton.deserialize(tag.getCompound(FRACTURE_SKELETON));
 
