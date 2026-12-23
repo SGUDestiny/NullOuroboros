@@ -45,10 +45,8 @@
   "null_ouroboros.configuration.debug.tooltip": "Config related to various debugging stuff",
   "null_ouroboros.configuration.section.null.ouroboros.client.toml.title": "NULL OUROBOROS",
   "null_ouroboros.configuration.section.null.ouroboros.client.toml": "Configure to your heart's content",
-  "config.client.renderDebugFracturePreview": "Render Causality Fracture",
-  "config.client.renderDebugFracturePreview.tooltip": "Renders a debug Causality Fracture on your screen, currently doesn't use world seed",
-  "config.client.causalityFractureSeed": "Causality Fracture Seed",
-  "config.client.causalityFractureSeed.tooltip": "Sets the seed that will be used in debug Causality Fracture render, updates on runtime",
+  "config.client.renderDebugFracturePoints": "Render Causality Fracture Points",
+  "config.client.renderDebugFracturePoints.tooltip": "Renders debug points over the Causality Fracture's vertices. Red is the fracture's skeleton, green is the fracture's volume.",
 
   "_sounds": "SOUND SUBTITLES",
   "sound.null_ouroboros.droplight_on": "Droplight turns on",

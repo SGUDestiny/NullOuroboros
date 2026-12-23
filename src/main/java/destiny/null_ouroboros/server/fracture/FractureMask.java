@@ -100,7 +100,7 @@ public class FractureMask {
                 }
             }
 
-            if (DebugConfig.renderDebugFracturePreview.get()) {
+            if (DebugConfig.renderDebugFracturePoints.get()) {
                 nativeImage.setPixelRGBA((int) (vertex1.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
                         (int) (CANVAS_HALF_SIZE - vertex1.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
                 nativeImage.setPixelRGBA((int) (vertex2.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
@@ -110,7 +110,7 @@ public class FractureMask {
             }
         }
 
-        if (DebugConfig.renderDebugFracturePreview.get()) {
+        if (DebugConfig.renderDebugFracturePoints.get()) {
             FractureVertex originVertex = fractureSkeleton.originVertex;
             List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
             List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
