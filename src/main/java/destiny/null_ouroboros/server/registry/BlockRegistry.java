@@ -88,6 +88,8 @@ public class BlockRegistry {
 
     public static final DeferredHolder<Block, EntropicCascadeFacilitatorBlock> ENTROPIC_CASCADE_FACILITATOR = registerBlock("entropic_cascade_facilitator",
             () -> new EntropicCascadeFacilitatorBlock(BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, DebugFractureMaker> DEBUG_FRACTURE_MAKER = registerBlock("debug_fracture_maker",
+            () -> new DebugFractureMaker(BLACKMETAL_SUPPORT_PROPERTIES));
 
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {

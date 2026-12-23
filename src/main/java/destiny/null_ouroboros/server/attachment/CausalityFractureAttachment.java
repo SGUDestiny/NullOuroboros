@@ -58,6 +58,14 @@ public class CausalityFractureAttachment {
         fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture(level)));
     }
 
+    public static void removeFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        fractureAttachment.causalityFractures.remove(originPos);
+    }
+
+    public static boolean hasFractureAt(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        return fractureAttachment.causalityFractures.get(originPos) != null;
+    }
+
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
 
