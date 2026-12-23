@@ -63,10 +63,10 @@ public class FractureMask {
     }
 
     public void tick() {
-        tickVolumeOffsets();
-
         updateVolumeTriangles(originVolume, leftSideVolume, fractureSkeleton.leftVertices.getLast(), rightSideVolume,
                 fractureSkeleton.rightVertices.getLast());
+
+        tickVolumeOffsets();
     }
 
     public void updateProceduralMask() {
@@ -79,35 +79,36 @@ public class FractureMask {
                 for (int y = -CANVAS_HALF_SIZE; y < CANVAS_HALF_SIZE; y++) {
                     CoolerVec2 currentPixel = new CoolerVec2(x, y);
 
-                    if (MathUtil.isInTriangle2d(currentPixel, vertex1.getTruePos(), vertex2.getTruePos(), vertex3.getTruePos())) {
+                    if (MathUtil.isInTriangle2d(currentPixel, vertex1.getTrueClampedPos(CANVAS_HALF_SIZE), vertex2.getTrueClampedPos(CANVAS_HALF_SIZE),
+                            vertex3.getTrueClampedPos(CANVAS_HALF_SIZE))) {
                         nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
                     }
                 }
             }
 
-            nativeImage.setPixelRGBA((int) (vertex1.getTrueX() + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - vertex1.getTrueY() - 1), GREEN_COLOR);
-            nativeImage.setPixelRGBA((int) (vertex2.getTrueX() + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - vertex2.getTrueY() - 1), GREEN_COLOR);
-            nativeImage.setPixelRGBA((int) (vertex3.getTrueX() + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - vertex3.getTrueY() - 1), GREEN_COLOR);
+            nativeImage.setPixelRGBA((int) (vertex1.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                    (int) (CANVAS_HALF_SIZE - vertex1.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
+            nativeImage.setPixelRGBA((int) (vertex2.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                    (int) (CANVAS_HALF_SIZE - vertex2.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
+            nativeImage.setPixelRGBA((int) (vertex3.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                    (int) (CANVAS_HALF_SIZE - vertex3.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
         }
 
         FractureVertex originVertex = fractureSkeleton.originVertex;
         List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
         List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
 
-        nativeImage.setPixelRGBA((int) (originVertex.getTrueX() + CANVAS_HALF_SIZE),
-                (int) (CANVAS_HALF_SIZE - originVertex.getTrueY() - 1), RED_COLOR);
+        nativeImage.setPixelRGBA((int) (originVertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                (int) (CANVAS_HALF_SIZE - originVertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
 
         for (FractureVertex vertex : leftVertices) {
-            nativeImage.setPixelRGBA((int) (vertex.getTrueX() + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - vertex.getTrueY() - 1), RED_COLOR);
+            nativeImage.setPixelRGBA((int) (vertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                    (int) (CANVAS_HALF_SIZE - vertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
         }
 
         for (FractureVertex vertex : rightVertices) {
-            nativeImage.setPixelRGBA((int) (vertex.getTrueX() + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - vertex.getTrueY() - 1), RED_COLOR);
+            nativeImage.setPixelRGBA((int) (vertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
+                    (int) (CANVAS_HALF_SIZE - vertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
         }
 
         dynamicTexture.upload();
@@ -138,20 +139,14 @@ public class FractureMask {
 
         //Tick offsets of left side's volume
         for (VertexPair pair : leftSideVolume) {
-            FractureVertex volumeUpper = pair.upperVertex;
-            volumeUpper.tickOffset();
-
-            FractureVertex volumeLower = pair.lowerVertex;
-            volumeLower.tickOffset();
+            pair.upperVertex.tickOffset();
+            pair.lowerVertex.tickOffset();
         }
 
         //Tick offsets of right side's volume
         for (VertexPair pair : rightSideVolume) {
-            FractureVertex volumeUpper = pair.upperVertex;
-            volumeUpper.tickOffset();
-
-            FractureVertex volumeLower = pair.lowerVertex;
-            volumeLower.tickOffset();
+            pair.upperVertex.tickOffset();
+            pair.lowerVertex.tickOffset();
         }
     }
 

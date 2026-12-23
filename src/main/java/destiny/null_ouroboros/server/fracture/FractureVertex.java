@@ -33,8 +33,8 @@ public class FractureVertex {
         this.originPos = originPos;
     }
 
-    public FractureVertex(CoolerVec2 originPos, CoolerVec2 previousOffsetCursor, CoolerVec2 oldOffsetCursor, CoolerVec2 offsetCursor, CoolerVec2 offsetTarget, int offsetTicker,
-                          int offsetTickerTarget) {
+    public FractureVertex(CoolerVec2 originPos, CoolerVec2 previousOffsetCursor, CoolerVec2 oldOffsetCursor, CoolerVec2 offsetCursor,
+                          CoolerVec2 offsetTarget, int offsetTicker, int offsetTickerTarget) {
         this.originPos = originPos;
         this.previousOffsetCursor = previousOffsetCursor;
         this.oldOffsetCursor = oldOffsetCursor;
@@ -45,6 +45,8 @@ public class FractureVertex {
     }
 
     public void tickOffset() {
+        oldOffsetCursor = offsetCursor;
+
         if (offsetTarget == null) {
             Random random = new Random();
 
@@ -54,13 +56,10 @@ public class FractureVertex {
             offsetTickerTarget = random.nextInt(MIN_OFFSET_TICKER, MAX_OFFSET_TICKER);
 
             previousOffsetCursor = offsetCursor == null ? CoolerVec2.ZERO : offsetCursor;
-            offsetCursor = CoolerVec2.ZERO;
             offsetTarget = new CoolerVec2(random.nextInt(MIN_OFFSET_PIXELS, MAX_OFFSET_PIXELS), random.nextInt(MIN_OFFSET_PIXELS, MAX_OFFSET_PIXELS));
 
             return;
         }
-
-        oldOffsetCursor = offsetCursor;
 
         float delta = (float) offsetTicker / offsetTickerTarget;
         float easedDelta = MathUtil.easeInOutSine(delta);
@@ -77,7 +76,11 @@ public class FractureVertex {
         return new CoolerVec2(getTrueX(), getTrueY());
     }
 
-    public CoolerVec2 getTruePosLerped(float partialTick) {
+    public CoolerVec2 getTrueClampedPos(int canvasHalfSize) {
+        return new CoolerVec2(getTrueClampedX(canvasHalfSize), getTrueClampedY(canvasHalfSize));
+    }
+
+    public CoolerVec2 getTrueLerpedPos(float partialTick) {
         float x = Mth.lerp(partialTick, getTrueOldX(), getTrueX());
         float y = Mth.lerp(partialTick, getTrueOldY(), getTrueY());
 
@@ -96,11 +99,27 @@ public class FractureVertex {
         return originPos.y + offsetCursor.y;
     }
 
+    public float getTrueClampedX(int canvasHalfSize) {
+        if (offsetCursor == null) return Math.clamp(originPos.x, -canvasHalfSize + 1, canvasHalfSize - 1);
+
+        return Math.clamp(originPos.x + offsetCursor.x, -canvasHalfSize + 1, canvasHalfSize - 1);
+    }
+
+    public float getTrueClampedY(int canvasHalfSize) {
+        if (offsetCursor == null) return Math.clamp(originPos.y, -canvasHalfSize + 1, canvasHalfSize - 1);
+
+        return Math.clamp(originPos.y + offsetCursor.y, -canvasHalfSize + 1, canvasHalfSize - 1);
+    }
+
     public float getTrueOldX() {
+        if (oldOffsetCursor == null) return originPos.x;
+
         return originPos.x + oldOffsetCursor.x;
     }
 
     public float getTrueOldY() {
+        if (oldOffsetCursor == null) return originPos.y;
+
         return originPos.y + oldOffsetCursor.y;
     }
 
@@ -110,6 +129,14 @@ public class FractureVertex {
 
     public float y() {
         return originPos.y;
+    }
+
+    public FractureVertex canvasOverflowClamp(int canvasHalfSize) {
+
+        CoolerVec2 originPos = new CoolerVec2(Math.clamp(this.originPos.x, -canvasHalfSize - 1, canvasHalfSize - 1),
+                Math.clamp(this.originPos.y, -canvasHalfSize - 1, canvasHalfSize - 1));
+
+        return new FractureVertex(originPos, previousOffsetCursor, oldOffsetCursor, offsetCursor, offsetTarget, offsetTicker, offsetTickerTarget);
     }
 
     public static CompoundTag serialize(FractureVertex vertex) {
