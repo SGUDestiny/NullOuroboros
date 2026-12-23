@@ -2,7 +2,6 @@ package destiny.null_ouroboros.server.attachment;
 
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
-import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -17,8 +16,6 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class CausalityFractureAttachment {
     public static final StreamCodec<RegistryFriendlyByteBuf, CausalityFractureAttachment> STREAM_CODEC = StreamCodec.of(
