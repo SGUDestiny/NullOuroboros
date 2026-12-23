@@ -19,7 +19,7 @@ public class CausalityFracture {
 
     public void tick(Level level) {
         if (!level.isClientSide()) {
-            fractureMask.tick(level);
+            fractureMask.tick();
 
             level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
         }

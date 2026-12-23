@@ -1,7 +1,6 @@
 package destiny.null_ouroboros.server.fracture;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Minecraft;
@@ -13,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.level.Level;
-import oshi.util.tuples.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,8 +24,7 @@ public class FractureMask {
     public static final int OVERLAP_OFFSET = 4;
     public static final int MIN_SIDE_VERTICES = 2;
     public static final int MAX_SIDE_VERTICES = 4;
-    public static final int MAX_VOLUME_HALF_WIDTH = 8;
-    public static final int CENTER_VOLUME_HALF_WIDTH = 10;
+    public static final int MAX_VOLUME_HALF_WIDTH = 16;
 
     public static final String FRACTURE_SKELETON = "fracture_skeleton";
     public static final String ORIGIN_VOLUME = "origin_volume";
@@ -65,12 +62,11 @@ public class FractureMask {
         this.textureLocation = Minecraft.getInstance().getTextureManager().register(CAUSALITY_FRACTURE_MASK_ID, dynamicTexture);
     }
 
-    public void tick(Level level) {
-        if (!level.isClientSide()) {
-            updateVolumeTriangles(originVolume, leftSideVolume, fractureSkeleton.leftVertices.getLast(), rightSideVolume,
-                    fractureSkeleton.rightVertices.getLast());
-            //tickFractureOffset();
-        }
+    public void tick() {
+        tickVolumeOffsets();
+
+        updateVolumeTriangles(originVolume, leftSideVolume, fractureSkeleton.leftVertices.getLast(), rightSideVolume,
+                fractureSkeleton.rightVertices.getLast());
     }
 
     public void updateProceduralMask() {
@@ -79,15 +75,12 @@ public class FractureMask {
             FractureVertex vertex2 = triangle.vertex2;
             FractureVertex vertex3 = triangle.vertex3;
 
-            Random random = new Random();
-            int triangleColor = FastColor.ARGB32.color(255, 255, 255, random.nextInt(0, 255));
-
             for (int x = -CANVAS_HALF_SIZE; x < CANVAS_HALF_SIZE; x++) {
                 for (int y = -CANVAS_HALF_SIZE; y < CANVAS_HALF_SIZE; y++) {
                     CoolerVec2 currentPixel = new CoolerVec2(x, y);
 
                     if (MathUtil.isInTriangle2d(currentPixel, vertex1.getTruePos(), vertex2.getTruePos(), vertex3.getTruePos())) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, triangleColor);
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
                     }
                 }
             }
@@ -120,7 +113,7 @@ public class FractureMask {
         dynamicTexture.upload();
     }
 
-    public void tickFractureOffset() {
+    public void tickVolumeOffsets() {
         FractureVertex originVertex = fractureSkeleton.originVertex;
         List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
         List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
@@ -134,6 +127,31 @@ public class FractureMask {
         }
         for (FractureVertex vertex : rightVertices) {
             vertex.tickOffset();
+        }
+
+        //Tick offsets of origin volume
+        FractureVertex originVolumeUpper = originVolume.upperVertex;
+        originVolumeUpper.tickOffset();
+
+        FractureVertex originVolumeLower = originVolume.lowerVertex;
+        originVolumeLower.tickOffset();
+
+        //Tick offsets of left side's volume
+        for (VertexPair pair : leftSideVolume) {
+            FractureVertex volumeUpper = pair.upperVertex;
+            volumeUpper.tickOffset();
+
+            FractureVertex volumeLower = pair.lowerVertex;
+            volumeLower.tickOffset();
+        }
+
+        //Tick offsets of right side's volume
+        for (VertexPair pair : rightSideVolume) {
+            FractureVertex volumeUpper = pair.upperVertex;
+            volumeUpper.tickOffset();
+
+            FractureVertex volumeLower = pair.lowerVertex;
+            volumeLower.tickOffset();
         }
     }
 
@@ -156,7 +174,7 @@ public class FractureMask {
                                                              List<VertexPair> sideVolume, FractureVertex lastVertex) {
         List<VertexTriangle> sideTriangles = new ArrayList<>();
 
-        for (int vertex = 0; vertex < sideVolume.size(); vertex++) {
+        for (int vertex = 0; vertex < sideVolume.size() + 1; vertex++) {
             FractureVertex previousUpperVertex;
             FractureVertex previousLowerVertex;
 
@@ -173,7 +191,7 @@ public class FractureMask {
             }
 
             //If last vertex, then construct a triangle using last vertex directly
-            if (vertex == sideVolume.size() - 1) {
+            if (vertex == sideVolume.size()) {
                 VertexTriangle triangle = new VertexTriangle(previousUpperVertex, previousLowerVertex, lastVertex);
 
                 sideTriangles.add(triangle);
@@ -203,7 +221,7 @@ public class FractureMask {
         FractureSkeleton fractureSkeleton = FractureMask.bakeSkeleton(seededRandom);
 
         VertexPair originVolume = FractureMask.getUpperLowerVolumePair(fractureSkeleton.leftVertices.getFirst(),
-                fractureSkeleton.originVertex, fractureSkeleton.rightVertices.getFirst(), CENTER_VOLUME_HALF_WIDTH);
+                fractureSkeleton.originVertex, fractureSkeleton.rightVertices.getFirst(), MAX_VOLUME_HALF_WIDTH);
 
         List<VertexPair> leftFractureVolume = FractureMask.bakeSideVolume(fractureSkeleton.originVertex,
                 fractureSkeleton.leftVertices);
