@@ -81,19 +81,18 @@ public class CoolerVec2 extends Vec2 {
     public static CompoundTag serialize(CoolerVec2 vec2) {
         CompoundTag tag = new CompoundTag();
 
-        if (tag.get(X) != null) {
+        if (vec2 != null) {
             tag.putFloat(X, vec2.x);
-        }
-        if (tag.get(Y) != null) {
             tag.putFloat(Y, vec2.y);
         }
 
         return tag;
     }
 
-    public static CoolerVec2 deserialize(CompoundTag tag, String key) {
-        CompoundTag vectorTag = tag.getCompound(key);
+    public static CoolerVec2 deserialize(CompoundTag tag) {
+        float x = tag.getFloat(X);
+        float y = tag.getFloat(Y);
 
-        return new CoolerVec2(vectorTag.getFloat(X), vectorTag.getFloat(Y));
+        return new CoolerVec2(x, y);
     }
 }
