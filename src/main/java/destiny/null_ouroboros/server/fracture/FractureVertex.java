@@ -95,8 +95,6 @@ public class FractureVertex {
     public static CompoundTag serialize(FractureVertex vertex) {
         CompoundTag tag = new CompoundTag();
 
-        System.out.println("Vertex is serializing originPos, X: " + vertex.originPos.x + ", Y: " + vertex.originPos.y);
-
         tag.put(ORIGIN_POS, CoolerVec2.serialize(vertex.originPos));
         tag.put(PREVIOUS_OFFSET_CURSOR, CoolerVec2.serialize(vertex.previousOffsetCursor));
         tag.put(OLD_OFFSET_CURSOR, CoolerVec2.serialize(vertex.oldOffsetCursor));
@@ -110,9 +108,6 @@ public class FractureVertex {
 
     public static FractureVertex deserialize(CompoundTag tag) {
         CoolerVec2 originPos = CoolerVec2.deserialize(tag.getCompound(ORIGIN_POS));
-
-        System.out.println("Vertex is deserialized originPos, X: " + originPos.x + ", Y: " + originPos.y);
-
         CoolerVec2 previousOffsetCursor = CoolerVec2.deserialize(tag.getCompound(PREVIOUS_OFFSET_CURSOR));
         CoolerVec2 oldOffsetCursor = CoolerVec2.deserialize(tag.getCompound(OLD_OFFSET_CURSOR));
         CoolerVec2 offsetCursor = CoolerVec2.deserialize(tag.getCompound(OFFSET_CURSOR));
