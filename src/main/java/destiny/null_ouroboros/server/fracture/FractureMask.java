@@ -11,7 +11,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor;
-import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,13 +40,14 @@ public class FractureMask {
     //Client
     public static final String CAUSALITY_FRACTURE_MASK_ID = "causality_fracture_mask";
 
-    public NativeImage nativeImage;
-    public DynamicTexture dynamicTexture;
-    public ResourceLocation textureLocation;
     public static final int WHITE_COLOR = FastColor.ARGB32.color(255, 255, 255, 255);
     public static final int RED_COLOR = FastColor.ARGB32.color(255, 0, 0, 255);
     public static final int GREEN_COLOR = FastColor.ARGB32.color(255, 0, 255, 0);
     public static final int TRANSPARENT_COLOR = FastColor.ARGB32.color(0, 0, 0, 0);
+
+    public NativeImage nativeImage;
+    public DynamicTexture dynamicTexture;
+    public ResourceLocation textureLocation;
 
     public FractureMask(FractureSkeleton fractureSkeleton, VertexPair originVolume,
                         List<VertexPair> leftSideVolume, List<VertexPair> rightSideVolume, List<VertexTriangle> volumeTriangles) {
