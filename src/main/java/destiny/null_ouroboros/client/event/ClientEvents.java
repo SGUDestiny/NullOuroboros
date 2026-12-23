@@ -2,12 +2,12 @@ package destiny.null_ouroboros.client.event;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import destiny.null_ouroboros.NullOuroboros;
-import destiny.null_ouroboros.client.config.ClientConfig;
 import destiny.null_ouroboros.client.config.DebugConfig;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
+import destiny.null_ouroboros.server.fracture.FractureMask;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
@@ -15,7 +15,11 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -24,6 +28,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +36,7 @@ import java.util.Map;
 import java.util.Random;
 
 import static destiny.null_ouroboros.NullOuroboros.LOGGER;
+import static destiny.null_ouroboros.server.fracture.FractureMask.CANVAS_HALF_SIZE;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
 public class ClientEvents {
@@ -43,29 +49,68 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         ClientLevel level = Minecraft.getInstance().level;
+
+        if (level == null) return;
+
         RenderLevelStageEvent.Stage stage = event.getStage();
 
-        if (level == null)
-            return;
-        if(stage.equals(RenderLevelStageEvent.Stage.AFTER_ENTITIES))
-        {
+        if(stage.equals(RenderLevelStageEvent.Stage.AFTER_ENTITIES)) {
             Camera camera = event.getCamera();
             float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
             PoseStack pose = event.getPoseStack();
 
             CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-            for(Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet())
-            {
+            for(Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
                 BlockPos pos = entry.getKey();
                 CausalityFracture fracture = entry.getValue();
+                FractureMask mask = fracture.fractureMask;
+                ResourceLocation texture = mask.textureLocation;
+
+                mask.updateProceduralMask();
 
                 pose.pushPose();
-                pose.translate(-camera.getPosition().x+pos.getX(),
-                        -camera.getPosition().y+pos.getY(),
-                        -camera.getPosition().z+pos.getZ());
+                pose.translate(-camera.getPosition().x + pos.getX() + 0.5f, -camera.getPosition().y + pos.getY() + 0.5f,
+                        -camera.getPosition().z + pos.getZ() + 0.5f);
 
-                //TODO - ADD RENDER CODE HERE, I DO NOT UNDERSTAND THIS BULLSHIT
+                MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
+                VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(texture));
+                Matrix4f matrix = pose.last().pose();
+
+                //Left lower
+                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE / 16f), -(CANVAS_HALF_SIZE / 16f), 0)
+                        .setColor(255, 255, 255, 255)
+                        .setUv(0f, 1f)
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(LightTexture.FULL_BRIGHT)
+                        .setNormal(pose.last(), 0, 0, 1);
+
+                //Right lower
+                consumer.addVertex(matrix, CANVAS_HALF_SIZE / 16f, -(CANVAS_HALF_SIZE / 16f), 0)
+                        .setColor(255, 255, 255, 255)
+                        .setUv(1f, 1f)
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(LightTexture.FULL_BRIGHT)
+                        .setNormal(pose.last(), 0, 0, 1);
+
+                //Right upper
+                consumer.addVertex(matrix, CANVAS_HALF_SIZE / 16f, CANVAS_HALF_SIZE / 16f, 0)
+                        .setColor(255, 255, 255, 255)
+                        .setUv(1f, 0f)
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(LightTexture.FULL_BRIGHT)
+                        .setNormal(pose.last(), 0, 0, 1);
+
+                //Left upper
+                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE / 16f), CANVAS_HALF_SIZE / 16f, 0)
+                        .setColor(255, 255, 255, 255)
+                        .setUv(0f, 0f)
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(LightTexture.FULL_BRIGHT)
+                        .setNormal(pose.last(), 0, 0, 1);
+
                 pose.popPose();
+
+                buffer.endBatch();
             }
         }
 

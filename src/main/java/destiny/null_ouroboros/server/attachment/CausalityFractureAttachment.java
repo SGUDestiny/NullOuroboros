@@ -1,6 +1,7 @@
 package destiny.null_ouroboros.server.attachment;
 
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
+import destiny.null_ouroboros.server.fracture.FractureMask;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +11,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
@@ -55,8 +57,8 @@ public class CausalityFractureAttachment {
         }
     }
 
-    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos));
+    public static void createFracture(ServerLevel level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture(level)));
     }
 
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {

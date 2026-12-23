@@ -3,14 +3,15 @@ package destiny.null_ouroboros.server.fracture;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 
 import java.util.Random;
 
 public class FractureVertex {
     public static final int MIN_OFFSET_TICKER = 20;
     public static final int MAX_OFFSET_TICKER = 60;
-    public static final int MIN_OFFSET_PIXELS = -3;
-    public static final int MAX_OFFSET_PIXELS = 3;
+    public static final int MIN_OFFSET_PIXELS = -2;
+    public static final int MAX_OFFSET_PIXELS = 2;
 
     public static final String ORIGIN_POS = "origin_pos";
     public static final String PREVIOUS_OFFSET_CURSOR = "previous_offset_cursor";
@@ -76,12 +77,31 @@ public class FractureVertex {
         return new CoolerVec2(getTrueX(), getTrueY());
     }
 
+    public CoolerVec2 getTruePosLerped(float partialTick) {
+        float x = Mth.lerp(partialTick, getTrueOldX(), getTrueX());
+        float y = Mth.lerp(partialTick, getTrueOldY(), getTrueY());
+
+        return new CoolerVec2(x, y);
+    }
+
     public float getTrueX() {
+        if (offsetCursor == null) return originPos.x;
+
         return originPos.x + offsetCursor.x;
     }
 
     public float getTrueY() {
+        if (offsetCursor == null) return originPos.y;
+
         return originPos.y + offsetCursor.y;
+    }
+
+    public float getTrueOldX() {
+        return originPos.x + oldOffsetCursor.x;
+    }
+
+    public float getTrueOldY() {
+        return originPos.y + oldOffsetCursor.y;
     }
 
     public float x() {

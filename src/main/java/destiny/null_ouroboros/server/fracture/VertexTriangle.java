@@ -2,7 +2,7 @@ package destiny.null_ouroboros.server.fracture;
 
 import net.minecraft.nbt.CompoundTag;
 
-public class FractureTriangle {
+public class VertexTriangle {
     public static final String VERTEX_1 = "vertex_1";
     public static final String VERTEX_2 = "vertex_2";
     public static final String VERTEX_3 = "vertex_3";
@@ -11,13 +11,13 @@ public class FractureTriangle {
     public FractureVertex vertex2;
     public FractureVertex vertex3;
 
-    public FractureTriangle(FractureVertex vertex1, FractureVertex vertex2, FractureVertex vertex3) {
+    public VertexTriangle(FractureVertex vertex1, FractureVertex vertex2, FractureVertex vertex3) {
         this.vertex1 = vertex1;
         this.vertex2 = vertex2;
         this.vertex3 = vertex3;
     }
 
-    public static CompoundTag serialize(FractureTriangle triangle) {
+    public static CompoundTag serialize(VertexTriangle triangle) {
         CompoundTag tag = new CompoundTag();
 
         tag.put(VERTEX_1, FractureVertex.serialize(triangle.vertex1));
@@ -27,11 +27,11 @@ public class FractureTriangle {
         return tag;
     }
 
-    public static FractureTriangle deserialize(CompoundTag tag) {
+    public static VertexTriangle deserialize(CompoundTag tag) {
         FractureVertex vertex1 = FractureVertex.deserialize(tag.getCompound(VERTEX_1));
         FractureVertex vertex2 = FractureVertex.deserialize(tag.getCompound(VERTEX_2));
         FractureVertex vertex3 = FractureVertex.deserialize(tag.getCompound(VERTEX_3));
 
-        return new FractureTriangle(vertex1, vertex2, vertex3);
+        return new VertexTriangle(vertex1, vertex2, vertex3);
     }
 }

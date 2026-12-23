@@ -56,7 +56,7 @@ public class BrokenDroplightBlock extends DroplightBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-            CausalityFractureAttachment.createFracture(level, fractureAttachment, pos.above());
+            CausalityFractureAttachment.createFracture((ServerLevel) level, fractureAttachment, pos.above().above());
         }
 
         return super.useWithoutItem(state, level, pos, player, hitResult);
