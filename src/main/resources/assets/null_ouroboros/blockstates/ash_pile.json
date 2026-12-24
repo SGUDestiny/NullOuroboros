@@ -22,7 +22,7 @@
       "model": "null_ouroboros:block/ash_pile_7"
     },
     "layer=8": {
-      "model": "null_ouroboros:block/ash_pile_8"
+      "model": "null_ouroboros:block/ash_block"
     }
   }
 }

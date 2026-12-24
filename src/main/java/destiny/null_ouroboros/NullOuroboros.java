@@ -49,6 +49,7 @@ public class NullOuroboros {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(EntityRegistry.FALLING_DROPLIGHT.get(), FallingBlockRenderer::new);
+            event.registerEntityRenderer(EntityRegistry.FALLING_ASH_PILE.get(), FallingBlockRenderer::new);
 
             event.registerBlockEntityRenderer(BlockEntityRegistry.GENERIC_FLOATING_BLOCK_ENTITY.get(),
                     context -> new GenericFloatingBlockEntityRenderer());

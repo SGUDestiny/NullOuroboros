@@ -4,6 +4,8 @@ import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.block.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ColorRGBA;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -41,8 +43,8 @@ public class BlockRegistry {
     //World
     public static final DeferredHolder<Block, AshPileBlock> ASH_PILE = registerBlock("ash_pile",
             () -> new AshPileBlock(ASH_PILE_PROPERTIES));
-    public static final DeferredHolder<Block, Block> ASH_BLOCK = registerBlock("ash_block",
-            () -> new Block(ASH_PROPERTIES));
+    public static final DeferredHolder<Block, AshBlock> ASH_BLOCK = registerBlock("ash_block",
+            () -> new AshBlock(ASH_PROPERTIES));
     public static final DeferredHolder<Block, Block> TRAMPLED_ASH = registerBlock("trampled_ash",
             () -> new Block(TRAMPLED_ASH_PROPERTIES));
 

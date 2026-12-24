@@ -1,21 +1,31 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
+import destiny.null_ouroboros.server.entity.FallingAshPileEntity;
+import destiny.null_ouroboros.server.entity.FallingDroplightEntity;
+import destiny.null_ouroboros.server.registry.BlockRegistry;
 import destiny.null_ouroboros.server.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 public class AshPileBlock extends FallingBlock {
     public static final int MAX_LAYERS = 8;
@@ -35,6 +45,39 @@ public class AshPileBlock extends FallingBlock {
     public AshPileBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(LAYER, 1));
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos clickedPos = context.getClickedPos();
+        BlockState clickedState = level.getBlockState(clickedPos);
+
+        if (clickedState.is(this)) {
+            int layer = clickedState.getValue(LAYER);
+
+            if (layer < MAX_LAYERS) {
+                return clickedState.setValue(LAYER, layer + 1);
+            }
+        }
+
+        return super.getStateForPlacement(context);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (isFree(level.getBlockState(pos.below())) && pos.getY() >= level.getMinBuildHeight()) {
+            FallingAshPileEntity fallingAshPileEntity = new FallingAshPileEntity(level, pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f,
+                    state.hasProperty(BlockStateProperties.WATERLOGGED) ? state.setValue(BlockStateProperties.WATERLOGGED, false) : state);
+
+            level.addFreshEntity(fallingAshPileEntity);
+
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        }
+    }
+
+    public static boolean isFree(BlockState state) {
+        return state.isAir() || state.is(BlockTags.FIRE) || state.liquid() || (state.canBeReplaced() && !state.is(BlockRegistry.ASH_PILE));
     }
 
     @Override
@@ -88,9 +131,7 @@ public class AshPileBlock extends FallingBlock {
 
     @Override
     protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
-        int layer = state.getValue(LAYER);
-
-        return layer == MAX_LAYERS ? Shapes.block() : Shapes.empty();
+        return getShape(state, level, pos, null);
     }
 
     @Override
@@ -112,6 +153,26 @@ public class AshPileBlock extends FallingBlock {
         int layer = state.getValue(LAYER);
 
         return layer == MAX_LAYERS;
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return getShape(state, level, pos, null);
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return getShape(state, level, pos, context);
+    }
+
+    @Override
+    protected VoxelShape getInteractionShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return getShape(state, level, pos, null);
+    }
+
+    @Override
+    protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return getShape(state, level, pos, context);
     }
 
     @Override
