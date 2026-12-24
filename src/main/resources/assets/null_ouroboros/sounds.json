@@ -30,5 +30,93 @@
     "sounds": [
       "null_ouroboros:generic_floating_block_camouflage"
     ]
+  },
+  "ash_step": {
+    "subtitle": "sound.null_ouroboros.ash_step",
+    "sounds": [
+      "null_ouroboros:ash_step_1",
+      "null_ouroboros:ash_step_2",
+      "null_ouroboros:ash_step_3",
+      "null_ouroboros:ash_step_4"
+    ]
+  },
+  "ash_land": {
+    "subtitle": "sound.null_ouroboros.ash_land",
+    "sounds": [
+      "null_ouroboros:ash_land_1",
+      "null_ouroboros:ash_land_2",
+      "null_ouroboros:ash_land_3",
+      "null_ouroboros:ash_land_4"
+    ]
+  },
+  "ash_hit": {
+    "subtitle": "sound.null_ouroboros.ash_hit",
+    "sounds": [
+      "null_ouroboros:ash_hit_1",
+      "null_ouroboros:ash_hit_2",
+      "null_ouroboros:ash_hit_3",
+      "null_ouroboros:ash_hit_4"
+    ]
+  },
+  "ash_place": {
+    "subtitle": "sound.null_ouroboros.ash_place",
+    "sounds": [
+      "null_ouroboros:ash_place_1",
+      "null_ouroboros:ash_place_2",
+      "null_ouroboros:ash_place_3",
+      "null_ouroboros:ash_place_4"
+    ]
+  },
+  "ash_break": {
+    "subtitle": "sound.null_ouroboros.ash_break",
+    "sounds": [
+      "null_ouroboros:ash_place_1",
+      "null_ouroboros:ash_place_2",
+      "null_ouroboros:ash_place_3",
+      "null_ouroboros:ash_place_4"
+    ]
+  },
+  "blackmetal_step": {
+    "subtitle": "sound.null_ouroboros.blackmetal_step",
+    "sounds": [
+      "null_ouroboros:blackmetal_step_1",
+      "null_ouroboros:blackmetal_step_2",
+      "null_ouroboros:blackmetal_step_3",
+      "null_ouroboros:blackmetal_step_4"
+    ]
+  },
+  "blackmetal_land": {
+    "subtitle": "sound.null_ouroboros.blackmetal_land",
+    "sounds": [
+      "null_ouroboros:blackmetal_land_1",
+      "null_ouroboros:blackmetal_land_2",
+      "null_ouroboros:blackmetal_land_3",
+      "null_ouroboros:blackmetal_land_4"
+    ]
+  },
+  "blackmetal_hit": {
+    "subtitle": "sound.null_ouroboros.blackmetal_hit",
+    "sounds": [
+      "null_ouroboros:blackmetal_hit_1",
+      "null_ouroboros:blackmetal_hit_2",
+      "null_ouroboros:blackmetal_hit_3",
+      "null_ouroboros:blackmetal_hit_4"
+    ]
+  },
+  "blackmetal_place": {
+    "subtitle": "sound.null_ouroboros.blackmetal_place",
+    "sounds": [
+      "null_ouroboros:blackmetal_place_1",
+      "null_ouroboros:blackmetal_place_2",
+      "null_ouroboros:blackmetal_place_3"
+    ]
+  },
+  "blackmetal_break": {
+    "subtitle": "sound.null_ouroboros.blackmetal_break",
+    "sounds": [
+      "null_ouroboros:blackmetal_place_1",
+      "null_ouroboros:blackmetal_place_2",
+      "null_ouroboros:blackmetal_place_3"
+    ]
   }
 }

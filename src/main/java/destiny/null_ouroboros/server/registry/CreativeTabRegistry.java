@@ -23,6 +23,7 @@ public class CreativeTabRegistry {
                 output.accept(ItemRegistry.METALLIC_HYDROGEN_CANISTER.get());
 
                 //World
+                output.accept(BlockRegistry.ASH_PILE.get());
                 output.accept(BlockRegistry.ASH_BLOCK.get());
                 output.accept(BlockRegistry.TRAMPLED_ASH.get());
 

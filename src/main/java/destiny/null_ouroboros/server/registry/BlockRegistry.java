@@ -21,13 +21,15 @@ public class BlockRegistry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, NullOuroboros.MODID);
 
     public static final BlockBehaviour.Properties BLACKMETAL_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
-            .sound(SoundType.LANTERN).requiresCorrectToolForDrops();
+            .sound(SoundTypeRegistry.BLACKMETAL).requiresCorrectToolForDrops();
     public static final BlockBehaviour.Properties BLACKMETAL_SUPPORT_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
-            .mapColor(MapColor.COLOR_GRAY).sound(SoundType.LANTERN).requiresCorrectToolForDrops().noOcclusion();
+            .mapColor(MapColor.COLOR_GRAY).sound(SoundTypeRegistry.BLACKMETAL).requiresCorrectToolForDrops().noOcclusion();
     public static final BlockBehaviour.Properties NONEXISTENCE_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)
             .mapColor(MapColor.COLOR_BLACK).sound(SoundType.EMPTY);
+    public static final BlockBehaviour.Properties ASH_PILE_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)
+            .mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundTypeRegistry.ASH).strength(0.4f).replaceable();
     public static final BlockBehaviour.Properties ASH_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)
-            .mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.6f);
+            .mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundTypeRegistry.ASH).strength(0.6f);
     public static final BlockBehaviour.Properties TRAMPLED_ASH_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
             .mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(1.6f, 6.0f);
 
@@ -37,6 +39,8 @@ public class BlockRegistry {
             SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
     //World
+    public static final DeferredHolder<Block, AshPileBlock> ASH_PILE = registerBlock("ash_pile",
+            () -> new AshPileBlock(ASH_PILE_PROPERTIES));
     public static final DeferredHolder<Block, Block> ASH_BLOCK = registerBlock("ash_block",
             () -> new Block(ASH_PROPERTIES));
     public static final DeferredHolder<Block, Block> TRAMPLED_ASH = registerBlock("trampled_ash",

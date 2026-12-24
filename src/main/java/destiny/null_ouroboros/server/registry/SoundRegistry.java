@@ -7,14 +7,26 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Supplier;
+
 public class SoundRegistry {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, NullOuroboros.MODID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> DROPLIGHT_ON = registerSoundEvent("droplight_on");
-    public static final DeferredHolder<SoundEvent, SoundEvent> DROPLIGHT_OFF = registerSoundEvent("droplight_off");
-    public static final DeferredHolder<SoundEvent, SoundEvent> DROPLIGHT_DROP = registerSoundEvent("droplight_drop");
-    public static final DeferredHolder<SoundEvent, SoundEvent> DROPLIGHT_FLICKER = registerSoundEvent("droplight_flicker");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_FLOATING_BLOCK_CAMOUFLAGE = registerSoundEvent("generic_floating_block_camouflage");
+    public static final Supplier<SoundEvent> DROPLIGHT_ON = registerSoundEvent("droplight_on");
+    public static final Supplier<SoundEvent> DROPLIGHT_OFF = registerSoundEvent("droplight_off");
+    public static final Supplier<SoundEvent> DROPLIGHT_DROP = registerSoundEvent("droplight_drop");
+    public static final Supplier<SoundEvent> DROPLIGHT_FLICKER = registerSoundEvent("droplight_flicker");
+    public static final Supplier<SoundEvent> GENERIC_FLOATING_BLOCK_CAMOUFLAGE = registerSoundEvent("generic_floating_block_camouflage");
+    public static final Supplier<SoundEvent> ASH_STEP = registerSoundEvent("ash_step");
+    public static final Supplier<SoundEvent> ASH_LAND = registerSoundEvent("ash_land");
+    public static final Supplier<SoundEvent> ASH_HIT = registerSoundEvent("ash_hit");
+    public static final Supplier<SoundEvent> ASH_PLACE = registerSoundEvent("ash_place");
+    public static final Supplier<SoundEvent> ASH_BREAK = registerSoundEvent("ash_break");
+    public static final Supplier<SoundEvent> BLACKMETAL_STEP = registerSoundEvent("blackmetal_step");
+    public static final Supplier<SoundEvent> BLACKMETAL_LAND = registerSoundEvent("blackmetal_land");
+    public static final Supplier<SoundEvent> BLACKMETAL_HIT = registerSoundEvent("blackmetal_hit");
+    public static final Supplier<SoundEvent> BLACKMETAL_PLACE = registerSoundEvent("blackmetal_place");
+    public static final Supplier<SoundEvent> BLACKMETAL_BREAK = registerSoundEvent("blackmetal_break");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String sound) {
         return SOUNDS.register(sound, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(NullOuroboros.MODID, sound)));

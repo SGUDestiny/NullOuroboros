@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layer=1": {
+      "model": "null_ouroboros:block/ash_pile_1"
+    },
+    "layer=2": {
+      "model": "null_ouroboros:block/ash_pile_2"
+    },
+    "layer=3": {
+      "model": "null_ouroboros:block/ash_pile_3"
+    },
+    "layer=4": {
+      "model": "null_ouroboros:block/ash_pile_4"
+    },
+    "layer=5": {
+      "model": "null_ouroboros:block/ash_pile_5"
+    },
+    "layer=6": {
+      "model": "null_ouroboros:block/ash_pile_6"
+    },
+    "layer=7": {
+      "model": "null_ouroboros:block/ash_pile_7"
+    },
+    "layer=8": {
+      "model": "null_ouroboros:block/ash_pile_8"
+    }
+  }
+}
