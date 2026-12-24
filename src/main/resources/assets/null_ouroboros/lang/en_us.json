@@ -57,15 +57,5 @@
   "sound.null_ouroboros.droplight_off": "Droplight shuts off",
   "sound.null_ouroboros.droplight_drop": "Droplight shatters",
   "sound.null_ouroboros.droplight_flicker": "Droplight flickers",
-  "sound.null_ouroboros.generic_floating_block_camouflage": "Generic Floating Block accepts new camouflage",
-  "sound.null_ouroboros.ash_step": "Someone steps on ash",
-  "sound.null_ouroboros.ash_land": "Someone lands on ash",
-  "sound.null_ouroboros.ash_hit": "Someone hits ash",
-  "sound.null_ouroboros.ash_place": "Someone places ash",
-  "sound.null_ouroboros.ash_break": "Someone breaks ash",
-  "sound.null_ouroboros.blackmetal_step": "Someone steps on blackmetal",
-  "sound.null_ouroboros.blackmetal_land": "Someone lands on blackmetal",
-  "sound.null_ouroboros.blackmetal_hit": "Someone hits blackmetal",
-  "sound.null_ouroboros.blackmetal_place": "Someone places blackmetal",
-  "sound.null_ouroboros.blackmetal_break": "Someone breaks blackmetal"
+  "sound.null_ouroboros.generic_floating_block_camouflage": "Generic Floating Block accepts new camouflage"
 }
