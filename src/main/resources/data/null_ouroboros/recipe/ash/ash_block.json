@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "null_ouroboros:ash_block"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    },
+    {
+      "item": "null_ouroboros:ash_pile"
+    }
+  ],
+  "result": {
+    "id": "null_ouroboros:ash_block",
+    "count": 1
+  }
+}
