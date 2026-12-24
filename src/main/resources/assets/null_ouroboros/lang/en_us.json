@@ -28,6 +28,8 @@
   "block.null_ouroboros.broken_droplight": "Broken Droplight",
   "block.null_ouroboros.generic_floating_block": "Generic Floating Block",
   "block.null_ouroboros.nonexistence": "§4§kNon-Existence§r",
+  "block.null_ouroboros.ash_block": "Ash Block",
+  "block.null_ouroboros.trampled_ash": "Trampled Ash",
 
   "_entities": "ENTITIES",
   "entity.null_ouroboros.falling_droplight": "Falling Droplight",

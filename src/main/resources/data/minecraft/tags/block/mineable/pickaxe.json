@@ -22,6 +22,7 @@
     "null_ouroboros:blackmetal_truss",
     "null_ouroboros:droplight",
     "null_ouroboros:broken_droplight",
-    "null_ouroboros:generic_floating_block"
+    "null_ouroboros:generic_floating_block",
+    "null_ouroboros:trampled_ash"
   ]
 }

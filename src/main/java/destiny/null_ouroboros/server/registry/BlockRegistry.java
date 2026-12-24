@@ -24,11 +24,23 @@ public class BlockRegistry {
             .sound(SoundType.LANTERN).requiresCorrectToolForDrops();
     public static final BlockBehaviour.Properties BLACKMETAL_SUPPORT_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
             .mapColor(MapColor.COLOR_GRAY).sound(SoundType.LANTERN).requiresCorrectToolForDrops().noOcclusion();
+    public static final BlockBehaviour.Properties NONEXISTENCE_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)
+            .mapColor(MapColor.COLOR_BLACK).sound(SoundType.EMPTY);
+    public static final BlockBehaviour.Properties ASH_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)
+            .mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.6f);
+    public static final BlockBehaviour.Properties TRAMPLED_ASH_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+            .mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(1.6f, 6.0f);
 
     public static final BlockSetType BLACKMETAL_BLOCKSET = new BlockSetType("blackmetal", false, false,
             true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.LANTERN, SoundEvents.IRON_DOOR_CLOSE,
             SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF,
             SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+
+    //World
+    public static final DeferredHolder<Block, Block> ASH_BLOCK = registerBlock("ash_block",
+            () -> new Block(ASH_PROPERTIES));
+    public static final DeferredHolder<Block, Block> TRAMPLED_ASH = registerBlock("trampled_ash",
+            () -> new Block(TRAMPLED_ASH_PROPERTIES));
 
     //Blackmetal misc
     public static final DeferredHolder<Block, BlackmetalTrussBlock> BLACKMETAL_TRUSS = registerBlock("blackmetal_truss",
@@ -91,7 +103,7 @@ public class BlockRegistry {
     public static final DeferredHolder<Block, EntropicCascadeFacilitatorBlock> ENTROPIC_CASCADE_FACILITATOR = registerBlock("entropic_cascade_facilitator",
             () -> new EntropicCascadeFacilitatorBlock(BLACKMETAL_SUPPORT_PROPERTIES));
     public static final DeferredHolder<Block, DebugFractureMaker> DEBUG_FRACTURE_MAKER = registerBlock("debug_fracture_maker",
-            () -> new DebugFractureMaker(BLACKMETAL_SUPPORT_PROPERTIES));
+            () -> new DebugFractureMaker(NONEXISTENCE_PROPERTIES));
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {
         DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);

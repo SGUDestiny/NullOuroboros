@@ -22,6 +22,10 @@ public class CreativeTabRegistry {
                 output.accept(ItemRegistry.BLACKMETAL_PANEL.get());
                 output.accept(ItemRegistry.METALLIC_HYDROGEN_CANISTER.get());
 
+                //World
+                output.accept(BlockRegistry.ASH_BLOCK.get());
+                output.accept(BlockRegistry.TRAMPLED_ASH.get());
+
                 //Blackmetal misc
                 output.accept(BlockRegistry.DROPLIGHT.get());
                 output.accept(BlockRegistry.BROKEN_DROPLIGHT.get());
