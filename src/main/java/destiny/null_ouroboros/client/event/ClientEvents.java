@@ -3,6 +3,7 @@ package destiny.null_ouroboros.client.event;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import destiny.null_ouroboros.NullOuroboros;
+import destiny.null_ouroboros.client.render.RenderTypeRegistry;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
@@ -24,7 +25,6 @@ import org.joml.Matrix4f;
 
 import java.util.Map;
 
-import static destiny.null_ouroboros.server.fracture.CausalityFracture.APPEAR_TICKER_START;
 import static destiny.null_ouroboros.server.fracture.FractureMask.*;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
@@ -59,7 +59,7 @@ public class ClientEvents {
                         -camera.getPosition().z + pos.getZ() + 0.5f);
 
                 MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-                VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(texture));
+                VertexConsumer consumer = buffer.getBuffer(RenderTypeRegistry.getEmissiveNoCullRenderType(texture));
                 Matrix4f matrix = pose.last().pose();
 
                 //Left lower
