@@ -24,7 +24,8 @@ import org.joml.Matrix4f;
 
 import java.util.Map;
 
-import static destiny.null_ouroboros.server.fracture.FractureMask.CANVAS_HALF_SIZE;
+import static destiny.null_ouroboros.server.fracture.CausalityFracture.APPEAR_TICKER_START;
+import static destiny.null_ouroboros.server.fracture.FractureMask.*;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
 public class ClientEvents {
@@ -48,6 +49,9 @@ public class ClientEvents {
                 FractureMask mask = fracture.fractureMask;
                 ResourceLocation texture = mask.textureLocation;
 
+                //For some reason the entire canvas turns white if too small
+                if (mask.canvasScale < 0.1f) return;
+
                 mask.updateProceduralMask();
 
                 pose.pushPose();
@@ -59,7 +63,7 @@ public class ClientEvents {
                 Matrix4f matrix = pose.last().pose();
 
                 //Left lower
-                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE / 16f), -(CANVAS_HALF_SIZE / 16f), 0)
+                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE_PADDED / 16f), -(CANVAS_HALF_SIZE_PADDED / 16f), 0)
                         .setColor(255, 255, 255, 255)
                         .setUv(0f, 1f)
                         .setOverlay(OverlayTexture.NO_OVERLAY)
@@ -67,7 +71,7 @@ public class ClientEvents {
                         .setNormal(pose.last(), 0, 0, 1);
 
                 //Right lower
-                consumer.addVertex(matrix, CANVAS_HALF_SIZE / 16f, -(CANVAS_HALF_SIZE / 16f), 0)
+                consumer.addVertex(matrix, CANVAS_HALF_SIZE_PADDED / 16f, -(CANVAS_HALF_SIZE_PADDED / 16f), 0)
                         .setColor(255, 255, 255, 255)
                         .setUv(1f, 1f)
                         .setOverlay(OverlayTexture.NO_OVERLAY)
@@ -75,7 +79,7 @@ public class ClientEvents {
                         .setNormal(pose.last(), 0, 0, 1);
 
                 //Right upper
-                consumer.addVertex(matrix, CANVAS_HALF_SIZE / 16f, CANVAS_HALF_SIZE / 16f, 0)
+                consumer.addVertex(matrix, CANVAS_HALF_SIZE_PADDED / 16f, CANVAS_HALF_SIZE_PADDED / 16f, 0)
                         .setColor(255, 255, 255, 255)
                         .setUv(1f, 0f)
                         .setOverlay(OverlayTexture.NO_OVERLAY)
@@ -83,7 +87,7 @@ public class ClientEvents {
                         .setNormal(pose.last(), 0, 0, 1);
 
                 //Left upper
-                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE / 16f), CANVAS_HALF_SIZE / 16f, 0)
+                consumer.addVertex(matrix, -(CANVAS_HALF_SIZE_PADDED / 16f), CANVAS_HALF_SIZE_PADDED / 16f, 0)
                         .setColor(255, 255, 255, 255)
                         .setUv(0f, 0f)
                         .setOverlay(OverlayTexture.NO_OVERLAY)

@@ -3,6 +3,18 @@ package destiny.null_ouroboros.server.util;
 import net.minecraft.world.level.Level;
 
 public class MathUtil {
+    public static float easeInQuad(float delta) {
+        return delta * delta;
+    }
+
+    public static float easeInSine(float delta) {
+        return (float) (1 - Math.cos((delta * Math.PI) / 2));
+    }
+
+    public static float easeOutSine(float delta) {
+        return (float) Math.sin((delta * Math.PI) / 2);
+    }
+
     public static float easeInOutSine(float delta) {
         return (float) (-(Math.cos(Math.PI * delta) - 1) / 2);
     }

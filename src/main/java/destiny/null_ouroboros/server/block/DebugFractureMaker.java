@@ -18,15 +18,13 @@ public class DebugFractureMaker extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide()) {
-            BlockPos fracturePos = pos.above().above();
-            CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        BlockPos fracturePos = pos.offset(0, 3, 0);
+        CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-            if (!CausalityFractureAttachment.hasFractureAt(fractureAttachment, fracturePos)) {
-                CausalityFractureAttachment.createFracture((ServerLevel) level, fractureAttachment, fracturePos);
-            } else {
-                CausalityFractureAttachment.removeFracture(fractureAttachment, fracturePos);
-            }
+        if (!CausalityFractureAttachment.hasFractureAt(fractureAttachment, fracturePos)) {
+            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos);
+        } else {
+            CausalityFractureAttachment.removeFracture(fractureAttachment, fracturePos);
         }
 
         return super.useWithoutItem(state, level, pos, player, hitResult);

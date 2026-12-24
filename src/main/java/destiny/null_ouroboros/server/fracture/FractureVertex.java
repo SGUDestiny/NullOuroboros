@@ -44,7 +44,7 @@ public class FractureVertex {
         this.offsetTickerTarget = offsetTickerTarget;
     }
 
-    public void tickOffset() {
+    public void tickOffset(float offsetAmplitude) {
         oldOffsetCursor = offsetCursor;
 
         if (offsetTarget == null) {
@@ -61,12 +61,16 @@ public class FractureVertex {
             return;
         }
 
+        CoolerVec2 scaledOffsetTarget = new CoolerVec2(offsetTarget.x, offsetTarget.y).scale(offsetAmplitude);
+
         float delta = (float) offsetTicker / offsetTickerTarget;
         float easedDelta = MathUtil.easeInOutSine(delta);
-        offsetCursor = previousOffsetCursor.lerp(offsetTarget, easedDelta);
+        easedDelta = Math.clamp(easedDelta, 0f, 1f);
+
+        offsetCursor = previousOffsetCursor.lerp(scaledOffsetTarget, easedDelta);
 
         if (offsetTicker < offsetTickerTarget) {
-            offsetTicker++;
+            offsetTicker = (int) (offsetTicker + offsetAmplitude * 2);
         } else {
             offsetTarget = null;
         }

@@ -55,6 +55,24 @@ public class CoolerVec2 extends Vec2 {
         return new CoolerVec2(this.x * factor, this.y * factor);
     }
 
+    public @NotNull CoolerVec2 scaleClamped(float factor, float min, float max) {
+        float x;
+        if (this.x >= 0) {
+            x = Math.clamp(this.x * factor, min, max);
+        } else {
+            x = Math.clamp(this.x * factor, -max, -min);
+        }
+
+        float y;
+        if (this.y >= 0) {
+            y = Math.clamp(this.y * factor, min, max);
+        } else {
+            y = Math.clamp(this.y * factor, -max, -min);
+        }
+
+        return new CoolerVec2(x, y);
+    }
+
     public double distanceTo(CoolerVec2 vec) {
         double d0 = vec.x - this.x;
         double d1 = vec.y - this.y;

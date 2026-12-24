@@ -2,6 +2,7 @@ package destiny.null_ouroboros.server.attachment;
 
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -54,12 +55,20 @@ public class CausalityFractureAttachment {
         }
     }
 
-    public static void createFracture(ServerLevel level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture(level)));
+    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        if (level.isClientSide()) return;
+
+        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level)));
     }
 
     public static void removeFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
+
+        if (fracture == null) return;
+
         fractureAttachment.causalityFractures.remove(originPos);
+
+        fracture.unregisterMask();
     }
 
     public static boolean hasFractureAt(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {

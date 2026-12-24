@@ -21,6 +21,8 @@ public class FractureMask {
     //Server
     public static final int CANVAS_SIZE = 16 * 5;
     public static final int CANVAS_HALF_SIZE = CANVAS_SIZE / 2;
+    public static final int CANVAS_PADDING = CANVAS_HALF_SIZE / 2;
+    public static final int CANVAS_HALF_SIZE_PADDED = CANVAS_HALF_SIZE + CANVAS_PADDING;
     public static final int OVERLAP_OFFSET = 4;
     public static final int MIN_SIDE_VERTICES = 2;
     public static final int MAX_SIDE_VERTICES = 4;
@@ -31,12 +33,21 @@ public class FractureMask {
     public static final String LEFT_SIDE_VOLUME = "left_side_volume";
     public static final String RIGHT_SIDE_VOLUME = "right_side_volume";
     public static final String VOLUME_TRIANGLES = "volume_triangles";
+    public static final String OLD_CANVAS_SCALE = "old_canvas_scale";
+    public static final String CANVAS_SCALE = "canvas_scale";
+    public static final String OLD_VOLUME_OFFSET_AMPLITUDE = "old_volume_offset_amplitude";
+    public static final String VOLUME_OFFSET_AMPLITUDE = "volume_offset_amplitude";
 
     public FractureSkeleton fractureSkeleton;
     public VertexPair originVolume;
     public List<VertexPair> leftSideVolume;
     public List<VertexPair> rightSideVolume;
     public List<VertexTriangle> volumeTriangles;
+
+    public float oldCanvasScale;
+    public float canvasScale;
+    public float oldVolumeOffsetAmplitude;
+    public float volumeOffsetAmplitude;
 
     //Client
     public static final String CAUSALITY_FRACTURE_MASK_ID = "causality_fracture_mask";
@@ -51,120 +62,129 @@ public class FractureMask {
     public ResourceLocation textureLocation;
 
     public FractureMask(FractureSkeleton fractureSkeleton, VertexPair originVolume, List<VertexPair> leftSideVolume, List<VertexPair> rightSideVolume,
-                        List<VertexTriangle> volumeTriangles) {
+                        List<VertexTriangle> volumeTriangles, float oldCanvasScale, float canvasScale, float oldVolumeOffsetAmplitude,
+                        float volumeOffsetAmplitude) {
         this.fractureSkeleton = fractureSkeleton;
         this.originVolume = originVolume;
         this.leftSideVolume = leftSideVolume;
         this.rightSideVolume = rightSideVolume;
         this.volumeTriangles = volumeTriangles;
+        this.oldCanvasScale = oldCanvasScale;
+        this.canvasScale = canvasScale;
+        this.oldVolumeOffsetAmplitude = oldVolumeOffsetAmplitude;
+        this.volumeOffsetAmplitude = volumeOffsetAmplitude;
 
-        this.nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_SIZE, CANVAS_SIZE, true);
+        this.nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_SIZE + (CANVAS_PADDING * 2), CANVAS_SIZE + (CANVAS_PADDING * 2),
+                true);
         this.dynamicTexture = new DynamicTexture(nativeImage);
         this.textureLocation = Minecraft.getInstance().getTextureManager().register(CAUSALITY_FRACTURE_MASK_ID, dynamicTexture);
     }
 
     public void tick() {
+        this.oldCanvasScale = canvasScale;
+        this.oldVolumeOffsetAmplitude = volumeOffsetAmplitude;
+
+        tickVolumeOffsets(volumeOffsetAmplitude);
+
         this.volumeTriangles = updateVolumeTriangles(originVolume, leftSideVolume, fractureSkeleton.leftVertices.getLast(), rightSideVolume,
                 fractureSkeleton.rightVertices.getLast());
-
-        tickVolumeOffsets();
     }
 
     public void updateProceduralMask() {
         for (VertexTriangle triangle : volumeTriangles) {
-            FractureVertex vertex1 = triangle.vertex1;
-            FractureVertex vertex2 = triangle.vertex2;
-            FractureVertex vertex3 = triangle.vertex3;
+            CoolerVec2 vertex1 = triangle.vertex1.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
+            CoolerVec2 vertex2 = triangle.vertex2.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
+            CoolerVec2 vertex3 = triangle.vertex3.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
 
-            for (int x = -CANVAS_HALF_SIZE; x < CANVAS_HALF_SIZE; x++) {
-                for (int y = -CANVAS_HALF_SIZE; y < CANVAS_HALF_SIZE; y++) {
+            vertex1 = vertex1.scale(canvasScale);
+            vertex2 = vertex2.scale(canvasScale);
+            vertex3 = vertex3.scale(canvasScale);
+
+            for (int x = -CANVAS_HALF_SIZE_PADDED; x < CANVAS_HALF_SIZE_PADDED; x++) {
+                for (int y = -CANVAS_HALF_SIZE_PADDED; y < CANVAS_HALF_SIZE_PADDED; y++) {
                     CoolerVec2 currentPixel = new CoolerVec2(x, y);
 
                     //Offset the current pixel by half a grid in both directions and check all four corners
-                    if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, 0.5f), vertex1.getTrueClampedPos(CANVAS_HALF_SIZE),
-                            vertex2.getTrueClampedPos(CANVAS_HALF_SIZE), vertex3.getTrueClampedPos(CANVAS_HALF_SIZE))) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
+                    if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, 0.5f), vertex1, vertex2, vertex3)) {
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
                     }
-                    if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, 0.5f), vertex1.getTrueClampedPos(CANVAS_HALF_SIZE), vertex2.getTrueClampedPos(CANVAS_HALF_SIZE),
-                            vertex3.getTrueClampedPos(CANVAS_HALF_SIZE))) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
+                    if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, 0.5f), vertex1, vertex2, vertex3)) {
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
                     }
-                    if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, -0.5f), vertex1.getTrueClampedPos(CANVAS_HALF_SIZE), vertex2.getTrueClampedPos(CANVAS_HALF_SIZE),
-                            vertex3.getTrueClampedPos(CANVAS_HALF_SIZE))) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
+                    if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, -0.5f), vertex1, vertex2, vertex3)) {
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
                     }
-                    if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, -0.5f), vertex1.getTrueClampedPos(CANVAS_HALF_SIZE), vertex2.getTrueClampedPos(CANVAS_HALF_SIZE),
-                            vertex3.getTrueClampedPos(CANVAS_HALF_SIZE))) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE, CANVAS_HALF_SIZE - y - 1, WHITE_COLOR);
+                    if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, -0.5f), vertex1, vertex2, vertex3)) {
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
                     }
                 }
             }
 
             if (DebugConfig.renderDebugFracturePoints.get()) {
-                nativeImage.setPixelRGBA((int) (vertex1.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                        (int) (CANVAS_HALF_SIZE - vertex1.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
-                nativeImage.setPixelRGBA((int) (vertex2.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                        (int) (CANVAS_HALF_SIZE - vertex2.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
-                nativeImage.setPixelRGBA((int) (vertex3.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                        (int) (CANVAS_HALF_SIZE - vertex3.getTrueClampedY(CANVAS_HALF_SIZE) - 1), GREEN_COLOR);
+                nativeImage.setPixelRGBA((int) (vertex1.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex1.y - 1), GREEN_COLOR);
+                nativeImage.setPixelRGBA((int) (vertex2.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex2.y - 1), GREEN_COLOR);
+                nativeImage.setPixelRGBA((int) (vertex3.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex3.y - 1), GREEN_COLOR);
             }
         }
 
         if (DebugConfig.renderDebugFracturePoints.get()) {
-            FractureVertex originVertex = fractureSkeleton.originVertex;
+            CoolerVec2 originVertex = fractureSkeleton.originVertex.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
             List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
             List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
 
-            nativeImage.setPixelRGBA((int) (originVertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                    (int) (CANVAS_HALF_SIZE - originVertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
+            nativeImage.setPixelRGBA((int) (originVertex.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - originVertex.y - 1), RED_COLOR);
 
             for (FractureVertex vertex : leftVertices) {
-                nativeImage.setPixelRGBA((int) (vertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                        (int) (CANVAS_HALF_SIZE - vertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
+                CoolerVec2 truePos = vertex.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
+                truePos = truePos.scale(canvasScale);
+
+                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR);
             }
 
             for (FractureVertex vertex : rightVertices) {
-                nativeImage.setPixelRGBA((int) (vertex.getTrueClampedX(CANVAS_HALF_SIZE) + CANVAS_HALF_SIZE),
-                        (int) (CANVAS_HALF_SIZE - vertex.getTrueClampedY(CANVAS_HALF_SIZE) - 1), RED_COLOR);
+                CoolerVec2 truePos = vertex.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
+                truePos = truePos.scale(canvasScale);
+
+                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR);
             }
         }
 
         dynamicTexture.upload();
     }
 
-    public void tickVolumeOffsets() {
+    public void tickVolumeOffsets(float offsetAmplitude) {
         FractureVertex originVertex = fractureSkeleton.originVertex;
         List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
         List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
 
         //Tick offsets of origin vertex
-        originVertex.tickOffset();
+        originVertex.tickOffset(offsetAmplitude);
 
         //Tick offsets of skeleton side vertices
         for (FractureVertex vertex : leftVertices) {
-            vertex.tickOffset();
+            vertex.tickOffset(offsetAmplitude);
         }
         for (FractureVertex vertex : rightVertices) {
-            vertex.tickOffset();
+            vertex.tickOffset(offsetAmplitude);
         }
 
         //Tick offsets of origin volume
         FractureVertex originVolumeUpper = originVolume.upperVertex;
-        originVolumeUpper.tickOffset();
+        originVolumeUpper.tickOffset(offsetAmplitude);
 
         FractureVertex originVolumeLower = originVolume.lowerVertex;
-        originVolumeLower.tickOffset();
+        originVolumeLower.tickOffset(offsetAmplitude);
 
         //Tick offsets of left side's volume
         for (VertexPair pair : leftSideVolume) {
-            pair.upperVertex.tickOffset();
-            pair.lowerVertex.tickOffset();
+            pair.upperVertex.tickOffset(offsetAmplitude);
+            pair.lowerVertex.tickOffset(offsetAmplitude);
         }
 
         //Tick offsets of right side's volume
         for (VertexPair pair : rightSideVolume) {
-            pair.upperVertex.tickOffset();
-            pair.lowerVertex.tickOffset();
+            pair.upperVertex.tickOffset(offsetAmplitude);
+            pair.lowerVertex.tickOffset(offsetAmplitude);
         }
     }
 
@@ -241,7 +261,7 @@ public class FractureMask {
         List<VertexTriangle> volumeTriangles = updateVolumeTriangles(originVolume, leftFractureVolume, fractureSkeleton.leftVertices.getLast(),
                 rightFractureVolume, fractureSkeleton.rightVertices.getLast());
 
-        return new FractureMask(fractureSkeleton, originVolume, leftFractureVolume, rightFractureVolume, volumeTriangles);
+        return new FractureMask(fractureSkeleton, originVolume, leftFractureVolume, rightFractureVolume, volumeTriangles, 1, 1, 1, 1);
     }
 
     public static FractureSkeleton bakeSkeleton(Random seededRandom) {
@@ -406,6 +426,11 @@ public class FractureMask {
         mask.volumeTriangles.forEach(vertex -> volumeTrianglesTag.add(VertexTriangle.serialize(vertex)));
         tag.put(VOLUME_TRIANGLES, volumeTrianglesTag);
 
+        tag.putFloat(OLD_CANVAS_SCALE, mask.oldCanvasScale);
+        tag.putFloat(CANVAS_SCALE, mask.canvasScale);
+        tag.putFloat(OLD_VOLUME_OFFSET_AMPLITUDE, mask.oldVolumeOffsetAmplitude);
+        tag.putFloat(VOLUME_OFFSET_AMPLITUDE, mask.volumeOffsetAmplitude);
+
         return tag;
     }
 
@@ -431,6 +456,12 @@ public class FractureMask {
             volumeTriangles.add(VertexTriangle.deserialize((CompoundTag) tag1));
         }
 
-        return new FractureMask(fractureSkeleton, originVolume, leftSideVolume, rightSideVolume, volumeTriangles);
+        float oldCanvasScale = tag.getFloat(OLD_CANVAS_SCALE);
+        float canvasScale = tag.getFloat(CANVAS_SCALE);
+        float oldVolumeOffsetAmplitude = tag.getFloat(OLD_VOLUME_OFFSET_AMPLITUDE);
+        float volumeOffsetAmplitude = tag.getFloat(VOLUME_OFFSET_AMPLITUDE);
+
+        return new FractureMask(fractureSkeleton, originVolume, leftSideVolume, rightSideVolume, volumeTriangles, oldCanvasScale, canvasScale,
+                oldVolumeOffsetAmplitude, volumeOffsetAmplitude);
     }
 }
