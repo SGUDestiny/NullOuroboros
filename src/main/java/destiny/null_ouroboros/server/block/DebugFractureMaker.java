@@ -3,6 +3,7 @@ package destiny.null_ouroboros.server.block;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -23,8 +24,12 @@ public class DebugFractureMaker extends Block {
 
         if (!CausalityFractureAttachment.hasFractureAt(fractureAttachment, fracturePos)) {
             CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos);
+
+            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
         } else {
             CausalityFractureAttachment.removeFracture(fractureAttachment, fracturePos);
+
+            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove"), true);
         }
 
         return super.useWithoutItem(state, level, pos, player, hitResult);

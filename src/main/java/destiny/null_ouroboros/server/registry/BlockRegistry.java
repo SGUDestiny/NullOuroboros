@@ -34,6 +34,8 @@ public class BlockRegistry {
             .mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundTypeRegistry.ASH).strength(0.6f);
     public static final BlockBehaviour.Properties TRAMPLED_ASH_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
             .mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(1.6f, 6.0f);
+    public static final BlockBehaviour.Properties DEBUG_FRACTURE_MAKER_PROPERTIES = BlockBehaviour.Properties.ofFullCopy(Blocks.STRUCTURE_BLOCK)
+            .mapColor(MapColor.COLOR_GRAY).sound(SoundTypeRegistry.BLACKMETAL);
 
     public static final BlockSetType BLACKMETAL_BLOCKSET = new BlockSetType("blackmetal", false, false,
             true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.LANTERN, SoundEvents.IRON_DOOR_CLOSE,
@@ -109,7 +111,7 @@ public class BlockRegistry {
     public static final DeferredHolder<Block, EntropicCascadeFacilitatorBlock> ENTROPIC_CASCADE_FACILITATOR = registerBlock("entropic_cascade_facilitator",
             () -> new EntropicCascadeFacilitatorBlock(BLACKMETAL_SUPPORT_PROPERTIES));
     public static final DeferredHolder<Block, DebugFractureMaker> DEBUG_FRACTURE_MAKER = registerBlock("debug_fracture_maker",
-            () -> new DebugFractureMaker(NONEXISTENCE_PROPERTIES));
+            () -> new DebugFractureMaker(DEBUG_FRACTURE_MAKER_PROPERTIES));
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {
         DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);
