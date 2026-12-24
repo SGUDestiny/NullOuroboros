@@ -85,12 +85,13 @@ public class BlockRegistry {
     //Misc
     public static final DeferredHolder<Block, GenericFloatingBlock> GENERIC_FLOATING_BLOCK = registerBlock("generic_floating_block",
             () -> new GenericFloatingBlock(BLACKMETAL_SUPPORT_PROPERTIES));
+    public static final DeferredHolder<Block, Block> NONEXISTENCE = registerBlock("nonexistence",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).sound(SoundType.EMPTY)));
 
     public static final DeferredHolder<Block, EntropicCascadeFacilitatorBlock> ENTROPIC_CASCADE_FACILITATOR = registerBlock("entropic_cascade_facilitator",
             () -> new EntropicCascadeFacilitatorBlock(BLACKMETAL_SUPPORT_PROPERTIES));
     public static final DeferredHolder<Block, DebugFractureMaker> DEBUG_FRACTURE_MAKER = registerBlock("debug_fracture_maker",
             () -> new DebugFractureMaker(BLACKMETAL_SUPPORT_PROPERTIES));
-
 
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {
         DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "null_ouroboros:block/nonexistence_1",
+        "weight": 34
+      },
+      {
+        "model": "null_ouroboros:block/nonexistence_2",
+        "weight": 33
+      },
+      {
+        "model": "null_ouroboros:block/nonexistence_3",
+        "weight": 33
+      }
+    ]
+  }
+}

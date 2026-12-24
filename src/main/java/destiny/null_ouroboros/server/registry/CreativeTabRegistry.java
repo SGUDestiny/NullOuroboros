@@ -56,6 +56,8 @@ public class CreativeTabRegistry {
                 //Misc
                 output.accept(BlockRegistry.GENERIC_FLOATING_BLOCK.get());
 
+                output.accept(BlockRegistry.NONEXISTENCE.get());
+
                 output.accept(BlockRegistry.ENTROPIC_CASCADE_FACILITATOR.get());
                 output.accept(BlockRegistry.DEBUG_FRACTURE_MAKER.get());
             })

@@ -27,6 +27,7 @@
   "block.null_ouroboros.droplight": "Droplight",
   "block.null_ouroboros.broken_droplight": "Broken Droplight",
   "block.null_ouroboros.generic_floating_block": "Generic Floating Block",
+  "block.null_ouroboros.nonexistence": "§4§kNon-Existence§r",
 
   "_entities": "ENTITIES",
   "entity.null_ouroboros.falling_droplight": "Falling Droplight",
