@@ -1,6 +1,7 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"0": "null_ouroboros:block/debug_fracture_maker_front",
 		"1": "null_ouroboros:block/debug_fracture_maker_side",

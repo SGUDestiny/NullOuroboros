@@ -4,6 +4,7 @@ import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
@@ -55,10 +56,10 @@ public class CausalityFractureAttachment {
         }
     }
 
-    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos, Direction facing) {
         if (level.isClientSide()) return;
 
-        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level)));
+        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level), facing));
     }
 
     public static void removeFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {

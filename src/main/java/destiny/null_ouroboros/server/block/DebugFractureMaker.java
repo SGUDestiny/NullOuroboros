@@ -1,20 +1,39 @@
 package destiny.null_ouroboros.server.block;
 
+import com.mojang.serialization.MapCodec;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
-public class DebugFractureMaker extends Block {
+public class DebugFractureMaker extends HorizontalDirectionalBlock {
     public DebugFractureMaker(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction facing = context.getHorizontalDirection().getOpposite();
+
+        return this.defaultBlockState().setValue(FACING, facing);
     }
 
     @Override
@@ -23,7 +42,7 @@ public class DebugFractureMaker extends Block {
         CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
         if (!CausalityFractureAttachment.hasFractureAt(fractureAttachment, fracturePos)) {
-            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos);
+            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos, state.getValue(FACING));
 
             player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
         } else {
@@ -33,5 +52,10 @@ public class DebugFractureMaker extends Block {
         }
 
         return super.useWithoutItem(state, level, pos, player, hitResult);
+    }
+
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return null;
     }
 }

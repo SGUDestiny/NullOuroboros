@@ -2,6 +2,7 @@ package destiny.null_ouroboros.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.client.render.RenderTypeRegistry;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
@@ -13,7 +14,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -55,8 +55,11 @@ public class ClientEvents {
                 mask.updateProceduralMask();
 
                 pose.pushPose();
+
                 pose.translate(-camera.getPosition().x + pos.getX() + 0.5f, -camera.getPosition().y + pos.getY() + 0.5f,
                         -camera.getPosition().z + pos.getZ() + 0.5f);
+
+                pose.mulPose(Axis.YN.rotationDegrees(fracture.facing.toYRot()));
 
                 MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
                 VertexConsumer consumer = buffer.getBuffer(RenderTypeRegistry.getEmissiveNoCullRenderType(texture));

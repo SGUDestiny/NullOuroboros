@@ -31,6 +31,7 @@
   "block.null_ouroboros.ash_pile": "Ash Pile",
   "block.null_ouroboros.ash_block": "Ash Block",
   "block.null_ouroboros.trampled_ash": "Trampled Ash",
+  "block.null_ouroboros.debug_fracture_maker": "Debug Fracture Maker",
 
   "_entities": "ENTITIES",
   "entity.null_ouroboros.falling_droplight": "Falling Droplight",
