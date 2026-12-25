@@ -52,8 +52,6 @@ public class ClientEvents {
             }
         }
 
-        LOGGER.info("Current fracture holders: {}", fractureHolders);
-
         RenderLevelStageEvent.Stage stage = event.getStage();
         Camera camera = event.getCamera();
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
@@ -77,6 +75,8 @@ public class ClientEvents {
             for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
                 CausalityFracture fracture = entry.getValue();
                 ResourceKey<Level> originLevel = fracture.originLevel;
+
+                if (level.dimension() != originLevel) continue;
 
                 CausalityFractureHolder fractureRenderer = fractureHolders.get(originLevel);
                 if (fractureRenderer != null) {
