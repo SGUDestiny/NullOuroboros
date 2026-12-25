@@ -6,7 +6,6 @@ import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,6 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
+
+import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class DebugFractureMaker extends HorizontalDirectionalBlock {
     public DebugFractureMaker(Properties properties) {
@@ -41,15 +42,22 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
         BlockPos fracturePos = pos.offset(0, 3, 0);
         CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-        if (!CausalityFractureAttachment.hasFractureAt(fractureAttachment, fracturePos)) {
-            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos, state.getValue(FACING));
+        LOGGER.info("---Block use start---");
+        LOGGER.info("Client: {}", level.isClientSide());
 
-            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
-        } else {
+        if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
+            LOGGER.info("Has fracture, removing");
             CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
 
             player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove"), true);
+        } else {
+            LOGGER.info("Doesn't have fracture, making");
+            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos, state.getValue(FACING));
+
+            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
         }
+
+        LOGGER.info("---Block use end---");
 
         return super.useWithoutItem(state, level, pos, player, hitResult);
     }

@@ -9,16 +9,20 @@ import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.lwjgl.opengl.GL11;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 import static org.lwjgl.opengl.GL32C.GL_DEPTH_CLAMP;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
@@ -30,6 +34,16 @@ public class ClientEvents {
         ClientLevel level = Minecraft.getInstance().level;
 
         if (level == null) return;
+
+        //Initialize renderers once
+        CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        if (fractureRenderers.isEmpty() && !attachment.causalityFractures.isEmpty()) {
+            for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
+                BlockPos originPos = entry.getKey();
+
+                ClientEvents.fractureRenderers.put(originPos, new CausalityFractureRenderer());
+            }
+        }
 
         RenderLevelStageEvent.Stage stage = event.getStage();
         Camera camera = event.getCamera();
@@ -51,8 +65,6 @@ public class ClientEvents {
         }
 
         if (stage.equals(RenderLevelStageEvent.Stage.AFTER_ENTITIES)) {
-            CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-
             for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
                 BlockPos originPos = entry.getKey();
                 CausalityFracture fracture = entry.getValue();
@@ -63,5 +75,11 @@ public class ClientEvents {
                 }
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onClientPlayerLogIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        //Reset the list to avoid clashes when world hopping
+        fractureRenderers = new HashMap<>();
     }
 }

@@ -72,9 +72,15 @@ public class CausalityFractureAttachment {
     }
 
     public static void removeFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        if (level.isClientSide()) {
+        CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
 
+        if (fracture == null) return;
+
+        fractureAttachment.causalityFractures.remove(originPos);
+
+        if (level.isClientSide()) {
             CausalityFractureRenderer fractureRenderer = ClientEvents.fractureRenderers.get(originPos);
+
             if (fractureRenderer != null) {
                 fractureRenderer.unregisterMask();
                 LOGGER.info("Removing fracture renderer: {}", originPos);
@@ -83,17 +89,15 @@ public class CausalityFractureAttachment {
             } else {
                 LOGGER.info("Fracture renderer {} not present!!!", originPos);
             }
-        } else {
-            CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
-
-            if (fracture == null) return;
-
-            fractureAttachment.causalityFractures.remove(originPos);
         }
     }
 
-    public static boolean hasFractureAt(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        return fractureAttachment.causalityFractures.get(originPos) != null;
+    public static boolean hasFractureAt(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        if (level.isClientSide()) {
+            return ClientEvents.fractureRenderers.get(originPos) != null;
+        } else {
+            return fractureAttachment.causalityFractures.get(originPos) != null;
+        }
     }
 
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
