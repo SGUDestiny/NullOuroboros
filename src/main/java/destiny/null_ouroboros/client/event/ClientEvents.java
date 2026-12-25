@@ -33,7 +33,7 @@ import static org.lwjgl.opengl.GL32C.GL_DEPTH_CLAMP;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID, value = Dist.CLIENT)
 public class ClientEvents {
-    public static final int RENDERER_REMOVE_AFTER = 5;
+    public static final int RENDERER_REMOVE_AFTER = 1;
 
     public static Map<BlockPos, CausalityFractureRenderer> fractureRenderers = new HashMap<>();
     public static Map<BlockPos, Integer> fractureRenderersToRemove = new ConcurrentHashMap<>();
