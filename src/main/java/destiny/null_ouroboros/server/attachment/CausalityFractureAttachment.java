@@ -80,14 +80,14 @@ public class CausalityFractureAttachment {
         if (fracture == null) return;
 
         fractureAttachment.causalityFractures.remove(originPos);
+
         if (level.isClientSide()) {
             CausalityFractureRenderer fractureRenderer = ClientEvents.fractureRenderers.get(originPos);
 
             if (fractureRenderer != null) {
-                fractureRenderer.unregisterMask();
-                LOGGER.info("Removing fracture renderer: {}", originPos);
+                ClientEvents.fractureRenderersToRemove.put(originPos, 0);
 
-                ClientEvents.fractureRenderers.remove(originPos);
+                LOGGER.info("Removing fracture renderer: {}", originPos);
             } else {
                 LOGGER.info("Fracture renderer {} not present!!!", originPos);
             }

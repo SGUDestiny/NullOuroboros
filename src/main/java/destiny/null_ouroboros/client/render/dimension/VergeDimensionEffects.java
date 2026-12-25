@@ -12,8 +12,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import org.lwjgl.opengl.GL11;
 
 public class VergeDimensionEffects extends DimensionSpecialEffects {
     public static final ResourceKey<Level> VERGE_DIMENSION = ResourceKey.create(Registries.DIMENSION,
@@ -131,16 +133,34 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
+        RenderSystem.depthFunc(GL11.GL_ALWAYS);
+
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
+
+        RenderSystem.setShaderFogStart(1000000);
+        RenderSystem.setShaderFogEnd(1000000);
 
         this.skySphere.bind();
         this.skySphere.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
         VertexBuffer.unbind();
 
-        this.horizonHalo.bind();
-        this.horizonHalo.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
+        Tesselator tesselator = Tesselator.getInstance();
+        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+
+        addTexturedSpriteQuad(builder, FRACTURE_DIRECTION, FRACTURE_DISTANCE, FRACTURE_SIZE, 0, 1f, 1f, 1f, 1f);
+        MeshData meshData = builder.buildOrThrow();
+
+        fracture.bind();
+        fracture.upload(meshData);
+        fracture.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
         VertexBuffer.unbind();
 
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        RenderSystem.setShaderFogStart(0);
+        RenderSystem.setShaderFogEnd(1);
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
 
@@ -207,8 +227,8 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
     }
 
     @Override
-    public Vec3 getBrightnessDependentFogColor(Vec3 vec3, float v) {
-        return new Vec3(1f, 0f, 0f);
+    public Vec3 getBrightnessDependentFogColor(Vec3 fogColor, float brightness) {
+        return fogColor;
     }
 
     @Override
@@ -225,6 +245,21 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
     @Override
     public boolean renderSnowAndRain(ClientLevel level, int ticks, float partialTick, LightTexture lightTexture, double camX, double camY, double camZ) {
         return true;
+    }
+
+    @Override
+    public @Nullable float[] getSunriseColor(float timeOfDay, float partialTicks) {
+        return super.getSunriseColor(timeOfDay, partialTicks);
+    }
+
+    @Override
+    public boolean tickRain(ClientLevel level, int ticks, Camera camera) {
+        return false;
+    }
+
+    @Override
+    public void adjustLightmapColors(ClientLevel level, float partialTicks, float skyDarken, float blockLightRedFlicker, float skyLight, int pixelX, int pixelY, Vector3f colors) {
+        super.adjustLightmapColors(level, partialTicks, skyDarken, blockLightRedFlicker, skyLight, pixelX, pixelY, colors);
     }
 
     public static boolean isVergeOfReality(Level level) {
