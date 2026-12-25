@@ -7,19 +7,23 @@ import com.mojang.math.Axis;
 import destiny.null_ouroboros.client.config.DebugConfig;
 import destiny.null_ouroboros.client.render.RenderTypeRegistry;
 import destiny.null_ouroboros.server.fracture.*;
+import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
 
 import java.util.List;
@@ -121,55 +125,14 @@ public class CausalityFractureRenderer {
 
         //For some reason the entire canvas turns white if too small
         if (mask.canvasScale < 0.1f) return;
+        if(mask.textureLocation == null)
+        {
+            mask.textureLocation = textureLocation;
+            PacketDistributor.sendToServer(new ServerboundMaskRLPacket(fracture.originPos, textureLocation));
+        }
 
         updateProceduralMask(mask);
-
-        pose.pushPose();
-
-        pose.translate(-camera.getPosition().x + pos.getX() + 0.5f, -camera.getPosition().y + pos.getY() + 0.5f,
-                -camera.getPosition().z + pos.getZ() + 0.5f);
-
-        pose.mulPose(Axis.YN.rotationDegrees(fracture.facing.toYRot()));
-
-        MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer consumer = buffer.getBuffer(RenderTypeRegistry.getEmissiveNoCullRenderType(textureLocation));
-        Matrix4f matrix = pose.last().pose();
-
-        //Left lower
-        consumer.addVertex(matrix, -(CANVAS_HALF_SIZE_PADDED / 16f), -(CANVAS_HALF_SIZE_PADDED / 16f), 0)
-                .setColor(255, 255, 255, 255)
-                .setUv(0f, 1f)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose.last(), 0, 0, 1);
-
-        //Right lower
-        consumer.addVertex(matrix, CANVAS_HALF_SIZE_PADDED / 16f, -(CANVAS_HALF_SIZE_PADDED / 16f), 0)
-                .setColor(255, 255, 255, 255)
-                .setUv(1f, 1f)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose.last(), 0, 0, 1);
-
-        //Right upper
-        consumer.addVertex(matrix, CANVAS_HALF_SIZE_PADDED / 16f, CANVAS_HALF_SIZE_PADDED / 16f, 0)
-                .setColor(255, 255, 255, 255)
-                .setUv(1f, 0f)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose.last(), 0, 0, 1);
-
-        //Left upper
-        consumer.addVertex(matrix, -(CANVAS_HALF_SIZE_PADDED / 16f), CANVAS_HALF_SIZE_PADDED / 16f, 0)
-                .setColor(255, 255, 255, 255)
-                .setUv(0f, 0f)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose.last(), 0, 0, 1);
-
-        pose.popPose();
-
-        buffer.endBatch();
+        //Stuff from here and below can be used as an overlay for it or whatever, don't touch stuff above though. Important if you like it to stay animated.
     }
 
     public void unregisterMask() {

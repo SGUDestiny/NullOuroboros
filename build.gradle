@@ -20,22 +20,23 @@ sourceSets.main.resources {
 
 repositories {
     maven {
+        name = "Jared's maven"
         url = "https://maven.blamejared.com/"
     }
     maven {
-        url "https://cursemaven.com"
+        url = "https://cursemaven.com"
+    }
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
         content {
-            includeGroup "curse.maven"
+            includeGroup("software.bernie.geckolib")
         }
     }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'GeckoLib'
-                url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-            }
-        }
-        filter { includeGroupAndSubgroups('com.geckolib') }
+
+    flatDir {
+        dirs 'libs'
+        content { includeModule('com.skyeshade', 'skyesight') }
     }
 }
 
@@ -98,13 +99,20 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:geckolib-388172:9939003"
-
     // Compile against the JEI API without adding it as a runtime dependency.
-    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // Load the full JEI mod for development testing on NeoForge.
-    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    // Geckolib from proper maven with Sources
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+
+    // JarJaring SkyeSight 1.2.0 - Lite version
+    jarJar(implementation("com.skyeshade:skyesight:${skyesight_version}")) {
+        version {
+            strictly "[${skyesight_version}]"
+        }
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

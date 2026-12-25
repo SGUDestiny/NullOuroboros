@@ -1,9 +1,11 @@
 package destiny.null_ouroboros.server.attachment;
 
+import com.skyeshade.skyesight.api.SkyesightPortalApi;
 import destiny.null_ouroboros.client.event.CausalityFractureRenderer;
 import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
+import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +18,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -77,7 +80,6 @@ public class CausalityFractureAttachment {
         if (fracture == null) return;
 
         fractureAttachment.causalityFractures.remove(originPos);
-
         if (level.isClientSide()) {
             CausalityFractureRenderer fractureRenderer = ClientEvents.fractureRenderers.get(originPos);
 
@@ -90,6 +92,9 @@ public class CausalityFractureAttachment {
                 LOGGER.info("Fracture renderer {} not present!!!", originPos);
             }
         }
+
+        if(!level.isClientSide() && level.getServer() != null)
+            SkyesightPortalApi.remove(level.getServer(), fracture.fractureId);
     }
 
     public static boolean hasFractureAt(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {

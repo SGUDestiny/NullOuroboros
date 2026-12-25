@@ -5,6 +5,7 @@ import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
+import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -17,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.opengl.GL11;
 
 import java.util.HashMap;
@@ -41,7 +43,8 @@ public class ClientEvents {
             for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
                 BlockPos originPos = entry.getKey();
 
-                ClientEvents.fractureRenderers.put(originPos, new CausalityFractureRenderer());
+                CausalityFractureRenderer renderer = new CausalityFractureRenderer();
+                ClientEvents.fractureRenderers.put(originPos, renderer);
             }
         }
 

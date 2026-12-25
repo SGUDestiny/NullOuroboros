@@ -8,6 +8,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
+import java.util.UUID;
+
 public class CausalityFracture {
     public static final int APPEAR_TICKER_START = 0;
     public static final int APPEAR_TICKER_RECESS_START = 7;
@@ -15,11 +17,13 @@ public class CausalityFracture {
     public static final float APPEAR_SCALE_PEAK = 1.5f;
     public static final float APPEAR_AMPLITUDE_PEAK = 5f;
 
+    public static final String FRACTURE_ID = "fracture_id";
     public static final String ORIGIN_POS = "origin_pos";
     public static final String FRACTURE_MASK = "fracture_mask";
     public static final String APPEAR_TICKER = "appear_ticker";
     public static final String FACING = "facing";
 
+    public UUID fractureId = UUID.randomUUID();
     public BlockPos originPos;
     public FractureMask fractureMask;
     public int appearTicker;
@@ -45,6 +49,8 @@ public class CausalityFracture {
             tickAppearAnimation();
 
             level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            if(fractureMask.textureLocation != null)
+                SkyesightPortals.sync(level.getServer(), this);
         }
     }
 
@@ -76,9 +82,16 @@ public class CausalityFracture {
         }
     }
 
+	public boolean shouldRemove()
+	{
+		//TODO some condition to remove the skyesight portal idk
+		return false;
+	}
+
     public static CompoundTag serialize(CausalityFracture fracture) {
         CompoundTag tag = new CompoundTag();
 
+        tag.putUUID(FRACTURE_ID, fracture.fractureId);
         tag.putLong(ORIGIN_POS, fracture.originPos.asLong());
         tag.put(FRACTURE_MASK, FractureMask.serialize(fracture.fractureMask));
         tag.putInt(APPEAR_TICKER, fracture.appearTicker);
@@ -93,6 +106,9 @@ public class CausalityFracture {
         int appearTicker = tag.getInt(APPEAR_TICKER);
         Direction facing = Direction.fromYRot(tag.getFloat(FACING));
 
-        return new CausalityFracture(originPos, fractureMask, appearTicker, facing);
+        CausalityFracture fracture = new CausalityFracture(originPos, fractureMask, appearTicker, facing);
+        fracture.fractureId = tag.getUUID(FRACTURE_ID);
+
+        return fracture;
     }
 }

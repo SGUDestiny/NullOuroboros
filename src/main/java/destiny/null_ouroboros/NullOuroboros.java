@@ -40,6 +40,8 @@ public class NullOuroboros {
         BlockEntityRegistry.BLOCK_ENTITIES.register(modEventBus);
         AttachmentRegistry.ATTACHMENT_TYPES.register(modEventBus);
 
+        modEventBus.addListener(PacketHandlerRegistry::registerPackets);
+
         ClientConfig.buildConfig();
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG, MODID + "-client.toml");
         if(dist.isClient()) {

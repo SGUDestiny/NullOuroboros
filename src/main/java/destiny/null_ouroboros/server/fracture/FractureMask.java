@@ -5,6 +5,7 @@ import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
@@ -41,6 +42,7 @@ public class FractureMask {
     public float canvasScale;
     public float oldVolumeOffsetAmplitude;
     public float volumeOffsetAmplitude;
+    public ResourceLocation textureLocation = null;
 
     public FractureMask(FractureSkeleton fractureSkeleton, VertexPair originVolume, List<VertexPair> leftSideVolume, List<VertexPair> rightSideVolume,
                         List<VertexTriangle> volumeTriangles, float oldCanvasScale, float canvasScale, float oldVolumeOffsetAmplitude,

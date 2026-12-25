@@ -1,0 +1,76 @@
+package destiny.null_ouroboros.server.fracture;
+
+import com.skyeshade.skyesight.api.*;
+import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
+import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Locale;
+
+public final class SkyesightPortals
+{
+	static final String MASK_PREFIX = "skyesight_mask";
+
+	private SkyesightPortals()
+	{
+	}
+
+	/** Shows a view while both portals of the link are in the world, and removes it otherwise. Call on the server thread. */
+	public static void sync(MinecraftServer server, CausalityFracture fracture)
+	{
+		if(server == null || fracture == null)
+			return;
+		if(fracture.shouldRemove())
+		{
+			SkyesightPortalApi.remove(server, fracture.fractureId);
+			return;
+		}
+		try
+		{
+			SkyesightPortalApi.register(server, PortalDefinition.builder(fracture.fractureId)
+					.endpointA(endpoint(fracture, "alpha"))
+					.endpointB(endpointVerge(fracture, "beta"))
+					.apertures(mask(fracture), mask(fracture))
+					.sides(PortalSidedness.BOTH)
+					.entitySplicing(false)
+					.interaction(PortalInteraction.NONE)
+					.build());
+		}
+		catch(IllegalArgumentException e)
+		{
+			SkyesightPortalApi.remove(server, fracture.fractureId);
+		}
+	}
+
+	/** Skyesight keeps nothing between sessions, so every link is shown again when the server starts. */
+	public static void syncAll(MinecraftServer server)
+	{
+		CausalityFractureAttachment attachment = server.overworld().getData(AttachmentRegistry.CAUSALITY_FRACTURE.get());
+		for(CausalityFracture fracture : attachment.causalityFractures.values())
+			if(fracture.fractureMask.textureLocation != null)
+				sync(server, fracture);
+	}
+
+	//TODO - Destiny pls add direction saving and size too.
+	private static PortalEndpoint endpoint(CausalityFracture fracture, String id)
+	{
+		return PortalEndpoint.of(id, Level.OVERWORLD, fracture.originPos.getCenter(),
+				fracture.facing.getOpposite(), 10, 10);
+	}
+
+	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
+	{
+		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.originPos.getCenter().add(0, 5, 0),
+				fracture.facing.getOpposite(), 10, 10);
+	}
+
+	private static PortalAperture mask(CausalityFracture fracture)
+	{
+		return PortalAperture.texture(fracture.fractureMask.textureLocation);
+	}
+}

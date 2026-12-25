@@ -6,13 +6,19 @@ import destiny.null_ouroboros.NullOuroboros;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 public class VergeDimensionEffects extends DimensionSpecialEffects {
+    public static final ResourceKey<Level> VERGE_DIMENSION = ResourceKey.create(Registries.DIMENSION,
+            ResourceLocation.fromNamespaceAndPath(NullOuroboros.MODID, "verge_of_reality"));
+
     public static final ResourceLocation VERGE_OF_REALITY_DIMENSION_EFFECTS = ResourceLocation.fromNamespaceAndPath(NullOuroboros.MODID, "verge_of_reality");
     public static VergeDimensionEffects instance;
 
@@ -218,7 +224,7 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
 
     @Override
     public boolean renderSnowAndRain(ClientLevel level, int ticks, float partialTick, LightTexture lightTexture, double camX, double camY, double camZ) {
-        return false;
+        return true;
     }
 
     public static boolean isVergeOfReality(Level level) {
