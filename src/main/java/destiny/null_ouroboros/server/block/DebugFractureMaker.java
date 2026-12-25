@@ -46,7 +46,7 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
 
             player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
         } else {
-            CausalityFractureAttachment.removeFracture(fractureAttachment, fracturePos);
+            CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
 
             player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove"), true);
         }

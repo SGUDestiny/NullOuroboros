@@ -12,9 +12,9 @@ public class FractureSkeleton {
     public static final String LEFT_VERTICES = "left_vertices";
     public static final String RIGHT_VERTICES = "right_vertices";
 
-    FractureVertex originVertex;
-    List<FractureVertex> leftVertices;
-    List<FractureVertex> rightVertices;
+    public FractureVertex originVertex;
+    public List<FractureVertex> leftVertices;
+    public List<FractureVertex> rightVertices;
 
     public FractureSkeleton(FractureVertex originVertex, List<FractureVertex> leftVertices, List<FractureVertex> rightVertices) {
         this.originVertex = originVertex;

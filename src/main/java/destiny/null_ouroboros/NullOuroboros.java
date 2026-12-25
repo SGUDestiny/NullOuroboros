@@ -3,13 +3,16 @@ package destiny.null_ouroboros;
 import destiny.null_ouroboros.client.config.ClientConfig;
 import destiny.null_ouroboros.client.render.block_entity.EntropicCascadeFacilitatorBlockEntityRenderer;
 import destiny.null_ouroboros.client.render.block_entity.GenericFloatingBlockEntityRenderer;
+import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.registry.*;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
@@ -55,6 +58,11 @@ public class NullOuroboros {
                     context -> new GenericFloatingBlockEntityRenderer());
             event.registerBlockEntityRenderer(BlockEntityRegistry.ENTROPIC_CASCADE_FACILITATOR_BLOCK_ENTITY.get(),
                     context -> new EntropicCascadeFacilitatorBlockEntityRenderer());
+        }
+
+        @SubscribeEvent
+        public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+            event.register(VergeDimensionEffects.VERGE_OF_REALITY_DIMENSION_EFFECTS, new VergeDimensionEffects());
         }
     }
 }

@@ -1,8 +1,9 @@
 package destiny.null_ouroboros.server.attachment;
 
+import destiny.null_ouroboros.client.event.CausalityFractureRenderer;
+import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
-import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -18,6 +19,8 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class CausalityFractureAttachment {
     public static final StreamCodec<RegistryFriendlyByteBuf, CausalityFractureAttachment> STREAM_CODEC = StreamCodec.of(
@@ -57,19 +60,36 @@ public class CausalityFractureAttachment {
     }
 
     public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos, Direction facing) {
-        if (level.isClientSide()) return;
+        if (level.isClientSide()) {
+            CausalityFractureRenderer fractureRenderer = new CausalityFractureRenderer();
+            ClientEvents.fractureRenderers.put(originPos, fractureRenderer);
 
-        fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level), facing));
+            LOGGER.info("Putting a new fracture renderer: {}, {}", originPos, fractureRenderer);
+            LOGGER.info("Fracture renderers: {}", ClientEvents.fractureRenderers);
+        } else {
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level), facing));
+        }
     }
 
-    public static void removeFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
+    public static void removeFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        if (level.isClientSide()) {
 
-        if (fracture == null) return;
+            CausalityFractureRenderer fractureRenderer = ClientEvents.fractureRenderers.get(originPos);
+            if (fractureRenderer != null) {
+                fractureRenderer.unregisterMask();
+                LOGGER.info("Removing fracture renderer: {}", originPos);
 
-        fractureAttachment.causalityFractures.remove(originPos);
+                ClientEvents.fractureRenderers.remove(originPos);
+            } else {
+                LOGGER.info("Fracture renderer {} not present!!!", originPos);
+            }
+        } else {
+            CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
 
-        fracture.unregisterMask();
+            if (fracture == null) return;
+
+            fractureAttachment.causalityFractures.remove(originPos);
+        }
     }
 
     public static boolean hasFractureAt(CausalityFractureAttachment fractureAttachment, BlockPos originPos) {

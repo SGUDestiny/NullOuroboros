@@ -1,14 +1,10 @@
 package destiny.null_ouroboros.server.fracture;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.MathUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
@@ -77,22 +73,6 @@ public class CausalityFracture {
         }
         if (appearTicker > APPEAR_TICKER_END) {
             appearTicker = APPEAR_TICKER_START - 1;
-        }
-    }
-
-    public void unregisterMask() {
-        NativeImage image = fractureMask.nativeImage;
-        DynamicTexture texture = fractureMask.dynamicTexture;
-        ResourceLocation location = fractureMask.textureLocation;
-
-        if (image != null) {
-            image.close();
-        }
-        if (texture != null) {
-            texture.close();
-        }
-        if (location != null) {
-            Minecraft.getInstance().getTextureManager().release(location);
         }
     }
 
