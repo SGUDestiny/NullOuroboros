@@ -249,17 +249,17 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
 
     @Override
     public @Nullable float[] getSunriseColor(float timeOfDay, float partialTicks) {
-        return super.getSunriseColor(timeOfDay, partialTicks);
+        return null;
     }
 
     @Override
     public boolean tickRain(ClientLevel level, int ticks, Camera camera) {
-        return false;
+        return true;
     }
 
     @Override
     public void adjustLightmapColors(ClientLevel level, float partialTicks, float skyDarken, float blockLightRedFlicker, float skyLight, int pixelX, int pixelY, Vector3f colors) {
-        super.adjustLightmapColors(level, partialTicks, skyDarken, blockLightRedFlicker, skyLight, pixelX, pixelY, colors);
+        colors.set(1f, 1f, 1f);
     }
 
     public static boolean isVergeOfReality(Level level) {
