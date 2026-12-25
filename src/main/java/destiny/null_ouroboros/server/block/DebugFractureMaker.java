@@ -45,7 +45,7 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
         LOGGER.info("---Block use start---");
         LOGGER.info("Client: {}", level.isClientSide());
 
-        if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
+        if (CausalityFractureAttachment.hasFractureAtSided(level, fractureAttachment, fracturePos)) {
             LOGGER.info("Has fracture, removing");
             CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
 

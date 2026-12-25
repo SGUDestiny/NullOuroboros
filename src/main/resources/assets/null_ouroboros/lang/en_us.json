@@ -59,6 +59,7 @@
   "sound.null_ouroboros.droplight_drop": "Droplight shatters",
   "sound.null_ouroboros.droplight_flicker": "Droplight flickers",
   "sound.null_ouroboros.generic_floating_block_camouflage": "Generic Floating Block accepts new camouflage",
+  "sound.null_ouroboros.causality_fracture_ambience": "A fracture in causality fizzles idly",
 
   "_debug": "DEBUG",
   "debug.debug_fracture_maker.make": "Created a fracture three blocks above the maker",

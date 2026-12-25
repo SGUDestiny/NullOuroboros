@@ -2,9 +2,11 @@ package destiny.null_ouroboros.server.fracture;
 
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.MathUtil;
+import destiny.null_ouroboros.server.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
@@ -19,25 +21,30 @@ public class CausalityFracture {
 
     public static final String FRACTURE_ID = "fracture_id";
     public static final String ORIGIN_POS = "origin_pos";
+    public static final String ORIGIN_LEVEL = "origin_level";
     public static final String FRACTURE_MASK = "fracture_mask";
     public static final String APPEAR_TICKER = "appear_ticker";
     public static final String FACING = "facing";
 
     public UUID fractureId = UUID.randomUUID();
     public BlockPos originPos;
+    public ResourceKey<Level> originLevel;
     public FractureMask fractureMask;
     public int appearTicker;
     public Direction facing;
 
-    public CausalityFracture(BlockPos originPos, FractureMask fractureMask, Direction facing) {
+    public CausalityFracture(BlockPos originPos, ResourceKey<Level> originLevel, FractureMask fractureMask, Direction facing) {
         this.originPos = originPos;
+        this.originLevel = originLevel;
         this.fractureMask = fractureMask;
         this.appearTicker = APPEAR_TICKER_START;
         this.facing = facing;
     }
 
-    public CausalityFracture(BlockPos originPos, FractureMask fractureMask, int appearTicker, Direction facing) {
+    public CausalityFracture(UUID fractureId, BlockPos originPos, ResourceKey<Level> originLevel, FractureMask fractureMask, int appearTicker, Direction facing) {
+        this.fractureId = fractureId;
         this.originPos = originPos;
+        this.originLevel = originLevel;
         this.fractureMask = fractureMask;
         this.appearTicker = appearTicker;
         this.facing = facing;
@@ -93,6 +100,7 @@ public class CausalityFracture {
 
         tag.putUUID(FRACTURE_ID, fracture.fractureId);
         tag.putLong(ORIGIN_POS, fracture.originPos.asLong());
+        tag.putString(ORIGIN_LEVEL, fracture.originLevel.location().toString());
         tag.put(FRACTURE_MASK, FractureMask.serialize(fracture.fractureMask));
         tag.putInt(APPEAR_TICKER, fracture.appearTicker);
         tag.putFloat(FACING, fracture.facing.toYRot());
@@ -101,14 +109,13 @@ public class CausalityFracture {
     }
 
     public static CausalityFracture deserialize(CompoundTag tag) {
+        UUID fractureId = tag.getUUID(FRACTURE_ID);
         BlockPos originPos = BlockPos.of(tag.getLong(ORIGIN_POS));
+        ResourceKey<Level> originLevel = ModUtil.levelKeyFromString(tag.getString(ORIGIN_LEVEL));
         FractureMask fractureMask = FractureMask.deserialize(tag.getCompound(FRACTURE_MASK));
         int appearTicker = tag.getInt(APPEAR_TICKER);
         Direction facing = Direction.fromYRot(tag.getFloat(FACING));
 
-        CausalityFracture fracture = new CausalityFracture(originPos, fractureMask, appearTicker, facing);
-        fracture.fractureId = tag.getUUID(FRACTURE_ID);
-
-        return fracture;
+        return new CausalityFracture(fractureId, originPos, originLevel, fractureMask, appearTicker, facing);
     }
 }

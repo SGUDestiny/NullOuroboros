@@ -116,5 +116,11 @@
       "null_ouroboros:blackmetal_place_2",
       "null_ouroboros:blackmetal_place_3"
     ]
+  },
+  "causality_fracture_ambience": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_ambience",
+    "sounds": [
+      "null_ouroboros:causality_fracture_ambience"
+    ]
   }
 }

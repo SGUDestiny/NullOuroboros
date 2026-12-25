@@ -15,6 +15,7 @@ import java.util.Locale;
 public final class SkyesightPortals
 {
 	static final String MASK_PREFIX = "skyesight_mask";
+	static final float PORTAL_SIZE = (FractureMask.CANVAS_HALF_SIZE_PADDED * 2f) / 16f;
 
 	private SkyesightPortals()
 	{
@@ -56,17 +57,16 @@ public final class SkyesightPortals
 				sync(server, fracture);
 	}
 
-	//TODO - Destiny pls add direction saving and size too.
 	private static PortalEndpoint endpoint(CausalityFracture fracture, String id)
 	{
 		return PortalEndpoint.of(id, Level.OVERWORLD, fracture.originPos.getCenter(),
-				fracture.facing.getOpposite(), 10, 10);
+				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 
 	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
 	{
 		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.originPos.getCenter().add(0, 5, 0),
-				fracture.facing.getOpposite(), 10, 10);
+				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 
 	private static PortalAperture mask(CausalityFracture fracture)

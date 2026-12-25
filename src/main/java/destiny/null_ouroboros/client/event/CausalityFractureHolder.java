@@ -2,29 +2,24 @@ package destiny.null_ouroboros.client.event;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import destiny.null_ouroboros.client.config.DebugConfig;
-import destiny.null_ouroboros.client.render.RenderTypeRegistry;
+import destiny.null_ouroboros.client.sound.GenericPositionSound;
 import destiny.null_ouroboros.server.fracture.*;
 import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
+import destiny.null_ouroboros.server.registry.SoundRegistry;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.joml.Matrix4f;
 
 import java.util.List;
 
@@ -32,7 +27,7 @@ import static destiny.null_ouroboros.server.fracture.FractureMask.*;
 import static destiny.null_ouroboros.server.fracture.FractureMask.CANVAS_HALF_SIZE_PADDED;
 
 @OnlyIn(Dist.CLIENT)
-public class CausalityFractureRenderer {
+public class CausalityFractureHolder {
     public static final String CAUSALITY_FRACTURE_MASK_ID = "causality_fracture_mask";
 
     public static final int WHITE_COLOR = FastColor.ARGB32.color(255, 255, 255, 255);
@@ -44,7 +39,15 @@ public class CausalityFractureRenderer {
     public DynamicTexture dynamicTexture;
     public ResourceLocation textureLocation;
 
-    public CausalityFractureRenderer() {
+    public GenericPositionSound fractureAmbience = null;
+
+    public BlockPos originPos;
+    public ResourceKey<Level> originLevel;
+
+    public CausalityFractureHolder(BlockPos originPos, ResourceKey<Level> originLevel) {
+        this.originPos = originPos;
+        this.originLevel = originLevel;
+
         this.nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_SIZE + (CANVAS_PADDING * 2), CANVAS_SIZE + (CANVAS_PADDING * 2),
                 true);
         this.dynamicTexture = new DynamicTexture(nativeImage);
@@ -132,10 +135,20 @@ public class CausalityFractureRenderer {
         }
 
         updateProceduralMask(mask);
+        playFractureAmbience();
         //Stuff from here and below can be used as an overlay for it or whatever, don't touch stuff above though. Important if you like it to stay animated.
     }
 
-    public void unregisterMask() {
+    public void playFractureAmbience() {
+        if (fractureAmbience == null) {
+            fractureAmbience = new GenericPositionSound(SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos.getCenter(), 0.25f, 1f,
+                    true);
+
+            Minecraft.getInstance().getSoundManager().queueTickingSound(fractureAmbience);
+        }
+    }
+
+    public void unregisterRenderer() {
         if (nativeImage != null) {
             nativeImage.close();
         }
@@ -144,6 +157,9 @@ public class CausalityFractureRenderer {
         }
         if (textureLocation != null) {
             Minecraft.getInstance().getTextureManager().release(textureLocation);
+        }
+        if (fractureAmbience != null) {
+            fractureAmbience.stopSound();
         }
     }
 }

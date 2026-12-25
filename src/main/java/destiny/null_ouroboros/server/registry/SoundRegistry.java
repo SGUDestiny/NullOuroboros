@@ -27,6 +27,7 @@ public class SoundRegistry {
     public static final Supplier<SoundEvent> BLACKMETAL_HIT = registerSoundEvent("blackmetal_hit");
     public static final Supplier<SoundEvent> BLACKMETAL_PLACE = registerSoundEvent("blackmetal_place");
     public static final Supplier<SoundEvent> BLACKMETAL_BREAK = registerSoundEvent("blackmetal_break");
+    public static final Supplier<SoundEvent> CAUSALITY_FRACTURE_AMBIENCE = registerSoundEvent("causality_fracture_ambience");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String sound) {
         return SOUNDS.register(sound, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(NullOuroboros.MODID, sound)));

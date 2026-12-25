@@ -1,11 +1,10 @@
 package destiny.null_ouroboros.server.attachment;
 
 import com.skyeshade.skyesight.api.SkyesightPortalApi;
-import destiny.null_ouroboros.client.event.CausalityFractureRenderer;
+import destiny.null_ouroboros.client.event.CausalityFractureHolder;
 import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
-import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +17,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -64,13 +62,14 @@ public class CausalityFractureAttachment {
 
     public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos, Direction facing) {
         if (level.isClientSide()) {
-            CausalityFractureRenderer fractureRenderer = new CausalityFractureRenderer();
-            ClientEvents.fractureRenderers.put(originPos, fractureRenderer);
+            CausalityFractureHolder fractureRenderer = new CausalityFractureHolder(originPos, level.dimension());
+            ClientEvents.fractureHolders.put(level.dimension(), fractureRenderer);
 
             LOGGER.info("Putting a new fracture renderer: {}, {}", originPos, fractureRenderer);
-            LOGGER.info("Fracture renderers: {}", ClientEvents.fractureRenderers);
+            LOGGER.info("Fracture renderers: {}", ClientEvents.fractureHolders);
         } else {
-            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, FractureMask.bakeFracture((ServerLevel) level), facing));
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, level.dimension(),
+                    FractureMask.bakeFracture((ServerLevel) level), facing));
         }
     }
 
@@ -82,10 +81,10 @@ public class CausalityFractureAttachment {
         fractureAttachment.causalityFractures.remove(originPos);
 
         if (level.isClientSide()) {
-            CausalityFractureRenderer fractureRenderer = ClientEvents.fractureRenderers.get(originPos);
+            CausalityFractureHolder fractureRenderer = ClientEvents.fractureHolders.get(level.dimension());
 
             if (fractureRenderer != null) {
-                ClientEvents.fractureRenderersToRemove.put(originPos, 0);
+                ClientEvents.fractureHoldersToRemove.put(level.dimension(), 0);
 
                 LOGGER.info("Removing fracture renderer: {}", originPos);
             } else {
@@ -97,9 +96,9 @@ public class CausalityFractureAttachment {
             SkyesightPortalApi.remove(level.getServer(), fracture.fractureId);
     }
 
-    public static boolean hasFractureAt(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+    public static boolean hasFractureAtSided(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
         if (level.isClientSide()) {
-            return ClientEvents.fractureRenderers.get(originPos) != null;
+            return ClientEvents.fractureHolders.get(level.dimension()) != null;
         } else {
             return fractureAttachment.causalityFractures.get(originPos) != null;
         }
