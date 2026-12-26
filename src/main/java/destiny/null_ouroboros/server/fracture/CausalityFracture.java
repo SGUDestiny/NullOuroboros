@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -27,9 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class CausalityFracture {
     public static final int APPEAR_TICKER_START = 0;
@@ -37,6 +36,8 @@ public class CausalityFracture {
     public static final int APPEAR_TICKER_END = 20;
     public static final float APPEAR_SCALE_PEAK = 1.5f;
     public static final float APPEAR_AMPLITUDE_PEAK = 5f;
+
+    public static final int TELEPORT_DELAY = 20;
 
     public static final String FRACTURE_ID = "fracture_id";
     public static final String ORIGIN_POS = "origin_pos";
@@ -48,6 +49,8 @@ public class CausalityFracture {
     public static final String FACING = "facing";
     public static final String DEPENDS_ON_DESTINATION_FRACTURE = "depends_on_destination_fracture";
     public static final String TELEPORTED_ENTITIES = "teleported_entities";
+    public static final String KEY = "key";
+    public static final String VALUE = "value";
 
     public UUID fractureId = UUID.randomUUID();
     public BlockPos originPos;
@@ -58,7 +61,7 @@ public class CausalityFracture {
     public int appearTicker;
     public Direction facing;
     public boolean dependsOnDestinationFracture;
-    public List<UUID> teleportedEntities;
+    public Map<UUID, Integer> teleportedEntities;
 
     //Constructor for outside creation
     public CausalityFracture(BlockPos originPos, ResourceKey<Level> originLevel, BlockPos destinationPos, ResourceKey<Level> destinationLevel,
@@ -71,13 +74,13 @@ public class CausalityFracture {
         this.appearTicker = APPEAR_TICKER_START;
         this.facing = facing;
         this.dependsOnDestinationFracture = dependsOnDestinationFracture;
-        this.teleportedEntities = new ArrayList<>();
+        this.teleportedEntities = new HashMap<>();
     }
 
     //Full constructor for serialization
     public CausalityFracture(UUID fractureId, BlockPos originPos, ResourceKey<Level> originLevel, BlockPos destinationPos,
                              ResourceKey<Level> destinationLevel,FractureMask fractureMask, int appearTicker, Direction facing,
-                             boolean dependsOnDestinationFracture, List<UUID> teleportedEntities) {
+                             boolean dependsOnDestinationFracture, Map<UUID, Integer> teleportedEntities) {
         this.fractureId = fractureId;
         this.originPos = originPos;
         this.originLevel = originLevel;
@@ -127,18 +130,25 @@ public class CausalityFracture {
         }
 
         List<UUID> toRemove = new ArrayList<>();
-        for (UUID uuid : teleportedEntities) {
-            boolean contains = false;
+        for (Map.Entry<UUID, Integer> entry : teleportedEntities.entrySet()) {
+            UUID uuid = entry.getKey();
+            int ticker = entry.getValue();
 
-            for (Player player : level.getEntitiesOfClass(Player.class, teleportBox)) {
-                if (player.getUUID() == uuid) {
-                    contains = true;
-                    break;
+            if (ticker >= TELEPORT_DELAY) {
+                boolean contains = false;
+
+                for (Entity entity : level.getEntitiesOfClass(Entity.class, teleportBox)) {
+                    if (entity.getUUID() == uuid) {
+                        contains = true;
+                        break;
+                    }
                 }
-            }
 
-            if (!contains) {
-                toRemove.add(uuid);
+                if (!contains) {
+                    toRemove.add(uuid);
+                }
+            } else {
+                entry.setValue(ticker + 1);
             }
         }
 
@@ -146,33 +156,32 @@ public class CausalityFracture {
             teleportedEntities.remove(uuid);
         }
 
-        for (Player player : level.getEntitiesOfClass(Player.class, teleportBox)) {
-            if (!teleportedEntities.contains(player.getUUID())) {
-                if (player instanceof ServerPlayer serverPlayer) {
-                    ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, this.destinationLevel);
+        ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, this.destinationLevel);
 
-                    if (destinationLevel == null) return;
+        if (destinationLevel == null) return;
 
-                    CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-                    CausalityFracture destinationFracture = destinationAttachment.causalityFractures.get(this.destinationPos);
+        CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        CausalityFracture destinationFracture = destinationAttachment.causalityFractures.get(this.destinationPos);
 
-                    if (destinationFracture == null) return;
+        if (destinationFracture == null) return;
 
-                    destinationFracture.teleportedEntities.add(serverPlayer.getUUID());
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, teleportBox)) {
+            if (!teleportedEntities.containsKey(entity.getUUID()) && !destinationFracture.teleportedEntities.containsKey(entity.getUUID())) {
+                teleportedEntities.put(entity.getUUID(), 0);
+                destinationFracture.teleportedEntities.put(entity.getUUID(), 0);
 
-                    Vec3 entrancePos = this.originPos.getCenter();
-                    Vec3 playerPos = serverPlayer.position();
+                Vec3 entrancePos = this.originPos.getCenter();
+                Vec3 playerPos = entity.position();
 
-                    Vec3 offset = playerPos.subtract(entrancePos);
-                    Vec3 finalPos = this.destinationPos.getCenter().add(offset);
+                Vec3 offset = playerPos.subtract(entrancePos);
+                Vec3 finalPos = this.destinationPos.getCenter().add(offset);
 
-                    serverPlayer.changeDimension(new DimensionTransition(destinationLevel, finalPos, serverPlayer.getDeltaMovement(),
-                            serverPlayer.getYRot(), serverPlayer.getXRot(), false, DimensionTransition.DO_NOTHING));
+                entity.changeDimension(new DimensionTransition(destinationLevel, finalPos, entity.getDeltaMovement().reverse(),
+                        entity.getYRot() + 180, entity.getXRot(), false, DimensionTransition.DO_NOTHING));
 
-                    level.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_PASS.get(), SoundSource.AMBIENT, 0.5f ,1f);
-                    destinationLevel.playSound(null, destinationPos, SoundRegistry.CAUSALITY_FRACTURE_PASS.get(), SoundSource.AMBIENT,
-                            1f ,1f);
-                }
+                level.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_PASS.get(), SoundSource.AMBIENT, 0.4f ,1f);
+                destinationLevel.playSound(null, destinationPos, SoundRegistry.CAUSALITY_FRACTURE_PASS.get(), SoundSource.AMBIENT,
+                        0.4f ,1f);
             }
         }
     }
@@ -234,9 +243,14 @@ public class CausalityFracture {
         tag.putBoolean(DEPENDS_ON_DESTINATION_FRACTURE, fracture.dependsOnDestinationFracture);
 
         ListTag teleportedEntitiesList = new ListTag();
-        for (UUID uuid : fracture.teleportedEntities) {
-            teleportedEntitiesList.add(StringTag.valueOf(uuid.toString()));
-        }
+        fracture.teleportedEntities.forEach((uuid, integer) -> {
+            CompoundTag entryTag = new CompoundTag();
+
+            entryTag.putUUID(KEY, uuid);
+            entryTag.putInt(VALUE, integer);
+
+            teleportedEntitiesList.add(entryTag);
+        });
         tag.put(TELEPORTED_ENTITIES, teleportedEntitiesList);
 
         return tag;
@@ -253,10 +267,15 @@ public class CausalityFracture {
         Direction facing = Direction.fromYRot(tag.getFloat(FACING));
         boolean dependsOnDestinationFracture = tag.getBoolean(DEPENDS_ON_DESTINATION_FRACTURE);
 
-        List<UUID> teleportedEntities = new ArrayList<>();
-        ListTag teleportedEntitiesTag = tag.getList(TELEPORTED_ENTITIES, ListTag.TAG_STRING);
-        for (Tag tag1 : teleportedEntitiesTag) {
-            teleportedEntities.add(UUID.fromString(tag1.getAsString()));
+        Map<UUID, Integer> teleportedEntities = new HashMap<>();
+        ListTag teleportedEntitiesTag = tag.getList(TELEPORTED_ENTITIES, ListTag.TAG_COMPOUND);
+        for (int i = 0; i < teleportedEntitiesTag.size(); i++) {
+            CompoundTag entryTag = teleportedEntitiesTag.getCompound(i);
+
+            UUID key = entryTag.getUUID(KEY);
+            int ticker = entryTag.getInt(VALUE);
+
+            teleportedEntities.put(key, ticker);
         }
 
         return new CausalityFracture(fractureId, originPos, originLevel, destinationPos, destinationLevel, fractureMask, appearTicker, facing,
