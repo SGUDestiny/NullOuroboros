@@ -11,6 +11,7 @@ import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -39,7 +40,8 @@ public class CausalityFractureHolder {
     public DynamicTexture dynamicTexture;
     public ResourceLocation textureLocation;
 
-    public CausalityFractureAmbienceSound fractureAmbience = null;
+    public CausalityFractureAmbienceSound originAmbience = null;
+    public CausalityFractureAmbienceSound destinationAmbience = null;
 
     public BlockPos originPos;
     public ResourceKey<Level> originLevel;
@@ -132,9 +134,9 @@ public class CausalityFractureHolder {
 
         //For some reason the entire canvas turns white if too small
         if (mask.canvasScale < 0.1f) return;
-        if(mask.textureLocation == null)
-        {
+        if (mask.textureLocation == null) {
             mask.textureLocation = textureLocation;
+
             PacketDistributor.sendToServer(new ServerboundMaskRLPacket(fracture.originPos, textureLocation));
         }
 
@@ -144,18 +146,29 @@ public class CausalityFractureHolder {
     }
 
     public void playFractureAmbience() {
-        if (fractureAmbience == null) {
-            fractureAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos, originLevel,
+        if (originAmbience == null) {
+            originAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos, originLevel,
                     0.25f, 1f, true);
 
-            Minecraft.getInstance().getSoundManager().play(fractureAmbience);
+            Minecraft.getInstance().getSoundManager().play(originAmbience);
+        }
+
+        if (destinationAmbience == null) {
+            destinationAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), destinationPos,
+                    destinationLevel, 0.25f, 1f, true);
+
+            Minecraft.getInstance().getSoundManager().play(destinationAmbience);
         }
     }
 
     public void onStopBeingRendered() {
-        if (fractureAmbience != null) {
-            fractureAmbience.stopSound();
-            fractureAmbience = null;
+        if (originAmbience != null) {
+            originAmbience.stopSound();
+            originAmbience = null;
+        }
+        if (destinationAmbience != null) {
+            destinationAmbience.stopSound();
+            destinationAmbience = null;
         }
     }
 
@@ -169,8 +182,11 @@ public class CausalityFractureHolder {
         if (textureLocation != null) {
             Minecraft.getInstance().getTextureManager().release(textureLocation);
         }
-        if (fractureAmbience != null) {
-            fractureAmbience.stopSound();
+        if (originAmbience != null) {
+            originAmbience.stopSound();
+        }
+        if (destinationAmbience != null) {
+            destinationAmbience.stopSound();
         }
     }
 }

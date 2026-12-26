@@ -12,9 +12,11 @@ import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -88,6 +90,11 @@ public class ClientEvents {
 
         if (clientLevel == null) return;
 
+        LocalPlayer localPlayer = Minecraft.getInstance().player;
+
+        if (localPlayer == null) return;
+
+        Vec3 pos = localPlayer.position();
         CausalityFractureAttachment attachment = clientLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
         //Add new holders for newly made fractures
@@ -112,14 +119,30 @@ public class ClientEvents {
         for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHolders.entrySet()) {
             FractureLocation location = entry.getKey();
 
-            if (!attachment.causalityFractures.containsKey(location.originPos())) {
+            boolean shouldBeRemoved = !attachment.causalityFractures.containsKey(location.originPos());
+
+            for (Map.Entry<BlockPos, CausalityFracture> entry1 : attachment.causalityFractures.entrySet()) {
+                CausalityFracture fracture = entry1.getValue();
+
+                BlockPos destinationPos = fracture.destinationPos;
+                ResourceKey<Level> destinationLevel = fracture.destinationLevel;
+
+                //TODO - This doesn't work because there is no fracture pointing back to the other one, so it stops being rendered
+                if (location.originPos() == destinationPos && location.originLevel() == destinationLevel) {
+                    shouldBeRemoved = false;
+
+                    break;
+                }
+            }
+
+            if (shouldBeRemoved) {
                 fractureHoldersToRemove.add(new FractureToRemove(location, 0));
             }
         }
 
         //Create a new list of which exact holders should be rendered this tick
         fractureHoldersToRender = fractureHolders;
-        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHolders.entrySet()) {
+        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHoldersToRender.entrySet()) {
             CausalityFractureHolder fractureHolder = entry.getValue();
 
             FractureLocation location = entry.getKey();

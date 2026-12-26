@@ -4,6 +4,7 @@ import com.skyeshade.skyesight.api.*;
 import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import destiny.null_ouroboros.server.util.SharedConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -39,7 +40,6 @@ public final class SkyesightPortals
 					.apertures(mask(fracture), mask(fracture))
 					.sides(PortalSidedness.BOTH)
 					.entitySplicing(false)
-					.interaction(PortalInteraction.NONE)
 					.build());
 		}
 		catch(IllegalArgumentException e)
@@ -65,7 +65,7 @@ public final class SkyesightPortals
 
 	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.destinationPos.getCenter(),
+		return PortalEndpoint.of(id, SharedConstants.VERGE_DIMENSION, fracture.destinationPos.getCenter(),
 				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 

@@ -2,10 +2,12 @@ package destiny.null_ouroboros.server.attachment;
 
 import com.skyeshade.skyesight.api.SkyesightPortalApi;
 import destiny.null_ouroboros.client.event.ClientEvents;
+import destiny.null_ouroboros.server.event.CommonEvents;
 import destiny.null_ouroboros.server.fracture.FractureLocation;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import destiny.null_ouroboros.server.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +18,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
@@ -56,9 +59,33 @@ public class CausalityFractureAttachment {
             CausalityFracture fracture = causalityFractureEntry.getValue();
 
             fracture.tick(level);
+
+            if (!level.isClientSide()) {
+                ServerLevel ownLevel = ModUtil.getLevelOfKey(level, fracture.originLevel);
+
+                if (ownLevel == null) return;
+
+                ChunkPos ownChunk = new ChunkPos(fracture.originPos);
+                if (CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(ownLevel, fracture.originPos, ownChunk.x, ownChunk.z, true, true)) {
+                    CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(ownLevel, fracture.originPos, ownChunk.x, ownChunk.z, true, true);
+                }
+
+                ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, fracture.destinationLevel);
+
+                if (destinationLevel == null) return;
+
+                ChunkPos destinationChunk = new ChunkPos(fracture.destinationPos);
+                if (CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(destinationLevel, fracture.destinationPos, destinationChunk.x, destinationChunk.z, true, true)) {
+                    CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(destinationLevel, fracture.destinationPos, destinationChunk.x, destinationChunk.z, true, true);
+
+                    System.out.println("Chunk loaded a rift");
+                }
+            }
         }
 
-        level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        if (!level.isClientSide()) {
+            level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        }
     }
 
     public static void createFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos, Level originLevel, BlockPos destinationPos,

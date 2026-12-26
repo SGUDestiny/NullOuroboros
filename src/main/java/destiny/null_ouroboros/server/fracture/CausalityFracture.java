@@ -1,5 +1,6 @@
 package destiny.null_ouroboros.server.fracture;
 
+import destiny.null_ouroboros.server.event.CommonEvents;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import destiny.null_ouroboros.server.util.MathUtil;
 import destiny.null_ouroboros.server.util.ModUtil;
@@ -69,24 +70,6 @@ public class CausalityFracture {
 
             if(fractureMask.textureLocation != null)
                 SkyesightPortals.sync(level.getServer(), this);
-        } else {
-            ServerLevel ownLevel = ModUtil.getLevelOfKey(level, originLevel);
-
-            if (ownLevel == null) return;
-
-            ChunkPos ownChunk = new ChunkPos(originPos);
-            if (!ownLevel.getForcedChunks().contains(ownChunk.toLong())) {
-                ownLevel.setChunkForced(ownChunk.x, ownChunk.z, true);
-            }
-
-            ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, this.destinationLevel);
-
-            if (destinationLevel == null) return;
-
-            ChunkPos destinationChunk = new ChunkPos(destinationPos);
-            if (!destinationLevel.getForcedChunks().contains(destinationChunk.toLong())) {
-                destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, true);
-            }
         }
     }
 
@@ -125,19 +108,21 @@ public class CausalityFracture {
 	}
 
     public void onRemove(Level level) {
+        System.out.println("Unchunk loaded a rift");
+
         ServerLevel ownLevel = ModUtil.getLevelOfKey(level, originLevel);
 
         if (ownLevel == null) return;
 
         ChunkPos ownChunk = new ChunkPos(originPos);
-        ownLevel.setChunkForced(ownChunk.x, ownChunk.z, false);
+        CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(ownLevel, originPos, ownChunk.x, ownChunk.z, false, true);
 
         ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, this.destinationLevel);
 
         if (destinationLevel == null) return;
 
         ChunkPos destinationChunk = new ChunkPos(destinationPos);
-        destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, false);
+        CommonEvents.CHUNK_LOAD_CONTROLLER.forceChunk(destinationLevel, destinationPos, destinationChunk.x, destinationChunk.z, false, true);
     }
 
     public static CompoundTag serialize(CausalityFracture fracture) {
