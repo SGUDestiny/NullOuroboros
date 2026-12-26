@@ -1,10 +1,11 @@
 package destiny.null_ouroboros.server.attachment;
 
 import com.skyeshade.skyesight.api.SkyesightPortalApi;
-import destiny.null_ouroboros.client.event.CausalityFractureHolder;
 import destiny.null_ouroboros.client.event.ClientEvents;
+import destiny.null_ouroboros.server.fracture.FractureLocation;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
+import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -20,8 +21,6 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class CausalityFractureAttachment {
     public static final StreamCodec<RegistryFriendlyByteBuf, CausalityFractureAttachment> STREAM_CODEC = StreamCodec.of(
@@ -58,18 +57,15 @@ public class CausalityFractureAttachment {
 
             fracture.tick(level);
         }
+
+        level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
     }
 
-    public static void createFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos, Direction facing) {
-        if (level.isClientSide()) {
-            CausalityFractureHolder fractureRenderer = new CausalityFractureHolder(originPos, level.dimension());
-            ClientEvents.fractureHolders.put(level.dimension(), fractureRenderer);
-
-            LOGGER.info("Putting a new fracture renderer: {}, {}", originPos, fractureRenderer);
-            LOGGER.info("Fracture renderers: {}", ClientEvents.fractureHolders);
-        } else {
-            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, level.dimension(),
-                    FractureMask.bakeFracture((ServerLevel) level), facing));
+    public static void createFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos, Level originLevel, BlockPos destinationPos,
+                                      Level destinationLevel, Direction facing) {
+        if (!originLevel.isClientSide()) {
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, originLevel.dimension(), destinationPos,
+                    destinationLevel.dimension(), FractureMask.bakeFracture((ServerLevel) originLevel), facing));
         }
     }
 
@@ -78,30 +74,18 @@ public class CausalityFractureAttachment {
 
         if (fracture == null) return;
 
-        fractureAttachment.causalityFractures.remove(originPos);
+        if (!level.isClientSide()) {
+            fracture.onRemove(level);
 
-        if (level.isClientSide()) {
-            CausalityFractureHolder fractureRenderer = ClientEvents.fractureHolders.get(level.dimension());
-
-            if (fractureRenderer != null) {
-                ClientEvents.fractureHoldersToRemove.put(level.dimension(), 0);
-
-                LOGGER.info("Removing fracture renderer: {}", originPos);
-            } else {
-                LOGGER.info("Fracture renderer {} not present!!!", originPos);
-            }
+            fractureAttachment.causalityFractures.remove(originPos);
         }
 
         if(!level.isClientSide() && level.getServer() != null)
             SkyesightPortalApi.remove(level.getServer(), fracture.fractureId);
     }
 
-    public static boolean hasFractureAtSided(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        if (level.isClientSide()) {
-            return ClientEvents.fractureHolders.get(level.dimension()) != null;
-        } else {
-            return fractureAttachment.causalityFractures.get(originPos) != null;
-        }
+    public static boolean hasFractureAt(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
+        return fractureAttachment.causalityFractures.get(originPos) != null;
     }
 
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {

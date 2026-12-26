@@ -1,23 +1,26 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
+import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import destiny.null_ouroboros.server.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 public class DebugFractureMaker extends HorizontalDirectionalBlock {
     public DebugFractureMaker(Properties properties) {
@@ -42,24 +45,44 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
         BlockPos fracturePos = pos.offset(0, 3, 0);
         CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-        LOGGER.info("---Block use start---");
-        LOGGER.info("Client: {}", level.isClientSide());
+        if (player.isCrouching()) {
+            if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
+                CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
 
-        if (CausalityFractureAttachment.hasFractureAtSided(level, fractureAttachment, fracturePos)) {
-            LOGGER.info("Has fracture, removing");
-            CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
+                player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove.success"), true);
 
-            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove"), true);
+                return InteractionResult.SUCCESS;
+            } else {
+                player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove.fail"), true);
+
+                return InteractionResult.FAIL;
+            }
         } else {
-            LOGGER.info("Doesn't have fracture, making");
-            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos, state.getValue(FACING));
+            if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
+                player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make.fail"), true);
 
-            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
+                return InteractionResult.FAIL;
+            } else {
+                ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, VergeDimensionEffects.VERGE_DIMENSION);
+
+                if (destinationLevel == null) return InteractionResult.FAIL;
+
+                ChunkPos destinationChunk = new ChunkPos(fracturePos);
+
+                destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, true);
+                BlockPos heightmappedPos = destinationLevel.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, fracturePos);
+                destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, false);
+
+                heightmappedPos = heightmappedPos.offset(0, 2, 0);
+
+                CausalityFractureAttachment.createFracture(fractureAttachment, fracturePos, level, heightmappedPos, destinationLevel,
+                        state.getValue(FACING));
+
+                player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make.success"), true);
+
+                return InteractionResult.SUCCESS;
+            }
         }
-
-        LOGGER.info("---Block use end---");
-
-        return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
     @Override

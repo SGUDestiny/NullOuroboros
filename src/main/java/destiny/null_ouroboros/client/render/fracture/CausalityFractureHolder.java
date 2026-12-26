@@ -1,9 +1,9 @@
-package destiny.null_ouroboros.client.event;
+package destiny.null_ouroboros.client.render.fracture;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import destiny.null_ouroboros.client.config.DebugConfig;
-import destiny.null_ouroboros.client.sound.GenericPositionSound;
+import destiny.null_ouroboros.client.sound.CausalityFractureAmbienceSound;
 import destiny.null_ouroboros.server.fracture.*;
 import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
 import destiny.null_ouroboros.server.registry.SoundRegistry;
@@ -39,14 +39,18 @@ public class CausalityFractureHolder {
     public DynamicTexture dynamicTexture;
     public ResourceLocation textureLocation;
 
-    public GenericPositionSound fractureAmbience = null;
+    public CausalityFractureAmbienceSound fractureAmbience = null;
 
     public BlockPos originPos;
     public ResourceKey<Level> originLevel;
+    public BlockPos destinationPos;
+    public ResourceKey<Level> destinationLevel;
 
-    public CausalityFractureHolder(BlockPos originPos, ResourceKey<Level> originLevel) {
+    public CausalityFractureHolder(BlockPos originPos, ResourceKey<Level> originLevel, BlockPos destinationPos, ResourceKey<Level> destinationLevel) {
         this.originPos = originPos;
         this.originLevel = originLevel;
+        this.destinationPos = destinationPos;
+        this.destinationLevel = destinationLevel;
 
         this.nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_SIZE + (CANVAS_PADDING * 2), CANVAS_SIZE + (CANVAS_PADDING * 2),
                 true);
@@ -141,14 +145,21 @@ public class CausalityFractureHolder {
 
     public void playFractureAmbience() {
         if (fractureAmbience == null) {
-            fractureAmbience = new GenericPositionSound(SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos.getCenter(), 0.25f, 1f,
-                    true);
+            fractureAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos, originLevel,
+                    0.25f, 1f, true);
 
-            Minecraft.getInstance().getSoundManager().queueTickingSound(fractureAmbience);
+            Minecraft.getInstance().getSoundManager().play(fractureAmbience);
         }
     }
 
-    public void unregisterRenderer() {
+    public void onStopBeingRendered() {
+        if (fractureAmbience != null) {
+            fractureAmbience.stopSound();
+            fractureAmbience = null;
+        }
+    }
+
+    public void unregisterHolder() {
         if (nativeImage != null) {
             nativeImage.close();
         }

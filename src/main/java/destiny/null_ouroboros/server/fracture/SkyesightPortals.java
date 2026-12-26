@@ -65,7 +65,7 @@ public final class SkyesightPortals
 
 	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.originPos.getCenter().add(0, 5, 0),
+		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.destinationPos.getCenter(),
 				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 

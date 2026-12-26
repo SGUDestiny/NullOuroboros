@@ -4,6 +4,8 @@ import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.fracture.SkyesightPortals;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -12,6 +14,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID)
 public class CommonEvents {
@@ -32,6 +36,16 @@ public class CommonEvents {
 
             level.syncData(AttachmentRegistry.CAUSALITY_FRACTURE);
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        ServerPlayer serverPlayer = (ServerPlayer) event.getEntity();
+        MinecraftServer server = serverPlayer.getServer();
+
+        if (server == null) return;
+
+        SkyesightPortals.syncAll(serverPlayer.getServer());
     }
 
     @SubscribeEvent

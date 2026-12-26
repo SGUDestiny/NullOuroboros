@@ -2,11 +2,14 @@ package destiny.null_ouroboros.server.util;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class ModUtil {
@@ -14,6 +17,7 @@ public class ModUtil {
         return Stream.of(from).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
     }
 
+    @Nullable
     public static ResourceKey<Level> levelKeyFromString(String dimensionString) {
         String[] split = dimensionString.split(":");
 
@@ -23,5 +27,14 @@ public class ModUtil {
         }
 
         return null;
+    }
+
+    @Nullable
+    public static ServerLevel getLevelOfKey(Level level, ResourceKey<Level> targetLevel) {
+        MinecraftServer server = level.getServer();
+
+        if (server == null) return null;
+
+        return server.getLevel(targetLevel);
     }
 }

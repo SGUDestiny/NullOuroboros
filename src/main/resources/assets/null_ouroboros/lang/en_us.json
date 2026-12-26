@@ -62,6 +62,8 @@
   "sound.null_ouroboros.causality_fracture_ambience": "A fracture in causality fizzles idly",
 
   "_debug": "DEBUG",
-  "debug.debug_fracture_maker.make": "Created a fracture three blocks above the maker",
-  "debug.debug_fracture_maker.remove": "Removed a fracture three blocks above the maker"
+  "debug.debug_fracture_maker.make.success": "Created a fracture three blocks above the maker",
+  "debug.debug_fracture_maker.make.fail": "Couldn't create a fracture above, spot is already occupied",
+  "debug.debug_fracture_maker.remove.success": "Removed a fracture three blocks above the maker",
+  "debug.debug_fracture_maker.remove.fail": "No fracture above was detected to remove"
 }
