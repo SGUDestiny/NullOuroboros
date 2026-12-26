@@ -50,16 +50,6 @@ public class CommonEvents {
     }
 
     @SubscribeEvent
-    public static void onPlayerClone(PlayerEvent.Clone event) {
-        ServerPlayer serverPlayer = (ServerPlayer) event.getEntity();
-        MinecraftServer server = serverPlayer.getServer();
-
-        if (server == null) return;
-
-        SkyesightPortals.syncAll(serverPlayer.getServer());
-    }
-
-    @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event)
     {
         SkyesightPortals.syncAll(event.getServer());

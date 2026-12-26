@@ -8,6 +8,7 @@ import destiny.null_ouroboros.server.util.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -63,7 +64,8 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
 
                 return InteractionResult.FAIL;
             } else {
-                ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, SharedConstants.VERGE_DIMENSION);
+                ResourceKey<Level> destinationKey = level.dimension() == SharedConstants.VERGE_DIMENSION ? Level.OVERWORLD : SharedConstants.VERGE_DIMENSION;
+                ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, destinationKey);
 
                 if (destinationLevel == null) return InteractionResult.FAIL;
 

@@ -28,6 +28,9 @@ public class SoundRegistry {
     public static final Supplier<SoundEvent> BLACKMETAL_PLACE = registerSoundEvent("blackmetal_place");
     public static final Supplier<SoundEvent> BLACKMETAL_BREAK = registerSoundEvent("blackmetal_break");
     public static final Supplier<SoundEvent> CAUSALITY_FRACTURE_AMBIENCE = registerSoundEvent("causality_fracture_ambience");
+    public static final Supplier<SoundEvent> CAUSALITY_FRACTURE_PASS = registerSoundEvent("causality_fracture_pass");
+    public static final Supplier<SoundEvent> CAUSALITY_FRACTURE_OPEN = registerSoundEvent("causality_fracture_open");
+    public static final Supplier<SoundEvent> CAUSALITY_FRACTURE_CLOSE = registerSoundEvent("causality_fracture_close");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String sound) {
         return SOUNDS.register(sound, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(NullOuroboros.MODID, sound)));

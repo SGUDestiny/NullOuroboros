@@ -34,26 +34,26 @@ public class CausalityFractureAmbienceSound extends AbstractTickableSoundInstanc
 
     @Override
     public void tick() {
-        if (fractureHolder == null) {
-            stop();
-            return;
-        }
-
         ClientLevel clientLevel = Minecraft.getInstance().level;
 
         if (clientLevel == null || clientLevel.dimension() != level) {
-            stop();
+            stopSound();
+            return;
+        }
+
+        if (fractureHolder == null || clientLevel.dimension() != fractureHolder.originLevel) {
+            stopSound();
             return;
         }
 
         if (!clientLevel.isLoaded(pos)) {
-            stop();
-            return;
+            stopSound();
         }
     }
 
     public void stopSound() {
         this.stop();
+        this.fractureHolder.originAmbience = null;
     }
 
     @Override

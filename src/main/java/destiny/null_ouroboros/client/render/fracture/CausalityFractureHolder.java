@@ -41,18 +41,13 @@ public class CausalityFractureHolder {
     public ResourceLocation textureLocation;
 
     public CausalityFractureAmbienceSound originAmbience = null;
-    public CausalityFractureAmbienceSound destinationAmbience = null;
 
     public BlockPos originPos;
     public ResourceKey<Level> originLevel;
-    public BlockPos destinationPos;
-    public ResourceKey<Level> destinationLevel;
 
-    public CausalityFractureHolder(BlockPos originPos, ResourceKey<Level> originLevel, BlockPos destinationPos, ResourceKey<Level> destinationLevel) {
+    public CausalityFractureHolder(BlockPos originPos, ResourceKey<Level> originLevel) {
         this.originPos = originPos;
         this.originLevel = originLevel;
-        this.destinationPos = destinationPos;
-        this.destinationLevel = destinationLevel;
 
         this.nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_SIZE + (CANVAS_PADDING * 2), CANVAS_SIZE + (CANVAS_PADDING * 2),
                 true);
@@ -150,26 +145,16 @@ public class CausalityFractureHolder {
             originAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), originPos, originLevel,
                     0.25f, 1f, true);
 
-            Minecraft.getInstance().getSoundManager().play(originAmbience);
-        }
-
-        if (destinationAmbience == null) {
-            destinationAmbience = new CausalityFractureAmbienceSound(this, SoundRegistry.CAUSALITY_FRACTURE_AMBIENCE.get(), destinationPos,
-                    destinationLevel, 0.25f, 1f, true);
-
-            Minecraft.getInstance().getSoundManager().play(destinationAmbience);
+            Minecraft.getInstance().getSoundManager().queueTickingSound(originAmbience);
         }
     }
 
     public void onStopBeingRendered() {
         if (originAmbience != null) {
             originAmbience.stopSound();
-            originAmbience = null;
         }
-        if (destinationAmbience != null) {
-            destinationAmbience.stopSound();
-            destinationAmbience = null;
-        }
+
+        originAmbience = null;
     }
 
     public void unregisterHolder() {
@@ -184,9 +169,6 @@ public class CausalityFractureHolder {
         }
         if (originAmbience != null) {
             originAmbience.stopSound();
-        }
-        if (destinationAmbience != null) {
-            destinationAmbience.stopSound();
         }
     }
 }

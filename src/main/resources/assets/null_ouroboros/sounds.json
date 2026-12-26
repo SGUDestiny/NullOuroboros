@@ -122,5 +122,23 @@
     "sounds": [
       "null_ouroboros:causality_fracture_ambience"
     ]
+  },
+  "causality_fracture_close": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_close",
+    "sounds": [
+      "null_ouroboros:causality_fracture_close"
+    ]
+  },
+  "causality_fracture_open": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_open",
+    "sounds": [
+      "null_ouroboros:causality_fracture_open"
+    ]
+  },
+  "causality_fracture_pass": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_pass",
+    "sounds": [
+      "null_ouroboros:causality_fracture_pass"
+    ]
   }
 }

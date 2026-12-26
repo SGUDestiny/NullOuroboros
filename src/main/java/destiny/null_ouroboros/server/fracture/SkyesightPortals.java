@@ -1,17 +1,9 @@
 package destiny.null_ouroboros.server.fracture;
 
 import com.skyeshade.skyesight.api.*;
-import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
-import destiny.null_ouroboros.server.util.SharedConstants;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
-
-import java.util.Locale;
 
 public final class SkyesightPortals
 {
@@ -35,10 +27,11 @@ public final class SkyesightPortals
 		try
 		{
 			SkyesightPortalApi.register(server, PortalDefinition.builder(fracture.fractureId)
-					.endpointA(endpoint(fracture, "alpha"))
-					.endpointB(endpointVerge(fracture, "beta"))
+					.endpointA(endpointOrigin(fracture, "alpha"))
+					.endpointB(endpointDestination(fracture, "beta"))
 					.apertures(mask(fracture), mask(fracture))
 					.sides(PortalSidedness.BOTH)
+					.directionality(PortalDirectionality.A_TO_B)
 					.entitySplicing(false)
 					.build());
 		}
@@ -57,15 +50,15 @@ public final class SkyesightPortals
 				sync(server, fracture);
 	}
 
-	private static PortalEndpoint endpoint(CausalityFracture fracture, String id)
+	private static PortalEndpoint endpointOrigin(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, Level.OVERWORLD, fracture.originPos.getCenter(),
+		return PortalEndpoint.of(id, fracture.originLevel, fracture.originPos.getCenter(),
 				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 
-	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
+	private static PortalEndpoint endpointDestination(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, SharedConstants.VERGE_DIMENSION, fracture.destinationPos.getCenter(),
+		return PortalEndpoint.of(id, fracture.destinationLevel, fracture.destinationPos.getCenter(),
 				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 

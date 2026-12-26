@@ -73,8 +73,7 @@ public class ClientEvents {
                 ResourceKey<Level> originLevel = fracture.originLevel;
 
                 if (level.dimension() != originLevel) continue;
-                if ((level.dimension() == fracture.originLevel && !level.isLoaded(fracture.originPos))
-                        || level.dimension() == fracture.destinationLevel && !level.isLoaded(fracture.destinationPos)) continue;
+                if (!level.isLoaded(fracture.originPos)) continue;
 
                 CausalityFractureHolder fractureRenderer = fractureHoldersToRender.get(new FractureLocation(originPos, originLevel));
                 if (fractureRenderer != null) {
@@ -90,11 +89,6 @@ public class ClientEvents {
 
         if (clientLevel == null) return;
 
-        LocalPlayer localPlayer = Minecraft.getInstance().player;
-
-        if (localPlayer == null) return;
-
-        Vec3 pos = localPlayer.position();
         CausalityFractureAttachment attachment = clientLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
         //Add new holders for newly made fractures
@@ -104,58 +98,19 @@ public class ClientEvents {
             BlockPos originPos = fracture.originPos;
             ResourceKey<Level> originLevel = fracture.originLevel;
 
-            BlockPos destinationPos = fracture.destinationPos;
-            ResourceKey<Level> destinationLevel = fracture.destinationLevel;
-
             FractureLocation location = new FractureLocation(originPos, originLevel);
 
             if (!fractureHolders.containsKey(location)) {
-                fractureHolders.put(new FractureLocation(originPos, originLevel), new CausalityFractureHolder(originPos, originLevel, destinationPos,
-                        destinationLevel));
-            }
-        }
-
-        //Sniff for holders to be removed after the fracture is gone
-        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHolders.entrySet()) {
-            FractureLocation location = entry.getKey();
-
-            boolean shouldBeRemoved = !attachment.causalityFractures.containsKey(location.originPos());
-
-            for (Map.Entry<BlockPos, CausalityFracture> entry1 : attachment.causalityFractures.entrySet()) {
-                CausalityFracture fracture = entry1.getValue();
-
-                BlockPos destinationPos = fracture.destinationPos;
-                ResourceKey<Level> destinationLevel = fracture.destinationLevel;
-
-                //TODO - This doesn't work because there is no fracture pointing back to the other one, so it stops being rendered
-                if (location.originPos() == destinationPos && location.originLevel() == destinationLevel) {
-                    shouldBeRemoved = false;
-
-                    break;
-                }
+                fractureHolders.put(new FractureLocation(originPos, originLevel), new CausalityFractureHolder(originPos, originLevel));
             }
 
-            if (shouldBeRemoved) {
-                fractureHoldersToRemove.add(new FractureToRemove(location, 0));
-            }
-        }
+            BlockPos destinationPos = fracture.destinationPos;
+            ResourceKey<Level> destinationLevel = fracture.destinationLevel;
 
-        //Create a new list of which exact holders should be rendered this tick
-        fractureHoldersToRender = fractureHolders;
-        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHoldersToRender.entrySet()) {
-            CausalityFractureHolder fractureHolder = entry.getValue();
+            FractureLocation destinationLocation = new FractureLocation(originPos, originLevel);
 
-            FractureLocation location = entry.getKey();
-            BlockPos originPos = location.originPos();
-            ResourceKey<Level> originLevel = location.originLevel();
-
-            BlockPos destinationPos = fractureHolder.originPos;
-            ResourceKey<Level> destinationLevel = fractureHolder.destinationLevel;
-
-            if ((clientLevel.dimension() == originLevel && !clientLevel.isLoaded(originPos))
-                    || (clientLevel.dimension() == destinationLevel && !clientLevel.isLoaded(destinationPos))) {
-                fractureHolder.onStopBeingRendered();
-                fractureHoldersToRender.remove(location);
+            if (!fractureHolders.containsKey(destinationLocation)) {
+                fractureHolders.put(new FractureLocation(destinationPos, destinationLevel), new CausalityFractureHolder(destinationPos, destinationLevel));
             }
         }
 
@@ -185,6 +140,26 @@ public class ClientEvents {
         //Super cringe I know
         for (FractureToRemove holderToRemove : toRemove) {
             fractureHoldersToRemove.remove(holderToRemove);
+        }
+
+        List<FractureLocation> toRemove1 = new ArrayList<>();
+
+        //Create a new list of which exact holders should be rendered this tick
+        fractureHoldersToRender = fractureHolders;
+        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHoldersToRender.entrySet()) {
+            CausalityFractureHolder fractureHolder = entry.getValue();
+
+            FractureLocation location = entry.getKey();
+
+            if (clientLevel.dimension() != location.originLevel() || !clientLevel.isLoaded(location.originPos())) {
+                fractureHolder.onStopBeingRendered();
+
+                toRemove1.add(location);
+            }
+        }
+
+        for (FractureLocation location : toRemove1) {
+            fractureHoldersToRender.remove(location);
         }
     }
 
