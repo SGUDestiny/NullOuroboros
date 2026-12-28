@@ -140,5 +140,23 @@
     "sounds": [
       "null_ouroboros:causality_fracture_pass"
     ]
+  },
+  "causality_fracture_interference": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_interference",
+    "sounds": [
+      "null_ouroboros:causality_fracture_interference"
+    ]
+  },
+  "causality_fracture_collapse": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_collapse",
+    "sounds": [
+      "null_ouroboros:causality_fracture_collapse"
+    ]
+  },
+  "causality_fracture_stabilize": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_stabilize",
+    "sounds": [
+      "null_ouroboros:causality_fracture_stabilize"
+    ]
   }
 }

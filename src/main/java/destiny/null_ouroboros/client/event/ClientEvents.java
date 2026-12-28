@@ -77,6 +77,7 @@ public class ClientEvents {
 
                 CausalityFractureHolder fractureRenderer = fractureHoldersToRender.get(new FractureLocation(originPos, originLevel));
                 if (fractureRenderer != null) {
+                    LOGGER.info("Trying to render {}", fractureRenderer);
                     fractureRenderer.renderFracture(pose, camera, fracture);
                 }
             }
@@ -126,12 +127,17 @@ public class ClientEvents {
                 continue;
             }
 
+            LOGGER.info("Looking up fracture to remove {}", fractureToRemove);
+
             CausalityFractureHolder fractureHolder = fractureHolders.get(location);
 
             if (fractureHolder != null) {
+                LOGGER.info("Removed holder {}", fractureHolder);
                 fractureHolder.unregisterHolder();
 
                 fractureHolders.remove(location);
+
+                LOGGER.info("Remaining holders {}", fractureHolders);
             }
 
             toRemove.add(fractureToRemove);

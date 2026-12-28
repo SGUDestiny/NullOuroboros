@@ -5,12 +5,12 @@ import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.server.MinecraftServer;
 
-public final class SkyesightPortals
+public final class SkyeSightPortals
 {
 	static final String MASK_PREFIX = "skyesight_mask";
 	static final float PORTAL_SIZE = (FractureMask.CANVAS_HALF_SIZE_PADDED * 2f) / 16f;
 
-	private SkyesightPortals()
+	private SkyeSightPortals()
 	{
 	}
 

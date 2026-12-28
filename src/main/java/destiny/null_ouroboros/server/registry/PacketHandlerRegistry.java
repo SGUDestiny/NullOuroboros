@@ -1,7 +1,8 @@
 package destiny.null_ouroboros.server.registry;
 
+import destiny.null_ouroboros.client.network.ClientBoundRemoveFractureHandlerPacket;
 import destiny.null_ouroboros.client.network.ClientBoundTeleportMomentumPacket;
-import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
+import destiny.null_ouroboros.server.network.ServerBoundFractureMaskSyncPacket;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -13,9 +14,9 @@ public class PacketHandlerRegistry {
 
 		//Server
 		registrar.playToServer(
-				ServerboundMaskRLPacket.TYPE,
-				ServerboundMaskRLPacket.STREAM_CODEC,
-				ServerboundMaskRLPacket::handle
+				ServerBoundFractureMaskSyncPacket.TYPE,
+				ServerBoundFractureMaskSyncPacket.STREAM_CODEC,
+				ServerBoundFractureMaskSyncPacket::handle
 		);
 
 		//Client
@@ -23,6 +24,11 @@ public class PacketHandlerRegistry {
 				ClientBoundTeleportMomentumPacket.TYPE,
 				ClientBoundTeleportMomentumPacket.STREAM_CODEC,
 				ClientBoundTeleportMomentumPacket::handle
+		);
+		registrar.playToClient(
+				ClientBoundRemoveFractureHandlerPacket.TYPE,
+				ClientBoundRemoveFractureHandlerPacket.STREAM_CODEC,
+				ClientBoundRemoveFractureHandlerPacket::handle
 		);
 	}
 }

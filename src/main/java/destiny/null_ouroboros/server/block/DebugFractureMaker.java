@@ -44,11 +44,10 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockPos fracturePos = pos.offset(0, 3, 0);
-        CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
         if (player.isCrouching()) {
-            if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
-                CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
+            if (CausalityFractureAttachment.hasFractureAt(level, fracturePos)) {
+                CausalityFractureAttachment.removeFracture(level, fracturePos);
 
                 player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove.success"), true);
 
@@ -59,26 +58,14 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
                 return InteractionResult.FAIL;
             }
         } else {
-            if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
+            if (CausalityFractureAttachment.hasFractureAt(level, fracturePos)) {
                 player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make.fail"), true);
 
                 return InteractionResult.FAIL;
             } else {
                 ResourceKey<Level> destinationKey = level.dimension() == SharedConstants.VERGE_DIMENSION ? Level.OVERWORLD : SharedConstants.VERGE_DIMENSION;
-                ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, destinationKey);
 
-                if (destinationLevel == null) return InteractionResult.FAIL;
-
-                ChunkPos destinationChunk = new ChunkPos(fracturePos);
-
-                destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, true);
-                BlockPos heightmappedPos = destinationLevel.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, fracturePos);
-                destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, false);
-
-                heightmappedPos = heightmappedPos.offset(0, 2, 0);
-
-                CausalityFractureAttachment.createFracture(fractureAttachment, fracturePos, level, heightmappedPos, destinationLevel,
-                        state.getValue(FACING));
+                CausalityFractureAttachment.createFracture(fracturePos, level, destinationKey, state.getValue(FACING));
 
                 player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make.success"), true);
 

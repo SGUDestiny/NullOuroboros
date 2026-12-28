@@ -2,11 +2,9 @@ package destiny.null_ouroboros.server.event;
 
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
-import destiny.null_ouroboros.server.fracture.SkyesightPortals;
+import destiny.null_ouroboros.server.fracture.SkyeSightPortals;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -17,8 +15,6 @@ import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID)
 public class CommonEvents {
@@ -52,6 +48,6 @@ public class CommonEvents {
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event)
     {
-        SkyesightPortals.syncAll(event.getServer());
+        SkyeSightPortals.syncAll(event.getServer());
     }
 }

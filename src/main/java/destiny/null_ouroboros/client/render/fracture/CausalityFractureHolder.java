@@ -5,18 +5,17 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import destiny.null_ouroboros.client.config.DebugConfig;
 import destiny.null_ouroboros.client.sound.CausalityFractureAmbienceSound;
 import destiny.null_ouroboros.server.fracture.*;
-import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
+import destiny.null_ouroboros.server.network.ServerBoundFractureMaskSyncPacket;
 import destiny.null_ouroboros.server.registry.SoundRegistry;
+import destiny.null_ouroboros.server.util.ColorConventions;
 import destiny.null_ouroboros.server.util.CoolerVec2;
 import destiny.null_ouroboros.server.util.MathUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -31,10 +30,10 @@ import static destiny.null_ouroboros.server.fracture.FractureMask.CANVAS_HALF_SI
 public class CausalityFractureHolder {
     public static final String CAUSALITY_FRACTURE_MASK_ID = "causality_fracture_mask";
 
-    public static final int WHITE_COLOR = FastColor.ARGB32.color(255, 255, 255, 255);
-    public static final int RED_COLOR = FastColor.ARGB32.color(255, 0, 0, 255);
-    public static final int GREEN_COLOR = FastColor.ARGB32.color(255, 0, 255, 0);
-    public static final int TRANSPARENT_COLOR = FastColor.ARGB32.color(0, 0, 0, 0);
+    public static final int WHITE_COLOR_RGBA = ColorConventions.packRGBA(1, 1, 1, 1);
+    public static final int RED_COLOR_RGBA = ColorConventions.packRGBA(1, 0, 0, 1);
+    public static final int GREEN_COLOR_RGBA = ColorConventions.packRGBA(0, 1, 0, 1);
+    public static final int TRANSPARENT_COLOR_RGBA = ColorConventions.packRGBA(0, 0, 0, 0);
 
     public NativeImage nativeImage;
     public DynamicTexture dynamicTexture;
@@ -56,7 +55,7 @@ public class CausalityFractureHolder {
     }
 
     public void updateProceduralMask(FractureMask mask) {
-        nativeImage.fillRect(0, 0, CANVAS_HALF_SIZE_PADDED * 2, CANVAS_HALF_SIZE_PADDED * 2, TRANSPARENT_COLOR);
+        nativeImage.fillRect(0, 0, CANVAS_HALF_SIZE_PADDED * 2, CANVAS_HALF_SIZE_PADDED * 2, TRANSPARENT_COLOR_RGBA);
 
         FractureSkeleton fractureSkeleton = mask.fractureSkeleton;
         List<VertexTriangle> volumeTriangles = mask.volumeTriangles;
@@ -77,24 +76,24 @@ public class CausalityFractureHolder {
 
                     //Offset the current pixel by half a grid in both directions and check all four corners
                     if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, 0.5f), vertex1, vertex2, vertex3)) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR_RGBA);
                     }
                     if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, 0.5f), vertex1, vertex2, vertex3)) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR_RGBA);
                     }
                     if (MathUtil.isInTriangle2d(currentPixel.add(0.5f, -0.5f), vertex1, vertex2, vertex3)) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR_RGBA);
                     }
                     if (MathUtil.isInTriangle2d(currentPixel.add(-0.5f, -0.5f), vertex1, vertex2, vertex3)) {
-                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR);
+                        nativeImage.setPixelRGBA(x + CANVAS_HALF_SIZE_PADDED, CANVAS_HALF_SIZE_PADDED - y - 1, WHITE_COLOR_RGBA);
                     }
                 }
             }
 
             if (DebugConfig.renderDebugFracturePoints.get()) {
-                nativeImage.setPixelRGBA((int) (vertex1.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex1.y - 1), GREEN_COLOR);
-                nativeImage.setPixelRGBA((int) (vertex2.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex2.y - 1), GREEN_COLOR);
-                nativeImage.setPixelRGBA((int) (vertex3.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex3.y - 1), GREEN_COLOR);
+                nativeImage.setPixelRGBA((int) (vertex1.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex1.y - 1), GREEN_COLOR_RGBA);
+                nativeImage.setPixelRGBA((int) (vertex2.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex2.y - 1), GREEN_COLOR_RGBA);
+                nativeImage.setPixelRGBA((int) (vertex3.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - vertex3.y - 1), GREEN_COLOR_RGBA);
             }
         }
 
@@ -103,20 +102,20 @@ public class CausalityFractureHolder {
             List<FractureVertex> leftVertices = fractureSkeleton.leftVertices;
             List<FractureVertex> rightVertices = fractureSkeleton.rightVertices;
 
-            nativeImage.setPixelRGBA((int) (originVertex.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - originVertex.y - 1), RED_COLOR);
+            nativeImage.setPixelRGBA((int) (originVertex.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - originVertex.y - 1), RED_COLOR_RGBA);
 
             for (FractureVertex vertex : leftVertices) {
                 CoolerVec2 truePos = vertex.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
                 truePos = truePos.scale(canvasScale);
 
-                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR);
+                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR_RGBA);
             }
 
             for (FractureVertex vertex : rightVertices) {
                 CoolerVec2 truePos = vertex.getTrueClampedPos(CANVAS_HALF_SIZE_PADDED);
                 truePos = truePos.scale(canvasScale);
 
-                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR);
+                nativeImage.setPixelRGBA((int) (truePos.x + CANVAS_HALF_SIZE_PADDED), (int) (CANVAS_HALF_SIZE_PADDED - truePos.y - 1), RED_COLOR_RGBA);
             }
         }
 
@@ -132,7 +131,7 @@ public class CausalityFractureHolder {
         if (mask.textureLocation == null) {
             mask.textureLocation = textureLocation;
 
-            PacketDistributor.sendToServer(new ServerboundMaskRLPacket(fracture.originPos, textureLocation));
+            PacketDistributor.sendToServer(new ServerBoundFractureMaskSyncPacket(fracture.originPos, textureLocation));
         }
 
         updateProceduralMask(mask);

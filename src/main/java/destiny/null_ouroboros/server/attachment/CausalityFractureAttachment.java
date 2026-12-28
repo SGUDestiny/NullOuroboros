@@ -1,10 +1,8 @@
 package destiny.null_ouroboros.server.attachment;
 
 import com.skyeshade.skyesight.api.SkyesightPortalApi;
-import destiny.null_ouroboros.client.event.ClientEvents;
-import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
+import destiny.null_ouroboros.client.network.ClientBoundRemoveFractureHandlerPacket;
 import destiny.null_ouroboros.server.event.CommonEvents;
-import destiny.null_ouroboros.server.fracture.FractureLocation;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.fracture.FractureMask;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
@@ -19,13 +17,17 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CausalityFractureAttachment {
@@ -74,28 +76,84 @@ public class CausalityFractureAttachment {
         }
     }
 
-    public static void createFracture(CausalityFractureAttachment fractureAttachment, BlockPos originPos, Level originLevel, BlockPos destinationPos,
-                                      Level destinationLevel, Direction facing) {
+    public static void createFracture(BlockPos originPos, Level originLevel, ResourceKey<Level> destinationLevelKey, Direction facing) {
         if (!originLevel.isClientSide()) {
-            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(originPos, originLevel.dimension(), destinationPos,
-                    destinationLevel.dimension(), FractureMask.bakeFracture((ServerLevel) originLevel), facing, false));
+            ServerLevel destinationLevel = ModUtil.getLevelOfKey(originLevel, destinationLevelKey);
+
+            if (destinationLevel == null) return;
+
+            ChunkPos destinationChunk = new ChunkPos(originPos);
+
+            destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, true);
+            BlockPos destinationPos = destinationLevel.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, originPos);
+            destinationLevel.setChunkForced(destinationChunk.x, destinationChunk.z, false);
+
+            destinationPos = destinationPos.offset(0, 2, 0);
+
+            CausalityFractureAttachment fractureAttachment = originLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(UUID.randomUUID(), originPos, originLevel.dimension(),
+                    destinationPos, destinationLevel.dimension(), FractureMask.bakeFracture((ServerLevel) originLevel), false, facing,
+                    false));
 
             CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-            destinationAttachment.causalityFractures.put(destinationPos, new CausalityFracture(destinationPos, destinationLevel.dimension(), originPos,
-                    originLevel.dimension(), fractureAttachment.causalityFractures.get(originPos).fractureMask, facing, true));
+            destinationAttachment.causalityFractures.put(destinationPos, new CausalityFracture(UUID.randomUUID(), destinationPos,
+                    destinationLevel.dimension(), originPos, originLevel.dimension(), fractureAttachment.causalityFractures.get(originPos).fractureMask,
+                    false, facing, true));
 
             originLevel.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_OPEN.get(), SoundSource.AMBIENT, 0.8f, 1f);
             destinationLevel.playSound(null, destinationPos, SoundRegistry.CAUSALITY_FRACTURE_OPEN.get(), SoundSource.AMBIENT, 0.8f, 1f);
         }
     }
 
-    public static void removeFracture(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
+    public static void createFractureImmediately(BlockPos originPos, Level originLevel, BlockPos destinationPos,
+                                      Level destinationLevel, Direction facing) {
+        if (!originLevel.isClientSide()) {
+            CausalityFractureAttachment fractureAttachment = originLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(UUID.randomUUID(), originPos, originLevel.dimension(),
+                    destinationPos, destinationLevel.dimension(), FractureMask.bakeFracture((ServerLevel) originLevel), true, facing,
+                    false));
 
-        if (fracture == null) return;
+            CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
+            destinationAttachment.causalityFractures.put(destinationPos, new CausalityFracture(UUID.randomUUID(), destinationPos,
+                    destinationLevel.dimension(), originPos, originLevel.dimension(), fractureAttachment.causalityFractures.get(originPos).fractureMask,
+                    true, facing, true));
+        }
+    }
+
+    public static void removeFracture(Level level, BlockPos originPos) {
         if (!level.isClientSide()) {
+            CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
+
+            if (fracture == null) return;
+
+            fracture.disappearTicker = CausalityFracture.DISAPPEAR_TICKER_START;
+
+            ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, fracture.destinationLevel);
+            if (destinationLevel == null) return;
+
+            CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            CausalityFracture destinationFracture = destinationAttachment.causalityFractures.get(fracture.destinationPos);
+
+            if (destinationFracture == null) return;
+
+            destinationFracture.disappearTicker = CausalityFracture.DISAPPEAR_TICKER_START;
+
+            level.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_CLOSE.get(), SoundSource.AMBIENT, 0.8f, 1f);
+            destinationLevel.playSound(null, fracture.destinationPos, SoundRegistry.CAUSALITY_FRACTURE_CLOSE.get(), SoundSource.AMBIENT,
+                    0.8f, 1f);
+        }
+    }
+
+    public static void removeFractureImmediately(Level level, BlockPos originPos) {
+        if (!level.isClientSide()) {
+            CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            CausalityFracture fracture = fractureAttachment.causalityFractures.get(originPos);
+
+            if (fracture == null) return;
+
             fracture.onRemove(level);
             fractureAttachment.causalityFractures.remove(originPos);
 
@@ -111,21 +169,21 @@ public class CausalityFractureAttachment {
             destinationAttachment.causalityFractures.remove(fracture.destinationPos);
 
             if (level.getServer() != null) {
+                System.out.println("Removing portals");
+
                 SkyesightPortalApi.remove(level.getServer(), fracture.fractureId);
                 SkyesightPortalApi.remove(destinationLevel.getServer(), destinationFracture.fractureId);
             }
 
-            level.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_CLOSE.get(), SoundSource.AMBIENT, 0.8f, 1f);
-            destinationLevel.playSound(null, fracture.destinationPos, SoundRegistry.CAUSALITY_FRACTURE_CLOSE.get(), SoundSource.AMBIENT,
-                    0.8f, 1f);
+            PacketDistributor.sendToAllPlayers(new ClientBoundRemoveFractureHandlerPacket(fracture.originPos, fracture.originLevel,
+                    fracture.destinationPos, fracture.destinationLevel));
         }
-
-        ClientEvents.fractureHoldersToRemove.add(new FractureToRemove(new FractureLocation(fracture.originPos, fracture.originLevel), 0));
-        ClientEvents.fractureHoldersToRemove.add(new FractureToRemove(new FractureLocation(fracture.destinationPos, fracture.destinationLevel), 0));
     }
 
-    public static boolean hasFractureAt(Level level, CausalityFractureAttachment fractureAttachment, BlockPos originPos) {
-        return fractureAttachment.causalityFractures.get(originPos) != null;
+    public static boolean hasFractureAt(Level level, BlockPos originPos) {
+        CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+
+        return attachment.causalityFractures.get(originPos) != null;
     }
 
     public static CompoundTag serializeNBT(CausalityFractureAttachment attachment, HolderLookup.Provider provider) {
