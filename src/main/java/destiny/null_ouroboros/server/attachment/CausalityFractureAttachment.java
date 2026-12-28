@@ -169,8 +169,6 @@ public class CausalityFractureAttachment {
             destinationAttachment.causalityFractures.remove(fracture.destinationPos);
 
             if (level.getServer() != null) {
-                System.out.println("Removing portals");
-
                 SkyesightPortalApi.remove(level.getServer(), fracture.fractureId);
                 SkyesightPortalApi.remove(destinationLevel.getServer(), destinationFracture.fractureId);
             }

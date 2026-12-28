@@ -19,7 +19,7 @@ public final class SkyeSightPortals
 	{
 		if(server == null || fracture == null)
 			return;
-		if(fracture.shouldRemove())
+		if(fracture.shouldRemovePortal())
 		{
 			SkyesightPortalApi.remove(server, fracture.fractureId);
 			return;

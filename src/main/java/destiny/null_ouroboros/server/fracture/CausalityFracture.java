@@ -97,11 +97,11 @@ public class CausalityFracture {
 
     public void tick(Level level) {
         if (!level.isClientSide()) {
+            tickAppearAnimation();
+            tickDisappearAnimation(level);
             tickTeleportation(level);
 
             if (!dependsOnDestinationFracture) {
-                tickAppearAnimation();
-                tickDisappearAnimation(level);
                 fractureMask.tick();
             } else {
                 ServerLevel destinationLevel = ModUtil.getLevelOfKey(level, this.destinationLevel);
@@ -243,16 +243,12 @@ public class CausalityFracture {
         }
 
         if (disappearTicker > DISAPPEAR_TICKER_END) {
-            disappearTicker = DISAPPEAR_TICKER_START - 1;
-
             CausalityFractureAttachment.removeFractureImmediately(level, originPos);
         }
     }
 
-	public boolean shouldRemove()
-	{
-		//TODO some condition to remove the skyesight portal idk
-		return false;
+	public boolean shouldRemovePortal() {
+		return disappearTicker > DISAPPEAR_TICKER_END;
 	}
 
     public void onRemove(Level level) {
