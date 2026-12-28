@@ -1,6 +1,7 @@
 package destiny.null_ouroboros.client.network;
 
 import destiny.null_ouroboros.client.event.ClientEvents;
+import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
 import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
 import destiny.null_ouroboros.server.fracture.FractureLocation;
 import net.minecraft.client.Minecraft;
@@ -22,10 +23,19 @@ public class ClientPacketHandler {
 
     public static void handleRemoveFractureHandler(BlockPos originPos, ResourceKey<Level> originLevel, BlockPos destinationPos,
                                                    ResourceKey<Level> destinationLevel) {
-        FractureToRemove fractureToRemove = new FractureToRemove(new FractureLocation(originPos, originLevel), 0);
-        FractureToRemove fractureToRemove1 = new FractureToRemove(new FractureLocation(destinationPos, destinationLevel), 0);
+        FractureLocation fractureLocation = new FractureLocation(originPos, originLevel);
+        FractureLocation fractureLocation1 = new FractureLocation(destinationPos, destinationLevel);
 
-        ClientEvents.fractureHoldersToRemove.add(fractureToRemove);
-        ClientEvents.fractureHoldersToRemove.add(fractureToRemove1);
+        CausalityFractureHolder holder = ClientEvents.fractureHolders.get(fractureLocation);
+        if (holder == null) return;
+
+        holder.unregisterHolder();
+        ClientEvents.fractureHolders.remove(fractureLocation);
+
+        CausalityFractureHolder holder1 = ClientEvents.fractureHolders.get(fractureLocation1);
+        if (holder1 == null) return;
+
+        holder1.unregisterHolder();
+        ClientEvents.fractureHolders.remove(fractureLocation1);
     }
 }

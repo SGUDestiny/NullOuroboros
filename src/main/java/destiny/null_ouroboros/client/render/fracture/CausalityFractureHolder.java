@@ -127,7 +127,7 @@ public class CausalityFractureHolder {
         FractureMask mask = fracture.fractureMask;
 
         //For some reason the entire canvas turns white if too small
-        if (mask.canvasScale < 0.1f) return;
+        //if (mask.canvasScale < 0.1f) return;
         if (mask.textureLocation == null) {
             mask.textureLocation = textureLocation;
 
