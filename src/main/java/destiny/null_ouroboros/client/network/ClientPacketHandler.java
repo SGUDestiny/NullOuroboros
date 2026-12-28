@@ -11,8 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
-
 public class ClientPacketHandler {
     public static void handleTeleportMomentumPacket(Vector3f speed) {
         Player player = Minecraft.getInstance().player;
@@ -29,7 +27,5 @@ public class ClientPacketHandler {
 
         ClientEvents.fractureHoldersToRemove.add(fractureToRemove);
         ClientEvents.fractureHoldersToRemove.add(fractureToRemove1);
-
-        LOGGER.info("Added fracture to remove {} and {}", fractureToRemove, fractureToRemove1);
     }
 }
