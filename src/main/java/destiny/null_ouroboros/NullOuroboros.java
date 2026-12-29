@@ -39,6 +39,7 @@ public class NullOuroboros {
         AdvancementTriggerRegistry.TRIGGERS.register(modEventBus);
         BlockEntityRegistry.BLOCK_ENTITIES.register(modEventBus);
         AttachmentRegistry.ATTACHMENT_TYPES.register(modEventBus);
+        FeatureRegistry.FEATURES.register(modEventBus);
 
         modEventBus.addListener(PacketHandlerRegistry::registerPackets);
 

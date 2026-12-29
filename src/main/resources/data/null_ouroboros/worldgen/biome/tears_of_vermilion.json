@@ -21,7 +21,9 @@
     [],
     [],
     [],
-    []
+    [
+      "null_ouroboros:ash_pile"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
