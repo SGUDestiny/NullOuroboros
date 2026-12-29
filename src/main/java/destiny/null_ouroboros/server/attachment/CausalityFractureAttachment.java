@@ -106,6 +106,28 @@ public class CausalityFractureAttachment {
         }
     }
 
+    public static void createFractureBoth(BlockPos originPos, Level originLevel, ResourceKey<Level> destinationLevelKey, BlockPos destinationPos, Direction facing) {
+        if (!originLevel.isClientSide()) {
+            ServerLevel destinationLevel = ModUtil.getLevelOfKey(originLevel, destinationLevelKey);
+
+            if (destinationLevel == null) return;
+
+            CausalityFractureAttachment fractureAttachment = originLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+            fractureAttachment.causalityFractures.put(originPos, new CausalityFracture(UUID.randomUUID(), originPos, originLevel.dimension(),
+                    destinationPos, destinationLevel.dimension(), FractureMask.bakeFracture((ServerLevel) originLevel), false, facing,
+                    false));
+
+            CausalityFractureAttachment destinationAttachment = destinationLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+
+            destinationAttachment.causalityFractures.put(destinationPos, new CausalityFracture(UUID.randomUUID(), destinationPos,
+                    destinationLevel.dimension(), originPos, originLevel.dimension(), fractureAttachment.causalityFractures.get(originPos).fractureMask,
+                    false, facing, true));
+
+            originLevel.playSound(null, originPos, SoundRegistry.CAUSALITY_FRACTURE_OPEN.get(), SoundSource.AMBIENT, 0.8f, 1f);
+            destinationLevel.playSound(null, destinationPos, SoundRegistry.CAUSALITY_FRACTURE_OPEN.get(), SoundSource.AMBIENT, 0.8f, 1f);
+        }
+    }
+
     public static void createFractureImmediately(BlockPos originPos, Level originLevel, BlockPos destinationPos,
                                       Level destinationLevel, Direction facing) {
         if (!originLevel.isClientSide()) {

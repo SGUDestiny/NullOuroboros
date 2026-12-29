@@ -3,8 +3,10 @@ package destiny.null_ouroboros.client.network;
 import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
 import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
+import destiny.null_ouroboros.client.render.screen.DebugFractureMakerScreen;
 import destiny.null_ouroboros.server.fracture.FractureLocation;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +15,17 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class ClientPacketHandler {
+    public static void handleFractureMakerHeightmapping(BlockPos heightmappedPosition) {
+        LocalPlayer player = Minecraft.getInstance().player;
+
+        if (player == null) return;
+
+        if (!(Minecraft.getInstance().screen instanceof DebugFractureMakerScreen debugFractureMakerScreen)) return;
+
+        debugFractureMakerScreen.setHeightmappedPosition(heightmappedPosition);
+    }
+
+
     public static void handleTeleportMomentumPacket(Vector3f speed) {
         Player player = Minecraft.getInstance().player;
 
