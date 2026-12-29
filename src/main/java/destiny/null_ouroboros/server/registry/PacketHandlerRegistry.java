@@ -1,6 +1,7 @@
 package destiny.null_ouroboros.server.registry;
 
 import destiny.null_ouroboros.client.network.ClientBoundFractureMakerHeightmappingPacket;
+import destiny.null_ouroboros.client.network.ClientBoundFractureMakerOpenScreenPacket;
 import destiny.null_ouroboros.client.network.ClientBoundRemoveFractureHandlerPacket;
 import destiny.null_ouroboros.client.network.ClientBoundTeleportMomentumPacket;
 import destiny.null_ouroboros.server.network.*;
@@ -55,6 +56,11 @@ public class PacketHandlerRegistry {
 				ClientBoundFractureMakerHeightmappingPacket.TYPE,
 				ClientBoundFractureMakerHeightmappingPacket.STREAM_CODEC,
 				ClientBoundFractureMakerHeightmappingPacket::handle
+		);
+		registrar.playToClient(
+				ClientBoundFractureMakerOpenScreenPacket.TYPE,
+				ClientBoundFractureMakerOpenScreenPacket.STREAM_CODEC,
+				ClientBoundFractureMakerOpenScreenPacket::handle
 		);
 	}
 }

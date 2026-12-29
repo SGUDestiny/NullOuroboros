@@ -4,8 +4,10 @@ import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
 import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
 import destiny.null_ouroboros.client.render.screen.DebugFractureMakerScreen;
+import destiny.null_ouroboros.server.block.block_entity.DebugFractureMakerBlockEntity;
 import destiny.null_ouroboros.server.fracture.FractureLocation;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -15,6 +17,18 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class ClientPacketHandler {
+    public static void handleFractureMakerOpenScreen(BlockPos makerPos) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) return;
+
+        if (!(level.getBlockEntity(makerPos) instanceof DebugFractureMakerBlockEntity fractureMaker)) return;
+
+        Minecraft.getInstance().setScreen(new DebugFractureMakerScreen(fractureMaker));
+    }
+
     public static void handleFractureMakerHeightmapping(BlockPos heightmappedPosition) {
         LocalPlayer player = Minecraft.getInstance().player;
 
@@ -24,7 +38,6 @@ public class ClientPacketHandler {
 
         debugFractureMakerScreen.setHeightmappedPosition(heightmappedPosition);
     }
-
 
     public static void handleTeleportMomentumPacket(Vector3f speed) {
         Player player = Minecraft.getInstance().player;

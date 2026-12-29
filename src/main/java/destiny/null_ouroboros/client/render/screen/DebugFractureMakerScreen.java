@@ -25,10 +25,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
+@OnlyIn(Dist.CLIENT)
 public class DebugFractureMakerScreen extends Screen {
     private final ImmutableList<DebugFractureMakerBlockEntity.MakerMode> ALL_MODES = ImmutableList.copyOf(DebugFractureMakerBlockEntity.MakerMode.values());
 

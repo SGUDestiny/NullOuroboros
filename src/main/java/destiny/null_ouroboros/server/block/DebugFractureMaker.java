@@ -1,12 +1,15 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
+import destiny.null_ouroboros.client.network.ClientBoundFractureMakerOpenScreenPacket;
 import destiny.null_ouroboros.client.render.screen.DebugFractureMakerScreen;
 import destiny.null_ouroboros.server.block.block_entity.DebugFractureMakerBlockEntity;
 import destiny.null_ouroboros.server.registry.BlockEntityRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
@@ -49,12 +53,11 @@ public class DebugFractureMaker extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide() && level.getBlockEntity(pos) instanceof DebugFractureMakerBlockEntity fractureMaker && player.canUseGameMasterBlocks()) {
-            Minecraft.getInstance().setScreen(new DebugFractureMakerScreen(fractureMaker));
-            return InteractionResult.SUCCESS;
-        } else {
-            return InteractionResult.PASS;
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DebugFractureMakerBlockEntity fractureMaker && player.canUseGameMasterBlocks()) {
+            PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientBoundFractureMakerOpenScreenPacket(pos));
         }
+
+        return InteractionResult.SUCCESS;
     }
 
     @Override
