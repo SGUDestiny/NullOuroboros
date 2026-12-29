@@ -3,6 +3,7 @@ package destiny.null_ouroboros.client.render.screen;
 import com.google.common.collect.ImmutableList;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.block.block_entity.DebugFractureMakerBlockEntity;
+import destiny.null_ouroboros.server.fracture.CausalityFracture;
 import destiny.null_ouroboros.server.network.ServerBoundFractureCreatePacket;
 import destiny.null_ouroboros.server.network.ServerBoundFractureMakerHeightmappingPacket;
 import destiny.null_ouroboros.server.network.ServerBoundFractureMakerSetPacket;
@@ -275,7 +276,7 @@ public class DebugFractureMakerScreen extends Screen {
             relativeZ = this.relativePosition.getZ();
         }
 
-        BlockPos relativePosition = new BlockPos(relativeX, relativeY, relativeZ);
+        BlockPos relativePosition = new BlockPos(Math.clamp(relativeX, -16, 16), Math.clamp(relativeY, -16, 16), Math.clamp(relativeZ, -16, 16));
 
         String destinationLevelModid = this.destinationLevelModIdEdit.getValue();
         String destinationLevelDimension = this.destinationLevelDimensionEdit.getValue();
@@ -404,7 +405,46 @@ public class DebugFractureMakerScreen extends Screen {
     }
 
     private void detectFractureNearby() {
-        minecraft.setScreen(null);
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        if (minecraft == null || minecraft.level == null) return;
+
+        CausalityFractureAttachment attachment = minecraft.level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
+        BlockPos fracturePos = null;
+
+        for (int x = -16; x < 16; x++) {
+            if (fracturePos != null) break;
+
+            for (int y = -16; y < 16; y++) {
+                if (fracturePos != null) break;
+
+                for (int z = -16; z < 16; z++) {
+                    BlockPos currentPos = makerPosition.offset(x, y, z);
+
+                    if (attachment.causalityFractures.get(currentPos) != null) {
+                        fracturePos = currentPos;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (fracturePos == null) {
+            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.detect_nearby_fracture.missing"), false);
+
+            saveData();
+
+            minecraft.setScreen(null);
+            return;
+        }
+
+        BlockPos relativePos = new BlockPos(fracturePos.getX() - makerPosition.getX(),
+                fracturePos.getY() - makerPosition.getY(), fracturePos.getZ() - makerPosition.getZ());
+
+        this.relativePosXEdit.setValue(Integer.toString(relativePos.getX()));
+        this.relativePosYEdit.setValue(Integer.toString(relativePos.getY()));
+        this.relativePosZEdit.setValue(Integer.toString(relativePos.getZ()));
     }
 
     private void createFracture() {
@@ -443,7 +483,7 @@ public class DebugFractureMakerScreen extends Screen {
             return;
         }
 
-        BlockPos relativePosition = new BlockPos(relativeX, relativeY, relativeZ);
+        BlockPos relativePosition = new BlockPos(Math.clamp(relativeX, -16, 16), Math.clamp(relativeY, -16, 16), Math.clamp(relativeZ, -16, 16));
 
         String destinationLevelModid = this.destinationLevelModIdEdit.getValue();
         String destinationLevelDimension = this.destinationLevelDimensionEdit.getValue();
@@ -542,7 +582,7 @@ public class DebugFractureMakerScreen extends Screen {
             return;
         }
 
-        BlockPos relativePosition = new BlockPos(relativeX, relativeY, relativeZ);
+        BlockPos relativePosition = new BlockPos(Math.clamp(relativeX, -16, 16), Math.clamp(relativeY, -16, 16), Math.clamp(relativeZ, -16, 16));
         BlockPos originPosition = getTruePosFromRelative(makerPosition, relativePosition);
 
         CausalityFractureAttachment attachment = minecraft.level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
