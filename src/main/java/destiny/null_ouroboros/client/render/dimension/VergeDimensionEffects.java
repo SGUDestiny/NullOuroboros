@@ -28,12 +28,11 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
     private static final int SKY_CELLS = 64;
     private static final int HALO_RADIUS = (int) (SKY_RADIUS / 2.2f);
     private static final int FRACTURE_DISTANCE = (int) (SKY_RADIUS / 2f);
-    private static final int FRACTURE_SIZE = 100;
+    private static final int FRACTURE_SIZE = 200;
     private static final Vec3 FRACTURE_DIRECTION = new Vec3(0.8, 0.7, 1);
 
     private VertexBuffer skySphere = new VertexBuffer(VertexBuffer.Usage.STATIC);
     private VertexBuffer horizonHalo = new VertexBuffer(VertexBuffer.Usage.STATIC);
-    private VertexBuffer fracture = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
 
     public VergeDimensionEffects() {
         super(Float.NaN, false, SkyType.NONE, false, false);
@@ -126,6 +125,7 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         setupFog.run();
         RenderSystem.depthMask(false);
         RenderSystem.enableBlend();
+        RenderSystem.disableCull();
         RenderSystem.defaultBlendFunc();
 
         RenderSystem.depthFunc(GL11.GL_ALWAYS);
@@ -137,20 +137,9 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         RenderSystem.setShaderFogStart(1000000);
         RenderSystem.setShaderFogEnd(1000000);
 
-        this.skySphere.bind();
+ /*       this.skySphere.bind();
         this.skySphere.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
-        VertexBuffer.unbind();
-
-        Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-
-        addTexturedSpriteQuad(builder, FRACTURE_DIRECTION, FRACTURE_DISTANCE, FRACTURE_SIZE, 0, 1f, 1f, 1f, 1f);
-        MeshData meshData = builder.buildOrThrow();
-
-        fracture.bind();
-        fracture.upload(meshData);
-        fracture.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
-        VertexBuffer.unbind();
+        VertexBuffer.unbind();*/
 
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShaderFogStart(0);
@@ -158,37 +147,37 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
+        RenderSystem.enableCull();
 
         return true;
     }
 
-    public void renderDynamicOverlay(ClientLevel level, float partialTick, PoseStack pose, Camera camera, Matrix4f projectionMatrix) {
-        pose.pushPose();
-
+    public void renderDynamicOverlay(ClientLevel level, float partialTick, PoseStack pose, Camera camera, Matrix4f modelViewMatrix, Matrix4f projectionMatrix) {
+        RenderSystem.disableCull();
         RenderSystem.depthMask(false);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.depthFunc(GL11.GL_ALWAYS);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.setShaderTexture(0, fractureTexture);
 
-        Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-
-        addTexturedSpriteQuad(builder, FRACTURE_DIRECTION, FRACTURE_DISTANCE, FRACTURE_SIZE, 0, 1f, 1f, 1f, 1f);
-        MeshData meshData = builder.buildOrThrow();
-
+        VertexBuffer fracture = createFracture(FRACTURE_DIRECTION, FRACTURE_DISTANCE, FRACTURE_SIZE, 0, 1f, 1f, 1f, 1f);
         fracture.bind();
-        fracture.upload(meshData);
-        fracture.drawWithShader(pose.last().pose(), projectionMatrix, RenderSystem.getShader());
+        fracture.drawWithShader(modelViewMatrix, projectionMatrix, RenderSystem.getShader());
         VertexBuffer.unbind();
 
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
-
-        pose.popPose();
+        RenderSystem.enableCull();
     }
 
-    private void addTexturedSpriteQuad(BufferBuilder builder, Vec3 direction, float distance, float size, float rotation, float r, float g, float b, float a) {
+    private VertexBuffer createFracture(Vec3 direction, float distance, float size, float rotation, float r, float g, float b, float a) {
+        Tesselator tesselator = Tesselator.getInstance();
+        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+
         Basis basis = getBasis(direction, rotation);
         Vec3 center = direction.scale(distance);
         Vec3 right = basis.right.scale(size);
@@ -198,10 +187,19 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         Vec3 bottomRight = center.add(right).subtract(up);
         Vec3 topRight = center.add(right).add(up);
 
-        builder.addVertex((float) topLeft.x, (float) topLeft.y, (float) topLeft.z).setColor(r, g, b, a).setUv(0, 0);
-        builder.addVertex((float) bottomLeft.x, (float) bottomLeft.y, (float) bottomLeft.z).setColor(r, g, b, a).setUv(0, 1);
-        builder.addVertex((float) bottomRight.x, (float) bottomRight.y, (float) bottomRight.z).setColor(r, g, b, a).setUv(1, 1);
-        builder.addVertex((float) topRight.x, (float) topRight.y, (float) topRight.z).setColor(r, g, b, a).setUv(1, 0);
+        buffer.addVertex((float) topLeft.x, (float) topLeft.y, (float) topLeft.z).setColor(r, g, b, a).setUv(0, 0);
+        buffer.addVertex((float) bottomLeft.x, (float) bottomLeft.y, (float) bottomLeft.z).setColor(r, g, b, a).setUv(0, 1);
+        buffer.addVertex((float) bottomRight.x, (float) bottomRight.y, (float) bottomRight.z).setColor(r, g, b, a).setUv(1, 1);
+        buffer.addVertex((float) topRight.x, (float) topRight.y, (float) topRight.z).setColor(r, g, b, a).setUv(1, 0);
+
+        MeshData meshData = buffer.buildOrThrow();
+        VertexBuffer vertexBuffer = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
+
+        vertexBuffer.bind();
+        vertexBuffer.upload(meshData);
+        VertexBuffer.unbind();
+
+        return vertexBuffer;
     }
 
     private Basis getBasis(Vec3 direction, float rotation) {
@@ -213,8 +211,10 @@ public class VergeDimensionEffects extends DimensionSpecialEffects {
         if (rotation != 0) {
             double cos = Math.cos(rotation);
             double sin = Math.sin(rotation);
+
             Vec3 rotRight = right.scale(cos).add(up.scale(sin));
             Vec3 rotUp = up.scale(cos).subtract(right.scale(sin));
+
             return new Basis(rotRight, rotUp);
         }
 

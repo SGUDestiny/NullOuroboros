@@ -1,6 +1,6 @@
 package destiny.null_ouroboros.client.event;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.*;
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
@@ -13,6 +13,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -54,13 +55,19 @@ public class ClientEvents {
             if (VergeDimensionEffects.isVergeOfReality(level)) {
                 VergeDimensionEffects vergeDimensionEffects = VergeDimensionEffects.instance;
 
+                MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate(new ByteBufferBuilder(65536));
+
                 GL11.glEnable(GL_DEPTH_CLAMP);
 
                 if (vergeDimensionEffects != null) {
-                    //vergeDimensionEffects.renderDynamicOverlay(level, partialTick, pose, camera, event.getProjectionMatrix());
+                    pose.pushPose();
+                    vergeDimensionEffects.renderDynamicOverlay(level, partialTick, pose, camera, event.getModelViewMatrix(), event.getProjectionMatrix());
+                    pose.popPose();
                 }
 
                 GL11.glDisable(GL_DEPTH_CLAMP);
+
+                buffer.endBatch();
             }
         }
 
