@@ -1,22 +1,16 @@
 package destiny.null_ouroboros.server.fracture;
 
 import com.skyeshade.skyesight.api.*;
-import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
-import java.util.Locale;
-
-public final class SkyesightPortals
+public final class SkyeSightPortals
 {
 	static final String MASK_PREFIX = "skyesight_mask";
+	static final float PORTAL_SIZE = (FractureMask.CANVAS_HALF_SIZE_PADDED * 2f) / 16f;
 
-	private SkyesightPortals()
+	private SkyeSightPortals()
 	{
 	}
 
@@ -25,7 +19,7 @@ public final class SkyesightPortals
 	{
 		if(server == null || fracture == null)
 			return;
-		if(fracture.shouldRemove())
+		if(fracture.shouldRemovePortal())
 		{
 			SkyesightPortalApi.remove(server, fracture.fractureId);
 			return;
@@ -33,12 +27,12 @@ public final class SkyesightPortals
 		try
 		{
 			SkyesightPortalApi.register(server, PortalDefinition.builder(fracture.fractureId)
-					.endpointA(endpoint(fracture, "alpha"))
-					.endpointB(endpointVerge(fracture, "beta"))
+					.endpointA(endpointOrigin(fracture, "alpha"))
+					.endpointB(endpointDestination(fracture, "beta"))
 					.apertures(mask(fracture), mask(fracture))
 					.sides(PortalSidedness.BOTH)
+					.directionality(PortalDirectionality.A_TO_B)
 					.entitySplicing(false)
-					.interaction(PortalInteraction.NONE)
 					.build());
 		}
 		catch(IllegalArgumentException e)
@@ -56,17 +50,16 @@ public final class SkyesightPortals
 				sync(server, fracture);
 	}
 
-	//TODO - Destiny pls add direction saving and size too.
-	private static PortalEndpoint endpoint(CausalityFracture fracture, String id)
+	private static PortalEndpoint endpointOrigin(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, Level.OVERWORLD, fracture.originPos.getCenter(),
-				fracture.facing.getOpposite(), 10, 10);
+		return PortalEndpoint.of(id, fracture.originLevel, fracture.originPos.getCenter(),
+				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 
-	private static PortalEndpoint endpointVerge(CausalityFracture fracture, String id)
+	private static PortalEndpoint endpointDestination(CausalityFracture fracture, String id)
 	{
-		return PortalEndpoint.of(id, VergeDimensionEffects.VERGE_DIMENSION, fracture.originPos.getCenter().add(0, 5, 0),
-				fracture.facing.getOpposite(), 10, 10);
+		return PortalEndpoint.of(id, fracture.destinationLevel, fracture.destinationPos.getCenter(),
+				fracture.facing.getOpposite(), PORTAL_SIZE, PORTAL_SIZE);
 	}
 
 	private static PortalAperture mask(CausalityFracture fracture)

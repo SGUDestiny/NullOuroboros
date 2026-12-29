@@ -1,25 +1,30 @@
 package destiny.null_ouroboros.server.block;
 
 import com.mojang.serialization.MapCodec;
-import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
-import destiny.null_ouroboros.server.registry.AttachmentRegistry;
+import destiny.null_ouroboros.client.render.screen.DebugFractureMakerScreen;
+import destiny.null_ouroboros.server.block.block_entity.DebugFractureMakerBlockEntity;
+import destiny.null_ouroboros.server.registry.BlockEntityRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-import static destiny.null_ouroboros.NullOuroboros.LOGGER;
+import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
-public class DebugFractureMaker extends HorizontalDirectionalBlock {
+public class DebugFractureMaker extends BaseEntityBlock {
     public DebugFractureMaker(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
@@ -38,32 +43,32 @@ public class DebugFractureMaker extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        BlockPos fracturePos = pos.offset(0, 3, 0);
-        CausalityFractureAttachment fractureAttachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-
-        LOGGER.info("---Block use start---");
-        LOGGER.info("Client: {}", level.isClientSide());
-
-        if (CausalityFractureAttachment.hasFractureAt(level, fractureAttachment, fracturePos)) {
-            LOGGER.info("Has fracture, removing");
-            CausalityFractureAttachment.removeFracture(level, fractureAttachment, fracturePos);
-
-            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.remove"), true);
-        } else {
-            LOGGER.info("Doesn't have fracture, making");
-            CausalityFractureAttachment.createFracture(level, fractureAttachment, fracturePos, state.getValue(FACING));
-
-            player.displayClientMessage(Component.translatable("debug.debug_fracture_maker.make"), true);
-        }
-
-        LOGGER.info("---Block use end---");
-
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level.isClientSide() && level.getBlockEntity(pos) instanceof DebugFractureMakerBlockEntity fractureMaker && player.canUseGameMasterBlocks()) {
+            Minecraft.getInstance().setScreen(new DebugFractureMakerScreen(fractureMaker));
+            return InteractionResult.SUCCESS;
+        } else {
+            return InteractionResult.PASS;
+        }
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
         return null;
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, BlockEntityRegistry.DEBUG_FRACTURE_MAKER_BLOCK_ENTITY.get(), DebugFractureMakerBlockEntity::tick);
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return new DebugFractureMakerBlockEntity(blockPos, blockState);
     }
 }

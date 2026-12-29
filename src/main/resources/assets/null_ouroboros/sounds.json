@@ -116,5 +116,47 @@
       "null_ouroboros:blackmetal_place_2",
       "null_ouroboros:blackmetal_place_3"
     ]
+  },
+  "causality_fracture_ambience": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_ambience",
+    "sounds": [
+      "null_ouroboros:causality_fracture_ambience"
+    ]
+  },
+  "causality_fracture_close": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_close",
+    "sounds": [
+      "null_ouroboros:causality_fracture_close"
+    ]
+  },
+  "causality_fracture_open": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_open",
+    "sounds": [
+      "null_ouroboros:causality_fracture_open"
+    ]
+  },
+  "causality_fracture_pass": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_pass",
+    "sounds": [
+      "null_ouroboros:causality_fracture_pass"
+    ]
+  },
+  "causality_fracture_interference": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_interference",
+    "sounds": [
+      "null_ouroboros:causality_fracture_interference"
+    ]
+  },
+  "causality_fracture_collapse": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_collapse",
+    "sounds": [
+      "null_ouroboros:causality_fracture_collapse"
+    ]
+  },
+  "causality_fracture_stabilize": {
+    "subtitle": "sound.null_ouroboros.causality_fracture_stabilize",
+    "sounds": [
+      "null_ouroboros:causality_fracture_stabilize"
+    ]
   }
 }

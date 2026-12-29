@@ -3,29 +3,29 @@ package destiny.null_ouroboros.client.event;
 import com.mojang.blaze3d.vertex.PoseStack;
 import destiny.null_ouroboros.NullOuroboros;
 import destiny.null_ouroboros.client.render.dimension.VergeDimensionEffects;
+import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
+import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
 import destiny.null_ouroboros.server.attachment.CausalityFractureAttachment;
 import destiny.null_ouroboros.server.fracture.CausalityFracture;
-import destiny.null_ouroboros.server.network.ServerboundMaskRLPacket;
+import destiny.null_ouroboros.server.fracture.FractureLocation;
 import destiny.null_ouroboros.server.registry.AttachmentRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.opengl.GL11;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static destiny.null_ouroboros.NullOuroboros.LOGGER;
@@ -35,25 +35,15 @@ import static org.lwjgl.opengl.GL32C.GL_DEPTH_CLAMP;
 public class ClientEvents {
     public static final int RENDERER_REMOVE_AFTER = 1;
 
-    public static Map<BlockPos, CausalityFractureRenderer> fractureRenderers = new HashMap<>();
-    public static Map<BlockPos, Integer> fractureRenderersToRemove = new ConcurrentHashMap<>();
+    public static Map<FractureLocation, CausalityFractureHolder> fractureHolders = new ConcurrentHashMap<>();
+    public static List<FractureToRemove> fractureHoldersToRemove = new ArrayList<>();
+    public static Map<FractureLocation, CausalityFractureHolder> fractureHoldersToRender = new ConcurrentHashMap<>();
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         ClientLevel level = Minecraft.getInstance().level;
 
         if (level == null) return;
-
-        //Initialize renderers once
-        CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
-        if (fractureRenderers.isEmpty() && !attachment.causalityFractures.isEmpty()) {
-            for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
-                BlockPos originPos = entry.getKey();
-
-                CausalityFractureRenderer renderer = new CausalityFractureRenderer();
-                ClientEvents.fractureRenderers.put(originPos, renderer);
-            }
-        }
 
         RenderLevelStageEvent.Stage stage = event.getStage();
         Camera camera = event.getCamera();
@@ -75,11 +65,17 @@ public class ClientEvents {
         }
 
         if (stage.equals(RenderLevelStageEvent.Stage.AFTER_ENTITIES)) {
-            for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
-                BlockPos originPos = entry.getKey();
-                CausalityFracture fracture = entry.getValue();
+            CausalityFractureAttachment attachment = level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-                CausalityFractureRenderer fractureRenderer = fractureRenderers.get(originPos);
+            for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
+                CausalityFracture fracture = entry.getValue();
+                BlockPos originPos = fracture.originPos;
+                ResourceKey<Level> originLevel = fracture.originLevel;
+
+                if (level.dimension() != originLevel) continue;
+                if (!level.isLoaded(fracture.originPos)) continue;
+
+                CausalityFractureHolder fractureRenderer = fractureHoldersToRender.get(new FractureLocation(originPos, originLevel));
                 if (fractureRenderer != null) {
                     fractureRenderer.renderFracture(pose, camera, fracture);
                 }
@@ -89,27 +85,89 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
-        for (Map.Entry<BlockPos, Integer> entry : fractureRenderersToRemove.entrySet()) {
-            int ticker = entry.getValue();
+        ClientLevel clientLevel = Minecraft.getInstance().level;
 
-            if (ticker < RENDERER_REMOVE_AFTER) continue;
+        if (clientLevel == null) return;
 
-            BlockPos originPos = entry.getKey();
-            CausalityFractureRenderer fractureRenderer = fractureRenderers.get(originPos);
+        CausalityFractureAttachment attachment = clientLevel.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
 
-            if (fractureRenderer != null) {
-                fractureRenderer.unregisterMask();
+        //Add new holders for newly made fractures
+        for (Map.Entry<BlockPos, CausalityFracture> entry : attachment.causalityFractures.entrySet()) {
+            CausalityFracture fracture = entry.getValue();
 
-                fractureRenderers.remove(originPos);
+            BlockPos originPos = fracture.originPos;
+            ResourceKey<Level> originLevel = fracture.originLevel;
+
+            FractureLocation location = new FractureLocation(originPos, originLevel);
+
+            if (!fractureHolders.containsKey(location)) {
+                fractureHolders.put(new FractureLocation(originPos, originLevel), new CausalityFractureHolder(originPos, originLevel));
             }
 
-            fractureRenderersToRemove.remove(originPos);
+            BlockPos destinationPos = fracture.destinationPos;
+            ResourceKey<Level> destinationLevel = fracture.destinationLevel;
+
+            FractureLocation destinationLocation = new FractureLocation(originPos, originLevel);
+
+            if (!fractureHolders.containsKey(destinationLocation)) {
+                fractureHolders.put(new FractureLocation(destinationPos, destinationLevel), new CausalityFractureHolder(destinationPos, destinationLevel));
+            }
+        }
+
+        List<FractureToRemove> toRemove = new ArrayList<>();
+
+        //Remove holders to be removed, otherwise keep ticking the removal ticker
+        for (FractureToRemove fractureToRemove : fractureHoldersToRemove) {
+            FractureLocation location = fractureToRemove.location;
+            int ticker = fractureToRemove.ticker;
+
+            if (ticker < RENDERER_REMOVE_AFTER) {
+                fractureToRemove.ticker++;
+                continue;
+            }
+
+            CausalityFractureHolder fractureHolder = fractureHolders.get(location);
+
+            if (fractureHolder != null) {
+                fractureHolder.unregisterHolder();
+
+                fractureHolders.remove(location);
+            }
+
+            toRemove.add(fractureToRemove);
+        }
+
+        //Super cringe I know
+        for (FractureToRemove holderToRemove : toRemove) {
+            fractureHoldersToRemove.remove(holderToRemove);
+        }
+
+        List<FractureLocation> toRemove1 = new ArrayList<>();
+
+        //Create a new list of which exact holders should be rendered this tick
+        fractureHoldersToRender = fractureHolders;
+        for (Map.Entry<FractureLocation, CausalityFractureHolder> entry : fractureHoldersToRender.entrySet()) {
+            CausalityFractureHolder fractureHolder = entry.getValue();
+
+            FractureLocation location = entry.getKey();
+
+            if (clientLevel.dimension() != location.originLevel() || !clientLevel.isLoaded(location.originPos())) {
+                fractureHolder.onStopBeingRendered();
+
+                toRemove1.add(location);
+            }
+        }
+
+        for (FractureLocation location : toRemove1) {
+            fractureHoldersToRender.remove(location);
         }
     }
 
     @SubscribeEvent
     public static void onClientPlayerLogOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        //Reset the list to avoid clashes when world hopping
-        fractureRenderers = new HashMap<>();
+        //Reset the list to avoid bugs when world hopping
+        fractureHolders = new HashMap<>();
+        fractureHoldersToRemove = new ArrayList<>();
+        fractureHoldersToRender = new ConcurrentHashMap<>();
     }
 }

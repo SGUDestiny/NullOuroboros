@@ -59,6 +59,8 @@ public class GenericFloatingBlockEntity extends BlockEntity implements GeoBlockE
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, GenericFloatingBlockEntity floater) {
+        if (floater.originalBlock == null) return;
+
         if (floater.xRotationRate == 0) {
             floater.xRotationRate = MathUtil.getBoundRandomFloatStatic(level, ROTATION_RATE_MIN, ROTATION_RATE_MAX);
             floater.yRotationRate = MathUtil.getBoundRandomFloatStatic(level, ROTATION_RATE_MIN, ROTATION_RATE_MAX);
