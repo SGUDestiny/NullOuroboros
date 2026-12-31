@@ -12,10 +12,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class BlocksetJsonIO {
+public class BlockSetJsonIO {
     public static final Gson PRETTY_PRINTING = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
-    public BlocksetJsonIO() {
+    public BlockSetJsonIO() {
     }
 
     public static void writeIfAbsent(Path root, String relativePath, JsonElement json) throws IOException {

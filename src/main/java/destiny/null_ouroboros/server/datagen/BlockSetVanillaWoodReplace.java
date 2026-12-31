@@ -3,19 +3,19 @@ package destiny.null_ouroboros.server.datagen;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import destiny.null_ouroboros.NullOuroboros;
-import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
+import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockSet;
 
-public class BlocksetVanillaWoodReplace {
+public class BlockSetVanillaWoodReplace {
     public static final String PATH = NullOuroboros.MODID + ":block/";
 
-    public BlocksetVanillaWoodReplace() {
+    public BlockSetVanillaWoodReplace() {
     }
 
-    public static JsonElement replaceJson(String vanillaTemplate, WoodBlockset woodSet) {
+    public static JsonElement replaceJson(String vanillaTemplate, WoodBlockSet woodSet) {
         return JsonParser.parseString(replace(vanillaTemplate, woodSet));
     }
 
-    public static String replace(String vanillaTemplate, WoodBlockset woodSet) {
+    public static String replace(String vanillaTemplate, WoodBlockSet woodSet) {
         String template = vanillaTemplate;
         String texture = PATH + woodSet.textureKey();
 

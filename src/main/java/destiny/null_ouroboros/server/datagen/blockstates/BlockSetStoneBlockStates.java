@@ -2,9 +2,9 @@ package destiny.null_ouroboros.server.datagen.blockstates;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import destiny.null_ouroboros.server.datagen.blocksets.StoneFamilyBlockset;
+import destiny.null_ouroboros.server.datagen.blocksets.StoneFamilyBlockSet;
 
-public class BlocksetStoneBlockstates {
+public class BlockSetStoneBlockStates {
     public static final String STAIR_BLOCKSTATE = """
             {
               "variants": {
@@ -464,10 +464,10 @@ public class BlocksetStoneBlockstates {
               }
             }""";
 
-    public BlocksetStoneBlockstates() {
+    public BlockSetStoneBlockStates() {
     }
 
-    public static JsonElement makeStairBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makeStairBlockstate(StoneFamilyBlockSet stoneSet) {
         return makeStairBlockstate(stoneSet.stairs());
     }
 
@@ -475,31 +475,31 @@ public class BlocksetStoneBlockstates {
         return parse(STAIR_BLOCKSTATE.replace("polished_umbrastone_stairs", stairs));
     }
 
-    public static JsonElement makeWallBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makeWallBlockstate(StoneFamilyBlockSet stoneSet) {
         return parse(replaceWith(stoneSet, WALL_BLOCKSTATE));
     }
 
-    public static JsonElement makeButtonBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makeButtonBlockstate(StoneFamilyBlockSet stoneSet) {
         return parse(replaceWith(stoneSet, BUTTON_BLOCKSTATE));
     }
 
-    public static JsonElement makePressurePlateBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makePressurePlateBlockstate(StoneFamilyBlockSet stoneSet) {
         return parse(replaceWith(stoneSet, PRESSURE_PLATE_BLOCKSTATE));
     }
 
-    public static JsonElement makeSlabBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makeSlabBlockstate(StoneFamilyBlockSet stoneSet) {
         return parse(replaceWithAppend(stoneSet, SLAB_BLOCKSTATE));
     }
 
-    public static JsonElement makeFullBlockstate(StoneFamilyBlockset stoneSet) {
+    public static JsonElement makeFullBlockstate(StoneFamilyBlockSet stoneSet) {
         return parse(replaceWithAppend(stoneSet, FULL_BLOCKSTATE));
     }
 
-    public static String replaceWith(StoneFamilyBlockset stoneSet, String blockState) {
+    public static String replaceWith(StoneFamilyBlockSet stoneSet, String blockState) {
         return blockState.replace("polished_umbrastone_", stoneSet.variantPath() + "_").replace("polished_umbrastone", stoneSet.baseName());
     }
 
-    public static String replaceWithAppend(StoneFamilyBlockset stoneSet, String blockState) {
+    public static String replaceWithAppend(StoneFamilyBlockSet stoneSet, String blockState) {
         return blockState.replace("polished_umbrastone_", stoneSet.variantPath() + "_").replace("polished_umbrastone", stoneSet.baseName() + stoneSet.addAtEndOfSingular());
     }
 

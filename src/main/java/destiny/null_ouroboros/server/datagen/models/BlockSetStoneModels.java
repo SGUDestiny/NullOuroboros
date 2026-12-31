@@ -4,8 +4,8 @@ import com.google.gson.JsonObject;
 
 import static destiny.null_ouroboros.NullOuroboros.MODID;
 
-public class BlocksetStoneModels {
-    public BlocksetStoneModels() {
+public class BlockSetStoneModels {
+    public BlockSetStoneModels() {
     }
 
     public static String getFullTextureId(String textureKey) {

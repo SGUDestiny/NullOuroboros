@@ -2,7 +2,7 @@ package destiny.null_ouroboros.server.datagen.blocksets;
 
 import java.util.List;
 
-public record WoodBlockset(String baseName, String textureKey, String recipeSubPath, String fullBlockMaterialItem, int miningTier, boolean isEmissive) {
+public record WoodBlockSet(String baseName, String textureKey, String recipeSubPath, String fullBlockMaterialItem, int miningTier, boolean isEmissive) {
     public String planks() {
         return baseName + "_planks";
     }

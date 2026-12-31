@@ -1,6 +1,6 @@
 package destiny.null_ouroboros.server.datagen.blockstates;
 
-public class BlocksetWoodBlockstates {
+public class BlockSetWoodBlockStates {
     public static final String FENCE = """
             {
               "multipart": [
@@ -360,6 +360,6 @@ public class BlocksetWoodBlockstates {
               }
             }""";
 
-    public BlocksetWoodBlockstates() {
+    public BlockSetWoodBlockStates() {
     }
 }

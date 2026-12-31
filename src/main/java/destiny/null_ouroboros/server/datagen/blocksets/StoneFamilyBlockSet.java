@@ -2,7 +2,7 @@ package destiny.null_ouroboros.server.datagen.blocksets;
 
 import java.util.List;
 
-public interface StoneFamilyBlockset {
+public interface StoneFamilyBlockSet {
     String baseName();
 
     String variantPath();

@@ -2,7 +2,6 @@ package destiny.null_ouroboros.client.network;
 
 import destiny.null_ouroboros.client.event.ClientEvents;
 import destiny.null_ouroboros.client.render.fracture.CausalityFractureHolder;
-import destiny.null_ouroboros.client.render.fracture.FractureToRemove;
 import destiny.null_ouroboros.client.render.screen.DebugFractureMakerScreen;
 import destiny.null_ouroboros.server.block.block_entity.DebugFractureMakerBlockEntity;
 import destiny.null_ouroboros.server.fracture.FractureLocation;

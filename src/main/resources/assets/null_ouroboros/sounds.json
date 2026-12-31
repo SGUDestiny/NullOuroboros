@@ -158,5 +158,41 @@
     "sounds": [
       "null_ouroboros:causality_fracture_stabilize"
     ]
+  },
+  "industrial_button_press": {
+    "subtitle": "sound.null_ouroboros.industrial_button_press",
+    "sounds": [
+      "null_ouroboros:industrial_button_press"
+    ]
+  },
+  "industrial_button_release": {
+    "subtitle": "sound.null_ouroboros.industrial_button_release",
+    "sounds": [
+      "null_ouroboros:industrial_button_release"
+    ]
+  },
+  "industrial_lever_pull": {
+    "subtitle": "sound.null_ouroboros.industrial_lever_pull",
+    "sounds": [
+      "null_ouroboros:industrial_lever_pull"
+    ]
+  },
+  "industrial_lever_release": {
+    "subtitle": "sound.null_ouroboros.industrial_lever_release",
+    "sounds": [
+      "null_ouroboros:industrial_lever_release"
+    ]
+  },
+  "industrial_pressure_plate_press": {
+    "subtitle": "sound.null_ouroboros.industrial_pressure_plate_press",
+    "sounds": [
+      "null_ouroboros:industrial_pressure_plate_press"
+    ]
+  },
+  "industrial_pressure_plate_release": {
+    "subtitle": "sound.null_ouroboros.industrial_pressure_plate_release",
+    "sounds": [
+      "null_ouroboros:industrial_pressure_plate_release"
+    ]
   }
 }

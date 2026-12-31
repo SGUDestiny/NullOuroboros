@@ -9,8 +9,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 @EventBusSubscriber(modid = NullOuroboros.MODID)
-public class BlocksetDatagen {
-    public BlocksetDatagen() {
+public class BlockSetDatagen {
+    public BlockSetDatagen() {
     }
 
     @SubscribeEvent
@@ -20,10 +20,10 @@ public class BlocksetDatagen {
 
         try {
             if (event.includeClient()) {
-                BlocksetClientProvider.run(mainResources);
+                BlockSetClientProvider.run(mainResources);
             }
             if (event.includeServer()) {
-                BlocksetServerProvider.run(mainResources);
+                BlockSetServerProvider.run(mainResources);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

@@ -2,10 +2,10 @@ package destiny.null_ouroboros.server.datagen.models;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import destiny.null_ouroboros.server.datagen.BlocksetVanillaWoodReplace;
-import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
+import destiny.null_ouroboros.server.datagen.BlockSetVanillaWoodReplace;
+import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockSet;
 
-public class BlocksetWoodModels {
+public class BlockSetWoodModels {
     //Default models
     public static final String PLANKS_MODEL = "{\"parent\":\"minecraft:block/cube_all\"," +
             "\"textures\":{\"all\":\"minecraft:block/cherry_planks\"}}";
@@ -180,126 +180,126 @@ public class BlocksetWoodModels {
             "\"textures\":{\"bottom\":\"minecraft:block/cherry_door_bottom\"," +
             "\"top\":\"minecraft:block/cherry_door_top\"}}";
 
-    private BlocksetWoodModels() {
+    private BlockSetWoodModels() {
     }
 
-    public static JsonElement replace(String model, WoodBlockset woodSet) {
-        return JsonParser.parseString(BlocksetVanillaWoodReplace.replace(model, woodSet));
+    public static JsonElement replace(String model, WoodBlockSet woodSet) {
+        return JsonParser.parseString(BlockSetVanillaWoodReplace.replace(model, woodSet));
     }
 
-    public static JsonElement planks(WoodBlockset woodSet) {
+    public static JsonElement planks(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? PLANKS_EMISSIVE_MODEL : PLANKS_MODEL, woodSet);
     }
 
-    public static JsonElement stairs(WoodBlockset woodSet) {
+    public static JsonElement stairs(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? STAIRS_EMISSIVE_MODEL : STAIRS_MODEL, woodSet);
     }
 
-    public static JsonElement stairsInner(WoodBlockset woodSet) {
+    public static JsonElement stairsInner(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? STAIRS_INNER_EMISSIVE_MODEL : STAIRS_INNER_MODEL, woodSet);
     }
 
-    public static JsonElement stairsOuter(WoodBlockset woodSet) {
+    public static JsonElement stairsOuter(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? STAIRS_OUTER_EMISSIVE_MODEL : STAIRS_OUTER_MODEL, woodSet);
     }
 
-    public static JsonElement slab(WoodBlockset woodSet) {
+    public static JsonElement slab(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? SLAB_EMISSIVE_MODEL : SLAB_MODEL, woodSet);
     }
 
-    public static JsonElement slabTop(WoodBlockset woodSet) {
+    public static JsonElement slabTop(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? SLAB_TOP_EMISSIVE_MODEL : SLAB_TOP_MODEL, woodSet);
     }
 
-    public static JsonElement fencePost(WoodBlockset woodSet) {
+    public static JsonElement fencePost(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_POST_EMISSIVE_MODEL : FENCE_POST_MODEL, woodSet);
     }
 
-    public static JsonElement fenceSide(WoodBlockset woodSet) {
+    public static JsonElement fenceSide(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_SIDE_EMISSIVE_MODEL : FENCE_SIDE_MODEL, woodSet);
     }
 
-    public static JsonElement fenceInventory(WoodBlockset woodSet) {
+    public static JsonElement fenceInventory(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_INVENTORY_EMISSIVE_MODEL : FENCE_INVENTORY_MODEL, woodSet);
     }
 
-    public static JsonElement fenceGate(WoodBlockset woodSet) {
+    public static JsonElement fenceGate(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_GATE_EMISSIVE_MODEL : FENCE_GATE_MODEL, woodSet);
     }
 
-    public static JsonElement fenceGateOpen(WoodBlockset woodSet) {
+    public static JsonElement fenceGateOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_GATE_OPEN_EMISSIVE_MODEL : FENCE_GATE_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement fenceGateWall(WoodBlockset woodSet) {
+    public static JsonElement fenceGateWall(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_GATE_WALL_EMISSIVE_MODEL : FENCE_GATE_WALL_MODEL, woodSet);
     }
 
-    public static JsonElement fenceGateWallOpen(WoodBlockset woodSet) {
+    public static JsonElement fenceGateWallOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? FENCE_GATE_WALL_OPEN_EMISSIVE_MODEL : FENCE_GATE_WALL_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement trapdoorBottom(WoodBlockset woodSet) {
+    public static JsonElement trapdoorBottom(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? TRAPDOOR_BOTTOM_EMISSIVE_MODEL : TRAPDOOR_BOTTOM_MODEL, woodSet);
     }
 
-    public static JsonElement trapdoorTop(WoodBlockset woodSet) {
+    public static JsonElement trapdoorTop(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? TRAPDOOR_TOP_EMISSIVE_MODEL : TRAPDOOR_TOP_MODEL, woodSet);
     }
 
-    public static JsonElement trapdoorOpen(WoodBlockset woodSet) {
+    public static JsonElement trapdoorOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? TRAPDOOR_OPEN_EMISSIVE_MODEL : TRAPDOOR_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement doorBottomLeft(WoodBlockset woodSet) {
+    public static JsonElement doorBottomLeft(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_BOTTOM_LEFT_EMISSIVE_MODEL : DOOR_BOTTOM_LEFT_MODEL, woodSet);
     }
 
-    public static JsonElement doorBottomLeftOpen(WoodBlockset woodSet) {
+    public static JsonElement doorBottomLeftOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_BOTTOM_LEFT_OPEN_EMISSIVE_MODEL : DOOR_BOTTOM_LEFT_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement doorBottomRight(WoodBlockset woodSet) {
+    public static JsonElement doorBottomRight(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_BOTTOM_RIGHT_EMISSIVE_MODEL : DOOR_BOTTOM_RIGHT_MODEL, woodSet);
     }
 
-    public static JsonElement doorBottomRightOpen(WoodBlockset woodSet) {
+    public static JsonElement doorBottomRightOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_BOTTOM_RIGHT_OPEN_EMISSIVE_MODEL : DOOR_BOTTOM_RIGHT_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement doorTopLeft(WoodBlockset woodSet) {
+    public static JsonElement doorTopLeft(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_TOP_LEFT_EMISSIVE_MODEL : DOOR_TOP_LEFT_MODEL, woodSet);
     }
 
-    public static JsonElement doorTopLeftOpen(WoodBlockset woodSet) {
+    public static JsonElement doorTopLeftOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_TOP_LEFT_OPEN_EMISSIVE_MODEL : DOOR_TOP_LEFT_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement doorTopRight(WoodBlockset woodSet) {
+    public static JsonElement doorTopRight(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_TOP_RIGHT_EMISSIVE_MODEL : DOOR_TOP_RIGHT_MODEL, woodSet);
     }
 
-    public static JsonElement doorTopRightOpen(WoodBlockset woodSet) {
+    public static JsonElement doorTopRightOpen(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? DOOR_TOP_RIGHT_OPEN_EMISSIVE_MODEL : DOOR_TOP_RIGHT_OPEN_MODEL, woodSet);
     }
 
-    public static JsonElement button(WoodBlockset woodSet) {
+    public static JsonElement button(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? BUTTON_EMISSIVE_MODEL : BUTTON_MODEL, woodSet);
     }
 
-    public static JsonElement buttonPressed(WoodBlockset woodSet) {
+    public static JsonElement buttonPressed(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? BUTTON_PRESSED_EMISSIVE_MODEL : BUTTON_PRESSED_MODEL, woodSet);
     }
 
-    public static JsonElement buttonInventory(WoodBlockset woodSet) {
+    public static JsonElement buttonInventory(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? BUTTON_INVENTORY_EMISSIVE_MODEL : BUTTON_INVENTORY_MODEL, woodSet);
     }
 
-    public static JsonElement pressurePlateUp(WoodBlockset woodSet) {
+    public static JsonElement pressurePlateUp(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? PRESSURE_PLATE_UP_EMISSIVE_MODEL : PRESSURE_PLATE_UP_MODEL, woodSet);
     }
 
-    public static JsonElement pressurePlateDown(WoodBlockset woodSet) {
+    public static JsonElement pressurePlateDown(WoodBlockSet woodSet) {
         return replace(woodSet.isEmissive() ? PRESSURE_PLATE_DOWN_EMISSIVE_MODEL : PRESSURE_PLATE_DOWN_MODEL, woodSet);
     }
 }

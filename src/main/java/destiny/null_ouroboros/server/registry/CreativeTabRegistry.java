@@ -28,8 +28,13 @@ public class CreativeTabRegistry {
                 output.accept(BlockRegistry.TRAMPLED_ASH.get());
 
                 //Blackmetal misc
+                output.accept(BlockRegistry.BLACKMETAL_TRUSS.get());
                 output.accept(BlockRegistry.DROPLIGHT.get());
                 output.accept(BlockRegistry.BROKEN_DROPLIGHT.get());
+                output.accept(BlockRegistry.GENERIC_FLOATING_BLOCK.get());
+                output.accept(BlockRegistry.INDUSTRIAL_BUTTON.get());
+                output.accept(BlockRegistry.INDUSTRIAL_PRESSURE_PLATE.get());
+                output.accept(BlockRegistry.INDUSTRIAL_LEVER.get());
 
                 //Blackmetal plate
                 output.accept(BlockRegistry.BLACKMETAL_PLATE.get());
@@ -55,14 +60,10 @@ public class CreativeTabRegistry {
                 output.accept(BlockRegistry.BLACKMETAL_SUPPORT_BUTTON.get());
                 output.accept(BlockRegistry.BLACKMETAL_SUPPORT_PRESSURE_PLATE.get());
 
-                //Blackmetal misc
-                output.accept(BlockRegistry.BLACKMETAL_TRUSS.get());
-
                 //Misc
-                output.accept(BlockRegistry.GENERIC_FLOATING_BLOCK.get());
-
                 output.accept(BlockRegistry.NONEXISTENCE.get());
 
+                //Debug
                 output.accept(BlockRegistry.ENTROPIC_CASCADE_FACILITATOR.get());
                 output.accept(BlockRegistry.DEBUG_FRACTURE_MAKER.get());
             })

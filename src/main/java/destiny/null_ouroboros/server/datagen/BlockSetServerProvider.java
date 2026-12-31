@@ -2,11 +2,11 @@ package destiny.null_ouroboros.server.datagen;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import destiny.null_ouroboros.server.datagen.blocksets.BricksBlockset;
-import destiny.null_ouroboros.server.datagen.blocksets.StoneBlockset;
-import destiny.null_ouroboros.server.datagen.blocksets.StoneFamilyBlockset;
-import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
-import destiny.null_ouroboros.server.registry.BlocksetRegistry;
+import destiny.null_ouroboros.server.datagen.blocksets.BricksBlockSet;
+import destiny.null_ouroboros.server.datagen.blocksets.StoneBlockSet;
+import destiny.null_ouroboros.server.datagen.blocksets.StoneFamilyBlockSet;
+import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockSet;
+import destiny.null_ouroboros.server.registry.BlockSetRegistry;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -15,18 +15,18 @@ import java.util.List;
 
 import static destiny.null_ouroboros.NullOuroboros.MODID;
 
-public class BlocksetServerProvider {
-    public BlocksetServerProvider() {
+public class BlockSetServerProvider {
+    public BlockSetServerProvider() {
     }
 
     public static void run(Path mainResourcesRoot) throws IOException {
-        for (StoneBlockset stoneSet : BlocksetRegistry.STONE_BLOCKSETS) {
+        for (StoneBlockSet stoneSet : BlockSetRegistry.STONE_BLOCKSETS) {
             createStoneFamilyRecipesAndLootTables(mainResourcesRoot, stoneSet);
         }
-        for (BricksBlockset bricksSet : BlocksetRegistry.BRICKS_BLOCKSETS) {
+        for (BricksBlockSet bricksSet : BlockSetRegistry.BRICKS_BLOCKSETS) {
             createStoneFamilyRecipesAndLootTables(mainResourcesRoot, bricksSet);
         }
-        for (WoodBlockset woodSet : BlocksetRegistry.WOOD_BLOCKSETS) {
+        for (WoodBlockSet woodSet : BlockSetRegistry.WOOD_BLOCKSETS) {
             createWoodFamilyRecipesAndLootTables(mainResourcesRoot, woodSet);
         }
         
@@ -37,13 +37,13 @@ public class BlocksetServerProvider {
         String tagsBlockFolder = minecraftTagsBlockFolder();
         String forgeTagsBlockFolder = forgeTagsBlockFolder();
 
-        for (StoneBlockset stoneSet : BlocksetRegistry.STONE_BLOCKSETS) {
+        for (StoneBlockSet stoneSet : BlockSetRegistry.STONE_BLOCKSETS) {
             mergeStoneFamilyTags(root, stoneSet, tagsBlockFolder, forgeTagsBlockFolder);
         }
-        for (BricksBlockset bricksSet : BlocksetRegistry.BRICKS_BLOCKSETS) {
+        for (BricksBlockSet bricksSet : BlockSetRegistry.BRICKS_BLOCKSETS) {
             mergeStoneFamilyTags(root, bricksSet, tagsBlockFolder, forgeTagsBlockFolder);
         }
-        for (WoodBlockset woodSet : BlocksetRegistry.WOOD_BLOCKSETS) {
+        for (WoodBlockSet woodSet : BlockSetRegistry.WOOD_BLOCKSETS) {
             mergeWoodTags(root, woodSet, tagsBlockFolder);
         }
     }
@@ -66,10 +66,10 @@ public class BlocksetServerProvider {
         return "data/forge/tags/block/";
     }
 
-    public static void mergeStoneFamilyTags(Path root, StoneFamilyBlockset stoneSet, String tagsBlockFolder, String forgeTagsBlockFolder) throws IOException {
+    public static void mergeStoneFamilyTags(Path root, StoneFamilyBlockSet stoneSet, String tagsBlockFolder, String forgeTagsBlockFolder) throws IOException {
         List<String> allIds = blockIds(stoneSet.allPieces());
 
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "mineable/pickaxe.json", allIds);
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "mineable/pickaxe.json", allIds);
 
         String needsTier = switch (stoneSet.miningTier()) {
             case 1 -> tagsBlockFolder + "needs_stone_tool.json";
@@ -80,47 +80,47 @@ public class BlocksetServerProvider {
         };
 
         if (needsTier != null) {
-            BlocksetJsonIO.mergeTagBlockAndItem(root, needsTier, allIds);
+            BlockSetJsonIO.mergeTagBlockAndItem(root, needsTier, allIds);
         }
 
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stairs.json", List.of(MODID + ":" + stoneSet.stairs()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "slabs.json", List.of(MODID + ":" + stoneSet.slab()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "walls.json", List.of(MODID + ":" + stoneSet.wall()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone_buttons.json", List.of(MODID + ":" + stoneSet.button()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone_pressure_plates.json", List.of(MODID + ":" + stoneSet.pressurePlate()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "buttons.json", List.of(MODID + ":" + stoneSet.button()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "pressure_plates.json", List.of(MODID + ":" + stoneSet.pressurePlate()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stairs.json", List.of(MODID + ":" + stoneSet.stairs()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "slabs.json", List.of(MODID + ":" + stoneSet.slab()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "walls.json", List.of(MODID + ":" + stoneSet.wall()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone_buttons.json", List.of(MODID + ":" + stoneSet.button()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone_pressure_plates.json", List.of(MODID + ":" + stoneSet.pressurePlate()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "buttons.json", List.of(MODID + ":" + stoneSet.button()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "pressure_plates.json", List.of(MODID + ":" + stoneSet.pressurePlate()));
 
         String baseId = MODID + ":" + stoneSet.baseName();
         if (stoneSet.includeToStone()) {
-            BlocksetJsonIO.mergeTagBlockAndItem(root, forgeTagsBlockFolder + "stone.json", List.of(baseId));
-            BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone.json", List.of(baseId));
+            BlockSetJsonIO.mergeTagBlockAndItem(root, forgeTagsBlockFolder + "stone.json", List.of(baseId));
+            BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "stone.json", List.of(baseId));
         }
 
         if (stoneSet.includeToCobblestone()) {
-            BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "cobblestone.json", List.of(baseId));
-            BlocksetJsonIO.mergeTagBlockAndItem(root, forgeTagsBlockFolder + "cobblestone.json", List.of(baseId));
+            BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "cobblestone.json", List.of(baseId));
+            BlockSetJsonIO.mergeTagBlockAndItem(root, forgeTagsBlockFolder + "cobblestone.json", List.of(baseId));
         }
     }
 
-    public static void mergeWoodTags(Path root, WoodBlockset woodSet, String tagsBlockFolder) throws IOException {
+    public static void mergeWoodTags(Path root, WoodBlockSet woodSet, String tagsBlockFolder) throws IOException {
         List<String> all = blockIds(woodSet.allPieces());
 
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "mineable/axe.json", all);
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "planks.json", List.of(MODID + ":" + woodSet.planks()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_stairs.json", List.of(MODID + ":" + woodSet.stairs()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_slabs.json", List.of(MODID + ":" + woodSet.slab()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_fences.json", List.of(MODID + ":" + woodSet.fence()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "fences.json", List.of(MODID + ":" + woodSet.fence()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "fence_gates.json", List.of(MODID + ":" + woodSet.fenceGate()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_doors.json", List.of(MODID + ":" + woodSet.door()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "doors.json", List.of(MODID + ":" + woodSet.door()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_trapdoors.json", List.of(MODID + ":" + woodSet.trapdoor()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "trapdoors.json", List.of(MODID + ":" + woodSet.trapdoor()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_buttons.json", List.of(MODID + ":" + woodSet.button()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "buttons.json", List.of(MODID + ":" + woodSet.button()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_pressure_plates.json", List.of(MODID + ":" + woodSet.pressurePlate()));
-        BlocksetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "pressure_plates.json", List.of(MODID + ":" + woodSet.pressurePlate()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "mineable/axe.json", all);
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "planks.json", List.of(MODID + ":" + woodSet.planks()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_stairs.json", List.of(MODID + ":" + woodSet.stairs()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_slabs.json", List.of(MODID + ":" + woodSet.slab()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_fences.json", List.of(MODID + ":" + woodSet.fence()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "fences.json", List.of(MODID + ":" + woodSet.fence()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "fence_gates.json", List.of(MODID + ":" + woodSet.fenceGate()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_doors.json", List.of(MODID + ":" + woodSet.door()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "doors.json", List.of(MODID + ":" + woodSet.door()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_trapdoors.json", List.of(MODID + ":" + woodSet.trapdoor()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "trapdoors.json", List.of(MODID + ":" + woodSet.trapdoor()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_buttons.json", List.of(MODID + ":" + woodSet.button()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "buttons.json", List.of(MODID + ":" + woodSet.button()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "wooden_pressure_plates.json", List.of(MODID + ":" + woodSet.pressurePlate()));
+        BlockSetJsonIO.mergeTagBlockAndItem(root, tagsBlockFolder + "pressure_plates.json", List.of(MODID + ":" + woodSet.pressurePlate()));
     }
 
     public static String recipeFolder(String recipeSubPath) {
@@ -135,59 +135,59 @@ public class BlocksetServerProvider {
         return "data/" + MODID + "/loot_table/blocks/";
     }
 
-    public static void createStoneFamilyRecipesAndLootTables(Path root, StoneFamilyBlockset stoneSet) throws IOException {
+    public static void createStoneFamilyRecipesAndLootTables(Path root, StoneFamilyBlockSet stoneSet) throws IOException {
         String recipesFolder = recipeFolder(stoneSet.recipeSubPath());
         String baseName = stoneSet.baseName();
         String material = MODID + ":" + stoneSet.fullBlockMaterialItem();
         String name = MODID + ":" + baseName;
 
         if (!stoneSet.fullBlockMaterialItem().isEmpty()) {
-            BlocksetJsonIO.writeIfAbsent(root, recipesFolder + baseName + stoneSet.addAtEndOfSingular() + ".json", parseRecipeFullBlock(material, name + stoneSet.addAtEndOfSingular(), 4));
+            BlockSetJsonIO.writeIfAbsent(root, recipesFolder + baseName + stoneSet.addAtEndOfSingular() + ".json", parseRecipeFullBlock(material, name + stoneSet.addAtEndOfSingular(), 4));
         }
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.stairs() + ".json", parseRecipeStairs(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.stairs()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.slab() + ".json", parseRecipeSlab(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.slab()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.wall() + ".json", parseRecipeWall(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.wall()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.button() + ".json", parseRecipeStoneButton(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.button()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.pressurePlate() + ".json", parseRecipeStonePressurePlate(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.pressurePlate()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.stairs() + ".json", parseRecipeStairs(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.stairs()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.slab() + ".json", parseRecipeSlab(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.slab()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.wall() + ".json", parseRecipeWall(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.wall()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.button() + ".json", parseRecipeStoneButton(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.button()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + stoneSet.pressurePlate() + ".json", parseRecipeStonePressurePlate(name + stoneSet.addAtEndOfSingular(), MODID + ":" + stoneSet.pressurePlate()));
 
         String lootBase = lootTableBlockFolder();
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + baseName + stoneSet.addAtEndOfSingular() + ".json", parseLootSimpleBlock(MODID + ":" + baseName + stoneSet.addAtEndOfSingular()));
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + stoneSet.stairs() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.stairs()));
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + stoneSet.slab() + ".json", parseLootSlab(MODID + ":" + stoneSet.slab()));
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + stoneSet.wall() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.wall()));
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + stoneSet.button() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.button()));
-        BlocksetJsonIO.writeIfAbsent(root, lootBase + stoneSet.pressurePlate() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.pressurePlate()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + baseName + stoneSet.addAtEndOfSingular() + ".json", parseLootSimpleBlock(MODID + ":" + baseName + stoneSet.addAtEndOfSingular()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + stoneSet.stairs() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.stairs()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + stoneSet.slab() + ".json", parseLootSlab(MODID + ":" + stoneSet.slab()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + stoneSet.wall() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.wall()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + stoneSet.button() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.button()));
+        BlockSetJsonIO.writeIfAbsent(root, lootBase + stoneSet.pressurePlate() + ".json", parseLootSimpleBlock(MODID + ":" + stoneSet.pressurePlate()));
     }
 
-    public static void createWoodFamilyRecipesAndLootTables(Path root, WoodBlockset woodSet) throws IOException {
+    public static void createWoodFamilyRecipesAndLootTables(Path root, WoodBlockSet woodSet) throws IOException {
         String recipesFolder = recipeFolder(woodSet.recipeSubPath());
         String plankId = MODID + ":" + woodSet.planks();
         String material = woodSet.fullBlockMaterialItem();
 
         if (material != null && !material.isEmpty()) {
-            BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.planks() + ".json",
+            BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.planks() + ".json",
                     parseRecipePlanksFromMaterial(MODID + ":" + material, plankId, 4));
         }
 
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.stairs() + ".json", parseRecipeWoodStairs(plankId, MODID + ":" + woodSet.stairs()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.slab() + ".json", parseRecipeSlab3(plankId, MODID + ":" + woodSet.slab(), 6));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.fence() + ".json", parseRecipeFence(plankId, MODID + ":" + woodSet.fence(), 3));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.fenceGate() + ".json", parseRecipeFenceGate(plankId, MODID + ":" + woodSet.fenceGate()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.door() + ".json", parseRecipeDoor(plankId, MODID + ":" + woodSet.door()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.trapdoor() + ".json", parseRecipeTrapdoor(plankId, MODID + ":" + woodSet.trapdoor()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.button() + ".json", parseRecipeWoodButton(plankId, MODID + ":" + woodSet.button()));
-        BlocksetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.pressurePlate() + ".json", parseRecipeWoodPressurePlate(plankId, MODID + ":" + woodSet.pressurePlate()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.stairs() + ".json", parseRecipeWoodStairs(plankId, MODID + ":" + woodSet.stairs()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.slab() + ".json", parseRecipeSlab3(plankId, MODID + ":" + woodSet.slab(), 6));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.fence() + ".json", parseRecipeFence(plankId, MODID + ":" + woodSet.fence(), 3));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.fenceGate() + ".json", parseRecipeFenceGate(plankId, MODID + ":" + woodSet.fenceGate()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.door() + ".json", parseRecipeDoor(plankId, MODID + ":" + woodSet.door()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.trapdoor() + ".json", parseRecipeTrapdoor(plankId, MODID + ":" + woodSet.trapdoor()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.button() + ".json", parseRecipeWoodButton(plankId, MODID + ":" + woodSet.button()));
+        BlockSetJsonIO.writeIfAbsent(root, recipesFolder + woodSet.pressurePlate() + ".json", parseRecipeWoodPressurePlate(plankId, MODID + ":" + woodSet.pressurePlate()));
 
         String lootBase = lootTableBlockFolder();
         for (String piece : woodSet.allPieces()) {
             String id = MODID + ":" + piece;
 
             if (piece.equals(woodSet.door())) {
-                BlocksetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootDoor(id));
+                BlockSetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootDoor(id));
             } else if (piece.equals(woodSet.slab())) {
-                BlocksetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootSlab(id));
+                BlockSetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootSlab(id));
             } else {
-                BlocksetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootSimpleBlock(id));
+                BlockSetJsonIO.writeIfAbsent(root, lootBase + piece + ".json", parseLootSimpleBlock(id));
             }
         }
     }

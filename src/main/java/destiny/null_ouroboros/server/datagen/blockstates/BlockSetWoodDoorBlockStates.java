@@ -2,10 +2,10 @@ package destiny.null_ouroboros.server.datagen.blockstates;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import destiny.null_ouroboros.server.datagen.BlocksetVanillaWoodReplace;
-import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
+import destiny.null_ouroboros.server.datagen.BlockSetVanillaWoodReplace;
+import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockSet;
 
-public class BlockSetWoodDoorBlockstates {
+public class BlockSetWoodDoorBlockStates {
     public static final String RAW = """
             {
               "variants": {
@@ -132,10 +132,10 @@ public class BlockSetWoodDoorBlockstates {
               }
             }""";
 
-    public BlockSetWoodDoorBlockstates() {
+    public BlockSetWoodDoorBlockStates() {
     }
 
-    public static JsonElement asJson(WoodBlockset w) {
-        return JsonParser.parseString(BlocksetVanillaWoodReplace.replace(RAW, w));
+    public static JsonElement asJson(WoodBlockSet w) {
+        return JsonParser.parseString(BlockSetVanillaWoodReplace.replace(RAW, w));
     }
 }

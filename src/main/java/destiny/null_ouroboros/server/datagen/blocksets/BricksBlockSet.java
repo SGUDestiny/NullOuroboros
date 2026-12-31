@@ -1,8 +1,8 @@
 package destiny.null_ouroboros.server.datagen.blocksets;
 
-public record BricksBlockset(String baseName, String textureKey, String recipeSubPath, String fullBlockMaterialItem, int miningTier, boolean isEmissive,
-                             boolean includeToStone, boolean includeToCobblestone, String addAtEndOfSingular) implements StoneFamilyBlockset {
-    public BricksBlockset {
+public record BricksBlockSet(String baseName, String textureKey, String recipeSubPath, String fullBlockMaterialItem, int miningTier, boolean isEmissive,
+                             boolean includeToStone, boolean includeToCobblestone, String addAtEndOfSingular) implements StoneFamilyBlockSet {
+    public BricksBlockSet {
         if (!baseName.endsWith("_bricks")) {
             throw new IllegalArgumentException("BricksBlockset baseName must end with _bricks: " + baseName);
         }

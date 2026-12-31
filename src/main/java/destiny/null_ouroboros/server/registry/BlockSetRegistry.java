@@ -1,14 +1,14 @@
 package destiny.null_ouroboros.server.registry;
 
-import destiny.null_ouroboros.server.datagen.blocksets.BricksBlockset;
-import destiny.null_ouroboros.server.datagen.blocksets.StoneBlockset;
-import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockset;
+import destiny.null_ouroboros.server.datagen.blocksets.BricksBlockSet;
+import destiny.null_ouroboros.server.datagen.blocksets.StoneBlockSet;
+import destiny.null_ouroboros.server.datagen.blocksets.WoodBlockSet;
 
 import java.util.List;
 
-public class BlocksetRegistry {
-    public static final List<StoneBlockset> STONE_BLOCKSETS = List.of(
-            new StoneBlockset(
+public class BlockSetRegistry {
+    public static final List<StoneBlockSet> STONE_BLOCKSETS = List.of(
+            new StoneBlockSet(
                     "blackmetal_plate",
                     "blackmetal_plate",
                     "blackmetal/plate",
@@ -19,7 +19,7 @@ public class BlocksetRegistry {
                     false,
                     ""
             ),
-            new StoneBlockset(
+            new StoneBlockSet(
                     "blackmetal_tile",
                     "blackmetal_tiles",
                     "blackmetal/tiles",
@@ -30,7 +30,7 @@ public class BlocksetRegistry {
                     false,
                     "s"
             ),
-            new StoneBlockset(
+            new StoneBlockSet(
                     "blackmetal_support",
                     "blackmetal_support",
                     "blackmetal/support",
@@ -43,7 +43,7 @@ public class BlocksetRegistry {
             )
     );
 
-    public static final List<BricksBlockset> BRICKS_BLOCKSETS = List.of();
+    public static final List<BricksBlockSet> BRICKS_BLOCKSETS = List.of();
 
-    public static final List<WoodBlockset> WOOD_BLOCKSETS = List.of();
+    public static final List<WoodBlockSet> WOOD_BLOCKSETS = List.of();
 }
