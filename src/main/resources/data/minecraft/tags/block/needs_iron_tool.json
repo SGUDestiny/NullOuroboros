@@ -18,6 +18,9 @@
     "null_ouroboros:blackmetal_support_slab",
     "null_ouroboros:blackmetal_support_wall",
     "null_ouroboros:blackmetal_support_button",
-    "null_ouroboros:blackmetal_support_pressure_plate"
+    "null_ouroboros:blackmetal_support_pressure_plate",
+    "null_ouroboros:industrial_button",
+    "null_ouroboros:industrial_lever",
+    "null_ouroboros:industrial_pressure_plate"
   ]
 }

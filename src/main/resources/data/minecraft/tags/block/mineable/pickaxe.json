@@ -23,6 +23,9 @@
     "null_ouroboros:droplight",
     "null_ouroboros:broken_droplight",
     "null_ouroboros:generic_floating_block",
-    "null_ouroboros:trampled_ash"
+    "null_ouroboros:trampled_ash",
+    "null_ouroboros:industrial_button",
+    "null_ouroboros:industrial_lever",
+    "null_ouroboros:industrial_pressure_plate"
   ]
 }
