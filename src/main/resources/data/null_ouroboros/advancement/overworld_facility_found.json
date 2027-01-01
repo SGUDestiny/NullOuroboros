@@ -1,0 +1,30 @@
+{
+  "display": {
+    "background": "null_ouroboros:textures/block/ash_block.png",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:blackmetal_plate"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.overworld_facility_found.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.overworld_facility_found.description"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

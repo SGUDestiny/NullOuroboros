@@ -11,5 +11,5 @@ import java.util.function.Supplier;
 public class AdvancementTriggerRegistry {
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES, NullOuroboros.MODID);
 
-    public static final Supplier<GenericTrigger> GENERIC_TRIGGER = TRIGGERS.register("generic_trigger", GenericTrigger::new);
+    public static final Supplier<GenericTrigger> DROPLIGHT_DROP = TRIGGERS.register("droplight_drop", GenericTrigger::new);
 }

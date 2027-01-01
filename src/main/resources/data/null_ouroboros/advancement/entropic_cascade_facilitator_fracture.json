@@ -1,0 +1,30 @@
+{
+  "parent": "null_ouroboros:entropic_cascade_facilitator_ignition",
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:nonexistence"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.entropic_cascade_facilitator_fracture.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.entropic_cascade_facilitator_fracture.description"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

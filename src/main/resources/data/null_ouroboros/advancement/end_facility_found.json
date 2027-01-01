@@ -1,0 +1,30 @@
+{
+  "parent": "null_ouroboros:nether_facility_found",
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:generic_floating_block"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.end_facility_found.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.end_facility_found.description"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

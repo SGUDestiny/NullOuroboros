@@ -1,0 +1,33 @@
+{
+  "parent": "null_ouroboros:entropic_cascade_facilitator_fracture",
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:ash_block"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.verge_of_reality_entry.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.verge_of_reality_entry.description"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "null_ouroboros:verge_of_reality"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

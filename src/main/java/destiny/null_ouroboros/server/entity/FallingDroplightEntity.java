@@ -71,7 +71,7 @@ public class FallingDroplightEntity extends FallingBlockEntity {
                 AABB advancementBox = new AABB(blockPosition()).inflate(8);
 
                 for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, advancementBox)) {
-                    AdvancementTriggerRegistry.GENERIC_TRIGGER.get().trigger(player);
+                    AdvancementTriggerRegistry.DROPLIGHT_DROP.get().trigger(player);
                 }
 
                 level.playSound(null, this.blockPosition(), SoundRegistry.DROPLIGHT_DROP.get(), SoundSource.BLOCKS, 1f, 1f);

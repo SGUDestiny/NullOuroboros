@@ -1,0 +1,30 @@
+{
+  "parent": "null_ouroboros:end_facility_found",
+  "display": {
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "null_ouroboros:ignition_key"
+    },
+    "title": {
+      "translate": "advancement.null_ouroboros.entropic_cascade_facilitator_ignition.title"
+    },
+    "description": {
+      "translate": "advancement.null_ouroboros.entropic_cascade_facilitator_ignition.description"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "trigger"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

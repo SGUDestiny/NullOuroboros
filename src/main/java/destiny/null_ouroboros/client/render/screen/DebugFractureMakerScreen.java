@@ -73,99 +73,99 @@ public class DebugFractureMakerScreen extends Screen {
     @Override
     protected void init() {
         //Save button
-        this.saveButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.save"),
+        this.saveButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save"),
                 (button) -> this.saveData()).bounds(this.width / 2 - 4 - 150, 330, 150, 20).build());
 
         //Cancel button
-        this.cancelButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.cancel"),
+        this.cancelButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.cancel"),
                 (button) -> this.cancelEdit()).bounds(this.width / 2 + 4, 330, 150, 20).build());
 
         //Mode cycle button
         this.modeButton = this.addRenderableWidget(CycleButton.<DebugFractureMakerBlockEntity.MakerMode>builder((object) ->
-                        Component.translatable("screen.debug_fracture_maker.mode." + object.getSerializedName())).withValues(ALL_MODES, ALL_MODES).displayOnlyValue()
+                        Component.translatable("screen.null_ouroboros.debug_fracture_maker.mode." + object.getSerializedName())).withValues(ALL_MODES, ALL_MODES).displayOnlyValue()
                 .withInitialValue(makerMode).create(this.width / 2 + 4 + 100, 305, 50, 20,
-                        Component.translatable("screen.debug_fracture_maker.mode"), (cycleButton, makerMode) -> switchMode()));
+                        Component.translatable("screen.null_ouroboros.debug_fracture_maker.mode"), (cycleButton, makerMode) -> switchMode()));
 
         //Center destination position button
-        this.centerDestinationPositionButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.center_destination_position"),
+        this.centerDestinationPositionButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.center_destination_position"),
                 (button) -> this.resetDestinationPosition()).bounds(this.width / 2 + 4 + 100, 200, 50, 20).build());
 
         //Heightmapping button
-        this.heightmappingButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.heightmapping.heightmap"),
+        this.heightmappingButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.heightmap"),
                 (button) -> this.heightmapDestinationPosition()).bounds(this.width / 2 - 4 - 150, 240, 60, 20).build());
 
         //Create button
-        this.createButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.create"),
+        this.createButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create"),
                 (button) -> this.createFracture()).bounds(this.width / 2 - 4 - 150, 305, 50, 20).build());
 
         //Remove button
-        this.removeButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.remove"),
+        this.removeButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove"),
                 (button) -> this.removeFracture()).bounds(this.width / 2 - 4 - 150, 305, 50, 20).build());
 
         //Detect fracture button
-        this.detectFractureButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.debug_fracture_maker.detect_fracture.detect"),
+        this.detectFractureButton = this.addRenderableWidget(Button.builder(Component.translatable("screen.null_ouroboros.debug_fracture_maker.detect_fracture.detect"),
                 (button) -> this.detectFractureNearby()).bounds(this.width / 2 - 4 - 150, 160, 50, 20).build());
 
         //Relative position X
         this.relativePosXEdit = new EditBox(this.font, this.width / 2 - 40 - 80 - 33, 120, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.relative_position.x"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.x"));
         this.relativePosXEdit.setMaxLength(15);
         this.relativePosXEdit.setValue(Integer.toString(relativePosition.getX()));
-        this.relativePosXEdit.setHint(Component.translatable("screen.debug_fracture_maker.relative_position.x"));
+        this.relativePosXEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.x"));
         this.addWidget(this.relativePosXEdit);
 
         //Relative position Y
         this.relativePosYEdit = new EditBox(this.font, this.width / 2 - 40 - 33, 120, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.relative_position.y"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.y"));
         this.relativePosYEdit.setMaxLength(15);
         this.relativePosYEdit.setValue(Integer.toString(relativePosition.getY()));
-        this.relativePosYEdit.setHint(Component.translatable("screen.debug_fracture_maker.relative_position.y"));
+        this.relativePosYEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.y"));
         this.addWidget(this.relativePosYEdit);
 
         //Relative position Z
         this.relativePosZEdit = new EditBox(this.font, this.width / 2 + 7, 120, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.relative_position.z"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.z"));
         this.relativePosZEdit.setMaxLength(15);
         this.relativePosZEdit.setValue(Integer.toString(relativePosition.getZ()));
-        this.relativePosZEdit.setHint(Component.translatable("screen.debug_fracture_maker.relative_position.z"));
+        this.relativePosZEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position.z"));
         this.addWidget(this.relativePosZEdit);
 
         //Destination level mod id
         this.destinationLevelModIdEdit = new EditBox(this.font, this.width / 2 - 153, 160, 140, 20,
-                Component.translatable("screen.debug_fracture_maker.destination_level.modid"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level.modid"));
         this.destinationLevelModIdEdit.setValue(destinationLevel.location().getNamespace());
-        this.destinationLevelModIdEdit.setHint(Component.translatable("screen.debug_fracture_maker.destination_level.modid"));
+        this.destinationLevelModIdEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level.modid"));
         this.addWidget(this.destinationLevelModIdEdit);
 
         //Destination level dimension
         this.destinationLevelDimensionEdit = new EditBox(this.font, this.width / 2 - 3, 160, 140, 20,
-                Component.translatable("screen.debug_fracture_maker.destination_level.dimension"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level.dimension"));
         this.destinationLevelDimensionEdit.setValue(destinationLevel.location().getPath());
-        this.destinationLevelDimensionEdit.setHint(Component.translatable("screen.debug_fracture_maker.destination_level.dimension"));
+        this.destinationLevelDimensionEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level.dimension"));
         this.addWidget(this.destinationLevelDimensionEdit);
 
         //Destination position X
         this.destinationPosXEdit = new EditBox(this.font, this.width / 2 - 40 - 80 - 33, 200, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.destination_position.x"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.x"));
         this.destinationPosXEdit.setMaxLength(15);
         this.destinationPosXEdit.setValue(Integer.toString(destinationPosition.getX()));
-        this.destinationPosXEdit.setHint(Component.translatable("screen.debug_fracture_maker.destination_position.x"));
+        this.destinationPosXEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.x"));
         this.addWidget(this.destinationPosXEdit);
 
         //Destination position Y
         this.destinationPosYEdit = new EditBox(this.font, this.width / 2 - 40 - 33, 200, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.destination_position.y"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.y"));
         this.destinationPosYEdit.setMaxLength(15);
         this.destinationPosYEdit.setValue(Integer.toString(destinationPosition.getY()));
-        this.destinationPosYEdit.setHint(Component.translatable("screen.debug_fracture_maker.destination_position.y"));
+        this.destinationPosYEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.y"));
         this.addWidget(this.destinationPosYEdit);
 
         //Destination position Z
         this.destinationPosZEdit = new EditBox(this.font, this.width / 2 + 7, 200, 80, 20,
-                Component.translatable("screen.debug_fracture_maker.destination_position.z"));
+                Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.z"));
         this.destinationPosZEdit.setMaxLength(15);
         this.destinationPosZEdit.setValue(Integer.toString(destinationPosition.getZ()));
-        this.destinationPosZEdit.setHint(Component.translatable("screen.debug_fracture_maker.destination_position.z"));
+        this.destinationPosZEdit.setHint(Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position.z"));
         this.addWidget(this.destinationPosZEdit);
     }
 
@@ -178,11 +178,11 @@ public class DebugFractureMakerScreen extends Screen {
         this.modeButton.render(guiGraphics, mouseX, mouseY, partialTick);
 
         //Mode label
-        guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.mode"),
+        guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.mode"),
                 this.width / 2 + 130, 295, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
         //Relative position label
-        guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.relative_position"),
+        guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.relative_position"),
                 this.width / 2 - 153, 110, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
         this.relativePosXEdit.render(guiGraphics, mouseX, mouseY, partialTick);
@@ -202,23 +202,23 @@ public class DebugFractureMakerScreen extends Screen {
             this.centerDestinationPositionButton.render(guiGraphics, mouseX, mouseY, partialTick);
 
             //Create label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.create.full"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.full"),
                     this.width / 2 - 153, 295, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             //Destination level label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.destination_level"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level"),
                     this.width / 2 - 153, 150, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             //Destination level separator
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.destination_level.separator"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_level.separator"),
                     this.width / 2 - 9, 165, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             //Destination position label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.destination_position"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.destination_position"),
                     this.width / 2 - 153, 190, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             //Heightmapping label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.heightmapping"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping"),
                     this.width / 2 - 153, 230, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             this.destinationPosXEdit.render(guiGraphics, mouseX, mouseY, partialTick);
@@ -239,11 +239,11 @@ public class DebugFractureMakerScreen extends Screen {
             this.detectFractureButton.render(guiGraphics, mouseX, mouseY, partialTick);
 
             //Remove label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.remove.full"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove.full"),
                     this.width / 2 - 153, 295, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
 
             //Detect fracture label
-            guiGraphics.drawString(this.font, Component.translatable("screen.debug_fracture_maker.detect_fracture"),
+            guiGraphics.drawString(this.font, Component.translatable("screen.null_ouroboros.debug_fracture_maker.detect_fracture"),
                     this.width / 2 - 153, 150, ColorConventions.packARGB(1f, 0.75f, 0.75f, 0.75f));
         }
     }
@@ -257,7 +257,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeX = Integer.parseInt(relativePosXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.relative_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.relative_position_x"), false);
             relativeX = this.relativePosition.getX();
         }
 
@@ -266,7 +266,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeY = Integer.parseInt(relativePosYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.relative_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.relative_position_y"), false);
             relativeY = this.relativePosition.getY();
         }
 
@@ -275,7 +275,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeZ = Integer.parseInt(relativePosZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.relative_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.relative_position_z"), false);
             relativeZ = this.relativePosition.getZ();
         }
 
@@ -290,7 +290,7 @@ public class DebugFractureMakerScreen extends Screen {
         if (listener == null) return;
 
         if (!listener.levels().contains(destinationLevel)) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.destination_level"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.destination_level"), false);
             destinationLevel = this.destinationLevel;
         }
 
@@ -299,7 +299,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationX = Integer.parseInt(destinationPositionXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.destination_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.destination_position_x"), false);
             destinationX = this.destinationPosition.getX();
         }
 
@@ -308,7 +308,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationY = Integer.parseInt(destinationPositionYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.destination_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.destination_position_y"), false);
             destinationY = this.destinationPosition.getY();
         }
 
@@ -317,7 +317,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationZ = Integer.parseInt(destinationPositionZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.save.malformed.destination_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.save.malformed.destination_position_z"), false);
             destinationZ = this.destinationPosition.getZ();
         }
 
@@ -356,7 +356,7 @@ public class DebugFractureMakerScreen extends Screen {
         if (listener == null) return;
 
         if (!listener.levels().contains(destinationLevel)) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.malformed.destination_level"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.malformed.destination_level"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -366,7 +366,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationX = Integer.parseInt(destinationPositionXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.malformed.destination_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.malformed.destination_position_x"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -376,7 +376,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationY = Integer.parseInt(destinationPositionYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.malformed.destination_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.malformed.destination_position_y"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -386,7 +386,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationZ = Integer.parseInt(destinationPositionZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.malformed.destination_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.malformed.destination_position_z"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -396,7 +396,7 @@ public class DebugFractureMakerScreen extends Screen {
         PacketDistributor.sendToServer(new ServerBoundFractureMakerHeightmappingPacket(Minecraft.getInstance().player.getStringUUID(), destinationPosition,
                 destinationLevel));
 
-        this.heightmappingButton.setMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.waiting"));
+        this.heightmappingButton.setMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.waiting"));
     }
 
     public void setHeightmappedPosition(BlockPos heightmappedPosition) {
@@ -404,7 +404,7 @@ public class DebugFractureMakerScreen extends Screen {
         this.destinationPosYEdit.setValue(Integer.toString(heightmappedPosition.getY()));
         this.destinationPosZEdit.setValue(Integer.toString(heightmappedPosition.getZ()));
 
-        this.heightmappingButton.setMessage(Component.translatable("screen.debug_fracture_maker.heightmapping.heightmap"));
+        this.heightmappingButton.setMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.heightmapping.heightmap"));
     }
 
     private void detectFractureNearby() {
@@ -434,7 +434,7 @@ public class DebugFractureMakerScreen extends Screen {
         }
 
         if (fracturePos == null) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.detect_nearby_fracture.missing"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.detect_nearby_fracture.missing"), false);
 
             saveData();
 
@@ -461,7 +461,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeX = Integer.parseInt(relativePosXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.relative_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.relative_position_x"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -471,7 +471,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeY = Integer.parseInt(relativePosYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.relative_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.relative_position_y"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -481,7 +481,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeZ = Integer.parseInt(relativePosZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.relative_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.relative_position_z"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -497,7 +497,7 @@ public class DebugFractureMakerScreen extends Screen {
         if (listener == null) return;
 
         if (!listener.levels().contains(destinationLevel)) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.destination_level"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.destination_level"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -507,7 +507,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationX = Integer.parseInt(destinationPositionXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.destination_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.destination_position_x"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -517,7 +517,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationY = Integer.parseInt(destinationPositionYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.destination_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.destination_position_y"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -527,7 +527,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             destinationZ = Integer.parseInt(destinationPositionZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.malformed.destination_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.malformed.destination_position_z"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -537,7 +537,7 @@ public class DebugFractureMakerScreen extends Screen {
 
         CausalityFractureAttachment attachment = minecraft.level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
         if (attachment.causalityFractures.get(originPosition) != null) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.create.occupied"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.create.occupied"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -560,7 +560,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeX = Integer.parseInt(relativePosXString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.remove.malformed.relative_position_x"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove.malformed.relative_position_x"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -570,7 +570,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeY = Integer.parseInt(relativePosYString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.remove.malformed.relative_position_y"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove.malformed.relative_position_y"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -580,7 +580,7 @@ public class DebugFractureMakerScreen extends Screen {
         try {
             relativeZ = Integer.parseInt(relativePosZString);
         } catch (NumberFormatException exception) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.remove.malformed.relative_position_z"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove.malformed.relative_position_z"), false);
             minecraft.setScreen(null);
             return;
         }
@@ -590,7 +590,7 @@ public class DebugFractureMakerScreen extends Screen {
 
         CausalityFractureAttachment attachment = minecraft.level.getData(AttachmentRegistry.CAUSALITY_FRACTURE);
         if (attachment.causalityFractures.get(originPosition) == null) {
-            player.displayClientMessage(Component.translatable("screen.debug_fracture_maker.remove.missing"), false);
+            player.displayClientMessage(Component.translatable("screen.null_ouroboros.debug_fracture_maker.remove.missing"), false);
             minecraft.setScreen(null);
             return;
         }
